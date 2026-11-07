@@ -16,7 +16,7 @@ Contents:
 8. [C. Product features (documented only)](#8-c-product-features-documented-only)
 9. [Grading: SQL and the app's `grade()`](#9-grading-sql-and-the-apps-grade)
 10. [How the CKE pilot fits](#10-how-the-cke-pilot-fits)
-11. [Environments: localhost, Vercel Preview, production](#11-environments-localhost-vercel-preview-production)
+11. [Environments: auth stays on production](#11-environments-auth-stays-on-production)
 12. [Tooling, migrations, tests, types](#12-tooling-migrations-tests-types)
 13. [Parental consent (not built)](#13-parental-consent-not-built)
 14. [Created now vs later](#14-created-now-vs-later)
@@ -627,33 +627,23 @@ The tool is built with the CKE pilot, not in this round.
 
 ---
 
-## 11. Environments: localhost, Vercel Preview, production
+## 11. Environments: auth stays on production
 
-| Environment | Points at | Where the values live |
+**The auth flow's environment is off limits, like its code.** Nothing in this work changes which Supabase project the login, sign-up, callback and account pages talk to. Localhost, Vercel Preview and Production all stay on the **production** project for auth, through the unchanged `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY`.
+
+| Environment | Auth (login, sign-up, callback, account) | The dev project `examax-dev` |
 | --- | --- | --- |
-| localhost (`next dev`) | **dev project** | `.env.development.local`, gitignored by `.env*` (`git check-ignore` confirms it). `next dev` reads it over `.env.local`. |
-| Vercel Preview | **dev project** | Vercel env values scoped to **Preview only** |
-| Vercel Production / `next build` locally | production | `.env.local` and Vercel's Production values, both unchanged |
+| localhost (`next dev`) | production, unchanged | not reached by the app |
+| Vercel Preview | production, unchanged | not reached |
+| Vercel Production | production, unchanged | not reached |
+| developer tooling | — | the `supabase-dev` MCP server (scoped to `nslmrkruladzrcdwjvyp`): migrations, pgTAP tests, advisors, type generation; and the local Docker stack (`supabase start`) |
 
-Variables for the dev project, in `.env.development.local` and as Preview-only values in Vercel:
+Rules:
 
-```
-NEXT_PUBLIC_SUPABASE_URL=https://<dev-ref>.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_…   # dev project
-SUPABASE_SECRET_KEY=sb_secret_…                         # dev project, server-only, never NEXT_PUBLIC_
-```
-
-What this means:
-
-- **Signing in on localhost and on previews uses the dev project's own Auth.** Production accounts don't exist there, so you sign up again. RLS reads `auth.uid()` from the same project's JWT, so data and auth must live in one project.
-- **The dev project's Auth needs a minimal setup:**
-  - Site URL `http://localhost:3000`.
-  - Redirect URLs `http://localhost:3000/**`, plus the Vercel preview domains (the project's `*-<team>.vercel.app` pattern, confirmed from Vercel when the project exists).
-  - Email and password sign-in.
-  - Turnstile: the same CAPTCHA secret, or CAPTCHA off in dev.
-  - Google and Microsoft only if wanted.
-  - New Free-plan projects on the default SMTP can't customise email templates, so dev emails use Supabase's defaults.
-- **Vercel is changed only once the dev project exists and the director says go.** Production's env is never touched.
+- **No Supabase variable goes into `.env.local`, `.env.development.local` or Vercel** for the dev project. On 2026-11-07, pointing localhost at `examax-dev` through `.env.development.local` broke Google and Microsoft sign-in on localhost, because the dev project has no OAuth providers. That change was reverted. The Vercel Preview plan (pointing previews at the dev project) is cancelled until the user decides again.
+- **The dev project is reached only through tooling:** the scoped MCP server and the local stack. If server-only app code ever needs it, it reads **separate variable names** (for example `EXAMAX_DEV_SUPABASE_URL`), never the `NEXT_PUBLIC_SUPABASE_*` names the auth flow uses. That needs a plan approved first.
+- **Student data and auth must live in one project.** RLS reads `auth.uid()` from the project's own JWT, so a session signed in on production can't act on the dev project's tables. The app's student-facing database calls (`lib/db/`) can only work against the project that signed the student in. In practice that's production, once these migrations are applied there. Until then, the dev project is for proving the schema with tests, not for signing in through the app.
+- **`supabase/config.toml`'s `[auth]` settings** (site URL and redirect URLs `localhost:3000`) configure only the local Docker stack's Auth. The app never reads them.
 
 ---
 
@@ -719,7 +709,7 @@ In Poland the age of digital consent under the GDPR is **16**, and E8 students a
 | --- | --- | --- |
 | exams (4), subjects (3), syllabus_versions, topics, topic_exams | section C tables | CKE task import (the pilot, rewritten on this schema) |
 | papers, task_groups, tasks, task_solutions, task_explanations, task_topics, task_assets | the figure route and review tool (built with the pilot) | parental consent (section 13) |
-| profiles, user_plans, exam_profiles, training_sessions, session_tasks, attempts, user_topic_mastery, ai_usage_daily, private.signup_failures | Vercel Preview env (once the project exists) | billing, UI, `getQuestion()` refactor, production |
+| profiles, user_plans, exam_profiles, training_sessions, session_tasks, attempts, user_topic_mastery, ai_usage_daily, private.signup_failures | app access to the dev project (cancelled, see §11) | billing, UI, `getQuestion()` refactor, production |
 | the RPCs and helpers, both buckets, the curriculum seed, pgTAP tests, the backfill migration, `database.types.ts`, typed helpers | | |
 
 ---
