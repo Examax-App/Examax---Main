@@ -1,4 +1,5 @@
 import katex from "katex";
+import "katex/dist/katex.min.css";
 import { cn } from "@/lib/cn";
 
 /*
@@ -9,8 +10,11 @@ import { cn } from "@/lib/cn";
  * HTML tag allowed) and figures. Text always goes through React, so nothing in
  * it can become markup; only KaTeX's own output is set as HTML.
  *
- * Maths is KaTeX's MathML, which the browser draws natively: no stylesheet,
- * no fonts to load, and the CSP stays as it is.
+ * Maths is KaTeX's HTML output, set as TeX sets it, with a MathML copy for
+ * screen readers. Its stylesheet and fonts come from the pinned katex package,
+ * bundled by this import, so they load only where CKE text renders and are
+ * served from our origin (the CSP's font-src 'self' and style-src already
+ * allow them).
  */
 
 export type Figure = { id: string; alt: string; width: number; height: number };
@@ -18,57 +22,19 @@ export type Figure = { id: string; alt: string; width: number; height: number };
 /** The figures a text may reference, by position, and where the page fetches them. */
 export type FigureSource = { figures: Record<number, Figure>; url: (id: string) => string };
 
-/**
- * KaTeX's MathML wraps \boldsymbol{…} as <mi><mrow>…</mrow></mi>, which is not
- * valid MathML: a token holds text only, so browsers flatten it and lose its
- * superscripts. The group is unwrapped to its <mrow>; the bold stays on the
- * tokens inside, where KaTeX also sets it.
- */
-/**
- * MathML Core draws only mathvariant="normal"; a bold or bold-italic letter or
- * digit (\boldsymbol, as CKE prints its commands) is the Unicode mathematical
- * alphanumeric character itself: m → 𝒎, 2 → 𝟐. Bold digits have no italic form.
- */
-const BOLD_START = { bold: { upper: 0x1d400, lower: 0x1d41a }, "bold-italic": { upper: 0x1d468, lower: 0x1d482 } } as const;
-function boldChars(text: string, variant: keyof typeof BOLD_START) {
-  return Array.from(text, (char) => {
-    const code = char.codePointAt(0)!;
-    if (code >= 65 && code <= 90) return String.fromCodePoint(BOLD_START[variant].upper + code - 65);
-    if (code >= 97 && code <= 122) return String.fromCodePoint(BOLD_START[variant].lower + code - 97);
-    if (code >= 48 && code <= 57) return String.fromCodePoint(0x1d7ce + code - 48);
-    return char;
-  }).join("");
-}
-
-const math = (tex: string, display: boolean) =>
-  katex
-    .renderToString(tex, { output: "mathml", displayMode: display, throwOnError: false, strict: "ignore" })
-    .replaceAll("<mi><mrow>", "<mrow>")
-    .replaceAll("</mrow></mi>", "</mrow>")
-    .replace(/<(mi|mn)([^>]*?) mathvariant="(bold|bold-italic)"([^>]*)>([^<]*)<\/\1>/g, (_, tag: string, before: string, variant: "bold" | "bold-italic", after: string, text: string) => `<${tag}${before}${after}>${boldChars(text, variant)}</${tag}>`)
-    // TeX's thin space around a function name (2 sin α, log₃ 108, √3 tg α), which MathML Core leaves at zero: after the name, at the invisible function application, and before it when it follows a number, letter or root.
-    // log with a base: the space goes after log₃, not between log and its base.
-    .replace(/<msub><mrow>(<mi>log<\/mi>)<mo>⁡<\/mo><\/mrow>(<mn>[^<]*<\/mn>)<\/msub>/g, '<msub>$1$2</msub><mspace width="0.1667em"></mspace>')
-    .replaceAll("<mo>⁡</mo>", '<mo lspace="0em" rspace="0.1667em">⁡</mo>')
-    // CKE sets "2 sin α" and "√3 tg α" apart but "2log₃" tight, so the space before is for the trigonometric names only.
-    .replace(/(<\/mn>|<\/mi>|<\/msqrt>|<\/msub>)(<mi[^>]*>(?:sin|cos|tg|ctg)<\/mi>)/g, '$1<mspace width="0.1667em"></mspace>$2')
-    // A cases brace stretches over its rows.
-    .replaceAll('<mo fence="true">{</mo>', '<mo fence="true" stretchy="true" symmetric="true">{</mo>')
-    // A minus that opens a number, as in (−2), [−4, −2] or x = −3: KaTeX leaves it an infix operator, which browsers space as "( − 2)". It is set tight, as printed.
-    .replace(/((?:<mo[^>]*>[([,=]<\/mo>)|<mrow>|<mtd>|<math[^>]*>)<mo>−<\/mo>/g, '$1<mo lspace="0em" rspace="0em">−</mo>');
+const math = (tex: string, display: boolean) => katex.renderToString(tex, { output: "htmlAndMathml", displayMode: display, throwOnError: false, strict: "ignore" });
 
 /**
- * The maths font is named, because a browser's default `math` family is not
- * always an OpenType MATH font, and without one braces don't stretch and
- * spacing is off. STIX Two Math ships with macOS (Cambria Math with Windows);
- * nothing is downloaded. \text{…} keeps the page's text face, as CKE prints
- * its words. Cases and systems align left, as printed: MathML Core ignores
- * columnalign, so that is CSS on the cells.
+ * Words inside a formula (\text{dla każdej liczby…}) are set as CKE prints
+ * them: in the page's text face at the text's size, not KaTeX's serif at its
+ * 1.21em (which also has no Polish letters). A display formula keeps the
+ * block's own spacing (KaTeX adds 1em above and below) and scrolls sideways
+ * if it is wider than the column.
  */
-const MATH_STYLE = "[&_math]:[font-family:'STIX_Two_Math','Cambria_Math',math] [&_mtext]:font-sans [&_mtd]:py-[0.18em] [&_mtd]:pr-[1em] [&_mtd]:text-left [&_mtd:last-child]:pr-0";
+const TEXT_IN_MATH = "[&_.katex_.text]:font-sans [&_.katex_.text]:text-[0.8265em]";
 
 function TeX({ tex, display = false }: { tex: string; display?: boolean }) {
-  return <span className={cn(MATH_STYLE, display && "block overflow-x-auto py-1 text-center")} dangerouslySetInnerHTML={{ __html: math(tex, display) }} />;
+  return <span className={cn(TEXT_IN_MATH, display && "block overflow-x-auto overflow-y-hidden py-1 [&_.katex-display]:my-0")} dangerouslySetInnerHTML={{ __html: math(tex, display) }} />;
 }
 
 /**
