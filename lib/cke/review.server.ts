@@ -172,9 +172,11 @@ export async function pageImage(slug: string, page: number) {
 
 const REVIEWER = "Franciszek";
 
-async function moveTask(id: string, from: Status[], patch: Database["public"]["Tables"]["tasks"]["Update"]) {
+async function moveTask(id: string, from: Status[], patch: Database["public"]["Tables"]["tasks"]["Update"], { unreviewed = false }: { unreviewed?: boolean } = {}) {
   if (!UUID.test(id)) throw new Error("Nieprawidłowe zadanie.");
-  const { data, error } = await db().from("tasks").update(patch).eq("id", id).in("status", from).select("id");
+  let query = db().from("tasks").update(patch).eq("id", id).in("status", from);
+  if (unreviewed) query = query.is("reviewed_by", null);
+  const { data, error } = await query.select("id");
   fail("task status", error);
   if (!data?.length) throw new Error("To zadanie ma już inny status. Odśwież stronę.");
 }
@@ -182,11 +184,18 @@ async function moveTask(id: string, from: Status[], patch: Database["public"]["T
 /** Zatwierdź: a draft (or one sent back) becomes reviewed. */
 export const approveTask = (id: string) => moveTask(id, ["draft", "needs_changes"], { status: "reviewed", reviewed_by: REVIEWER, reviewed_at: new Date().toISOString(), review_note: null });
 
-/** Do poprawy: sent back with a note saying what to fix. */
+/**
+ * Zatwierdź on a task published in dev without a review (the user asked for
+ * the pilot to be published before checking it): it stays published, and now
+ * carries the user's review.
+ */
+export const approvePublishedTask = (id: string) => moveTask(id, ["published"], { reviewed_by: REVIEWER, reviewed_at: new Date().toISOString(), review_note: null }, { unreviewed: true });
+
+/** Do poprawy: sent back with a note saying what to fix — from a published task too, which then leaves the published set. */
 export const requestChanges = (id: string, note: string) => {
   const text = note.trim();
   if (!text || text.length > 2000) throw new Error("Napisz, co poprawić (do 2000 znaków).");
-  return moveTask(id, ["draft", "reviewed"], { status: "needs_changes", review_note: text, reviewed_by: REVIEWER, reviewed_at: new Date().toISOString() });
+  return moveTask(id, ["draft", "reviewed", "published"], { status: "needs_changes", review_note: text, reviewed_by: REVIEWER, reviewed_at: new Date().toISOString() });
 };
 
 /** Opublikuj: only a reviewed task. */
