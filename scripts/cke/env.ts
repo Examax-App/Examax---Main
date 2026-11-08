@@ -11,6 +11,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseEnv } from "node:util";
 import { createClient } from "@supabase/supabase-js";
+import type { Database } from "../../lib/supabase/database.types";
 
 export const ENV_FILE = ".env.cke.local";
 export const DEV_PROJECT_REF = "nslmrkruladzrcdwjvyp";
@@ -40,5 +41,5 @@ export function ckeEnv(root = process.cwd()): CkeEnv {
 /** A service-role client for examax-dev: no session is stored and no token is refreshed. */
 export function devClient(root?: string) {
   const { url, secretKey } = ckeEnv(root);
-  return createClient(url, secretKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+  return createClient<Database>(url, secretKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
 }
