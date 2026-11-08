@@ -63,6 +63,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   /** Never ship source maps to the browser (the default, kept explicit). */
   productionBrowserSourceMaps: false,
+  /**
+   * Development-only routes (docs/database/SCHEMA.md §10): files named
+   * page.dev.tsx or route.dev.ts, such as the CKE review tool under
+   * app/dashboard/review, are routes only under `next dev`. Any other build
+   * keeps Next's default extensions, so those files are never routes there.
+   */
+  ...(process.env.NODE_ENV === "development" ? { pageExtensions: ["tsx", "ts", "jsx", "js", "dev.tsx", "dev.ts"] } : {}),
   /** Sanity's image CDN, for next/image (build the URL with urlFor in lib/sanity/image.ts). */
   images: {
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: `/images/${sanityProjectId}/**` }],
