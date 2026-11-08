@@ -66,3 +66,6 @@ next-env.d.ts
 
 # CKE pilot: downloaded PDFs, page renders, transcription and figures (never committed; the database and Storage are the source of truth)
 /.cke-cache/
+
+# Private dev docs; the repo is public
+/docs/private/
