@@ -4,7 +4,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(96);
+select plan(100);
 
 -- ══ Fixtures (as postgres) ═══════════════════════════════════════════════
 
@@ -53,6 +53,16 @@ insert into public.task_assets (task_id, position, storage_path, alt, width, hei
   ('22222222-0000-4000-8000-000000000001', 1, 'test-p1/1-1-aaaaaaaaaaaa.webp', 'Rysunek', 300, 200),
   ('22222222-0000-4000-8000-000000000003', 1, 'test-p1/3-1-bbbbbbbbbbbb.webp', 'Rysunek', 300, 200);
 
+-- A shared introduction on the published paper (with a published task) and one on the draft paper.
+insert into public.task_groups (id, paper_id, label, intro_md, source_regions) values
+  ('44444444-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '5', 'Wstęp ![Rysunek](asset:1)', '[{"page":4,"x":0,"y":0,"w":10,"h":10}]'),
+  ('44444444-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000002', '1', 'Wstęp ![Rysunek](asset:1)', '[{"page":2,"x":0,"y":0,"w":10,"h":10}]');
+update public.tasks set group_id = '44444444-0000-4000-8000-000000000001' where id = '22222222-0000-4000-8000-000000000005';
+update public.tasks set group_id = '44444444-0000-4000-8000-000000000002' where id = '22222222-0000-4000-8000-000000000006';
+insert into public.task_group_assets (group_id, position, storage_path, alt, width, height) values
+  ('44444444-0000-4000-8000-000000000001', 1, 'test-p1/group-5-1-cccccccccccc.webp', 'Rysunek', 300, 200),
+  ('44444444-0000-4000-8000-000000000002', 1, 'test-p2/group-1-1-dddddddddddd.webp', 'Rysunek', 300, 200);
+
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-4000-8000-000000000001', 'a@test.local'),
   ('aaaaaaaa-0000-4000-8000-000000000002', 'b@test.local'),
@@ -61,6 +71,8 @@ insert into auth.users (id, email) values
 insert into storage.objects (bucket_id, name) values
   ('task-assets', 'test-p1/1-1-aaaaaaaaaaaa.webp'),
   ('task-assets', 'test-p1/3-1-bbbbbbbbbbbb.webp'),
+  ('task-assets', 'test-p1/group-5-1-cccccccccccc.webp'),
+  ('task-assets', 'test-p2/group-1-1-dddddddddddd.webp'),
   ('user-uploads', 'aaaaaaaa-0000-4000-8000-000000000001/a.png'),
   ('user-uploads', 'aaaaaaaa-0000-4000-8000-000000000002/b.png');
 
@@ -86,6 +98,10 @@ select is((select count(*)::int from public.task_topics where task_id = '2222222
 select is((select count(*)::int from storage.objects where bucket_id = 'task-assets' and name = 'test-p1/1-1-aaaaaaaaaaaa.webp'), 1, 'anon can fetch a figure object of a visible task');
 select is((select count(*)::int from storage.objects where bucket_id = 'task-assets' and name = 'test-p1/3-1-bbbbbbbbbbbb.webp'), 0, 'anon cannot fetch a figure object of a draft task');
 select is((select count(*)::int from storage.objects where bucket_id = 'user-uploads'), 0, 'anon sees no uploads');
+select is((select count(*)::int from public.task_group_assets where group_id = '44444444-0000-4000-8000-000000000001'), 1, 'anon reads a figure of a visible group');
+select is((select count(*)::int from public.task_group_assets where group_id = '44444444-0000-4000-8000-000000000002'), 0, 'anon cannot read a figure of a draft paper''s group');
+select is((select count(*)::int from storage.objects where bucket_id = 'task-assets' and name = 'test-p1/group-5-1-cccccccccccc.webp'), 1, 'anon can fetch a group figure object of a visible group');
+select is((select count(*)::int from storage.objects where bucket_id = 'task-assets' and name = 'test-p2/group-1-1-dddddddddddd.webp'), 0, 'anon cannot fetch a group figure object of a draft paper''s group');
 select throws_ok($$ select * from public.task_solutions $$, '42501', null, 'anon cannot read solutions');
 select throws_ok($$ select * from public.task_explanations $$, '42501', null, 'anon cannot read explanations');
 select throws_ok($$ select * from public.attempts $$, '42501', null, 'anon cannot read attempts');

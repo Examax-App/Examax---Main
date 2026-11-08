@@ -137,6 +137,7 @@ A content row is visible only when **its task and its task's paper are both publ
 | tasks | `status = 'published'` and its paper published | service role only |
 | task_groups | its paper published and at least one of its tasks visible | service role only |
 | task_topics, task_assets | its task visible (task and paper published) | service role only |
+| task_group_assets | its group visible (paper published and a published task in the group) | service role only |
 | task_solutions, task_explanations | **nothing**: no grant and no policy | service role only |
 
 "Service role only" means `anon` and `authenticated` get `select` and nothing else, with no insert, update or delete policies. Only the secret key, used by the import scripts and the review tool on a developer's machine, writes content. The visibility rule is written as inline `exists (…)` subqueries in each policy. A helper function isn't used, because one in `private` would need an `execute` grant to `anon`.
@@ -248,11 +249,13 @@ A shared introduction, such as "Informacja do zadań 13.1–13.3".
 | --- | --- | --- |
 | id | uuid pk | |
 | paper_id | uuid not null → papers, on delete cascade | |
-| label | text not null | "13.1–13.3" |
-| intro_md | text not null | Markdown + LaTeX, character for character |
+| label | text not null | as printed: "12" for "Zadanie 12.", "13.1–13.3" for "Informacja do zadań 13.1–13.3" |
+| intro_md | text not null | Markdown + LaTeX, character for character; figures as `![alt](asset:N)` from the group's own `task_group_assets` |
 | source_regions | jsonb not null | as `tasks.source_regions` |
 
 Unique: `(paper_id, label)`. Index: `(paper_id)`.
+
+**Figure references are scoped to their owner.** `asset:N` in a task's `content_md` or `choices` is that task's `task_assets.position = N`; in a group's `intro_md` it is that group's `task_group_assets.position = N`. The same syntax, and the text's owner decides the table.
 
 ### tasks
 
@@ -285,6 +288,8 @@ One original CKE task, unchanged. Public content only.
 **`answer_spec` must not leak the answer.** It describes only what the printed answer form shows the student: a box with a printed unit ("… cm"), two labelled boxes when the PDF prints two, the options per gap. If the PDF prints one blank line, `answer_spec` says one free answer, even if the key holds two numbers. The migration carries this rule as a comment on the column, and the review checks it against the crop.
 
 **`task_type`**: `closed_single`, `closed_multi`, `true_false`, `match`, `numeric`, `open_short`, `open_long`. The first five are graded in SQL ([section 9](#9-grading-sql-and-the-apps-grade)); the open types are recorded and marked later. A task that fits none gets a new type with its own grading. The task isn't bent to fit.
+
+*Later:* numeric/interval multi-gap tasks with per-gap points (e.g. 2025 PP zad. 11, 30) are `open_short` until grading supports per-gap partial points. Their `criteria` still carry CKE's one-point-per-gap scheme exactly.
 
 **`task_status`**: `draft` → `needs_changes` ⇄ `draft` → `reviewed` → `published`. For the pilot paper, **the user** does the side-by-side check, marks tasks reviewed and publishes them. Nobody else approves, and no script does.
 
@@ -337,6 +342,21 @@ Index: `(topic_id)`. A unique partial index on `(task_id) where is_primary` allo
 | width, height | smallint not null | |
 
 Unique: `(task_id, position)`. Index: `(task_id)`. Replacing a figure writes a new object under a new hash and updates the row, so a cached copy of the old one can never be served as the new one.
+
+### task_group_assets
+
+The figures of a shared introduction, such as a graph that tasks 12.1–12.3 all refer to. Shared figures are common in CKE papers (maths groups, Polish and English source texts), so a group owns its figures once instead of each task carrying a copy.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | uuid pk | the figure route's id |
+| group_id | uuid not null → task_groups, on delete cascade | |
+| position | smallint not null | `asset:<position>` in the group's `intro_md` |
+| storage_path | text unique not null | **content-hashed**: `<paper slug>/group-<label>-<position>-<sha256 first 12 hex>.webp` |
+| alt | text not null | Polish |
+| width, height | smallint not null | |
+
+Unique: `(group_id, position)`, which is also the `group_id` index. Readable by `anon` and `authenticated` exactly when the group is: its paper is published and it has a published task (the `task_groups` rule). Service role only for writes.
 
 ---
 
@@ -562,7 +582,7 @@ The rule, stated exactly: `is_first` goes to the **first attempt to become final
 
 | Bucket | Public flag | Holds | Read | Write |
 | --- | --- | --- | --- | --- |
-| `task-assets` | **private** | WebP figures cropped from the PDFs, lossless, at ≥ 3× display width | `anon` and `authenticated` select on `storage.objects` where `bucket_id = 'task-assets'` and a `task_assets` row with that `storage_path` belongs to a task **and** paper that are both published | service role only |
+| `task-assets` | **private** | WebP figures cropped from the PDFs, lossless, at ≥ 3× display width | `anon` and `authenticated` select on `storage.objects` where `bucket_id = 'task-assets'` and either a `task_assets` row with that `storage_path` belongs to a task **and** paper that are both published, or a `task_group_assets` row with that `storage_path` belongs to a visible group (one policy, both owners) | service role only |
 | `user-uploads` | private | the student's own files | own folder: `(storage.foldername(name))[1] = (select auth.uid())::text` | the same check on insert, update and delete; update also needs select, so upsert works |
 
 A "public" bucket serves every object at its public URL without any policy, which would show draft figures. So `task-assets` is private.
@@ -664,6 +684,7 @@ Rules:
   5. `functions`: sections 5 and 6.
   6. `backfill_profiles`: idempotent; for production later.
   7. `rpc_wrappers`: moves the seven RPC bodies to `private` and puts security invoker wrappers in `public` ([section 5](#5-server-side-functions)).
+  8. `task_group_assets`: figures owned by a shared introduction, and the `task-assets` read policy for both owners ([section 3](#3-a-curriculum-and-content)).
 
   The files are named after the version the dev project records when a migration is applied, so the repo and the database share one history.
 - **Seed:** `supabase/seed.sql`, generated by `scripts/db/seed-curriculum.ts`. Reference data only, no CKE tasks.

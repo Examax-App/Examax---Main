@@ -548,6 +548,50 @@ export type Database = {
           },
         ]
       }
+      task_group_assets: {
+        Row: {
+          alt: string
+          created_at: string
+          group_id: string
+          height: number
+          id: string
+          position: number
+          storage_path: string
+          updated_at: string
+          width: number
+        }
+        Insert: {
+          alt: string
+          created_at?: string
+          group_id: string
+          height: number
+          id?: string
+          position: number
+          storage_path: string
+          updated_at?: string
+          width: number
+        }
+        Update: {
+          alt?: string
+          created_at?: string
+          group_id?: string
+          height?: number
+          id?: string
+          position?: number
+          storage_path?: string
+          updated_at?: string
+          width?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "task_group_assets_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "task_groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       task_groups: {
         Row: {
           created_at: string
