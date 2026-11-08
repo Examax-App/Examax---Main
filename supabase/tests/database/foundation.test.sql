@@ -4,7 +4,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(94);
+select plan(96);
 
 -- ══ Fixtures (as postgres) ═══════════════════════════════════════════════
 
@@ -96,6 +96,7 @@ select throws_ok($$ select public.finish_session(gen_random_uuid()) $$, '42501',
 select throws_ok($$ select public.get_hint(gen_random_uuid(), 1) $$, '42501', null, 'anon cannot call get_hint');
 select throws_ok($$ select public.add_session_task(gen_random_uuid(), 1) $$, '42501', null, 'anon cannot call add_session_task');
 select throws_ok($$ select public.consume_ai_question() $$, '42501', null, 'anon cannot call consume_ai_question');
+select throws_ok($$ select private.ensure_profile() $$, '42501', null, 'anon cannot call the private RPC bodies directly');
 
 reset role;
 
@@ -113,6 +114,7 @@ select throws_ok($$ insert into public.attempts (user_id, task_id, session_id, s
 select throws_ok($$ insert into public.ai_usage_daily (user_id, day) values ('aaaaaaaa-0000-4000-8000-000000000001', current_date) $$, '42501', null, 'a student cannot write AI usage directly');
 select lives_ok($$ update public.profiles set first_name = 'Ala' where id = 'aaaaaaaa-0000-4000-8000-000000000001' $$, 'a student edits their first name');
 select throws_ok($$ update public.profiles set created_at = now() $$, '42501', null, 'a student cannot edit other profile columns');
+select throws_ok($$ select * from private.grade_closed('closed_single', '{"choice":"A"}', '{"choice":"A"}', 1::smallint) $$, '42501', null, 'a student cannot call any other private function');
 
 -- ══ Learning mode: retry, reveal, first attempt ══════════════════════════
 

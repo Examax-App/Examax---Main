@@ -31,7 +31,7 @@ Contents:
 - **Timestamps.** `created_at timestamptz not null default now()` and `updated_at timestamptz not null default now()`. One trigger function, `private.set_updated_at()`, keeps `updated_at` current. Insert-only tables (`attempts`, `private.signup_failures`) have `created_at` only.
 - **Indexes.** Every foreign key column has an index; Postgres doesn't add these itself. Indexes for RLS predicates and hot queries are listed per table.
 - **Enums.** Postgres enum types for small closed sets: `task_type`, `task_status`, `paper_session`, `session_kind`, `session_mode`, `session_status`, `attempt_status`, `plan_tier`.
-- **Schemas.** `public` holds the tables and the RPCs the app calls over the Data API. `private` is **not exposed** to the Data API. It holds trigger functions, internal helpers and `signup_failures`.
+- **Schemas.** `public` holds the tables and the RPCs the app calls over the Data API. `private` is **not exposed** to the Data API, and stays out of the project's exposed schemas. It holds trigger functions, internal helpers, `signup_failures` and the security definer bodies of the seven RPCs ([section 5](#5-server-side-functions)).
 - **Table grants.** Since 2026-10-30 Supabase no longer exposes new `public` tables to the Data API automatically, and default privileges differ per project. So the first migration revokes the defaults:
 
   ```sql
@@ -47,9 +47,9 @@ Contents:
   revoke execute on function <each new function> from public, anon;
   ```
 
-  `grant execute … to authenticated` is given only to the RPCs the app calls ([section 5](#5-server-side-functions)). Internal helpers stay in `private`, which isn't exposed, and have no grant to `anon` or `authenticated`. A test proves `anon` can't call any RPC.
+  `grant execute … to authenticated` is given only to the RPCs the app calls and to their seven bodies in `private` ([section 5](#5-server-side-functions)). `authenticated` gets `usage` on schema `private` for those bodies; every other function and table in `private` has no grant to `anon` or `authenticated`. `anon` and `public` get nothing in `private`. Tests prove `anon` can't call any RPC or any body, and `authenticated` can't call any other `private` function.
 - **RLS.** Enabled on every table, with no exceptions. Policies name their role (`to anon`, `to authenticated`) and wrap `(select auth.uid())`, so it's evaluated once per statement. User-table policies also require `(select auth.uid()) is not null`.
-- **Security definer.** Only where a function must read locked rows or write rows the student may not. Each such function has `set search_path = ''`, uses schema-qualified names, checks `(select auth.uid())` in its body, and is granted to `authenticated` only.
+- **Security definer.** Only where a function must read locked rows or write rows the student may not. Each such function lives in `private`, has `set search_path = ''`, uses schema-qualified names, checks `(select auth.uid())` in its body, and is granted to `authenticated` only. No security definer function sits in `public`, the exposed API schema (Supabase advisor lint 0029).
 - **Error codes.** RPCs refuse with custom SQLSTATEs. PostgREST returns these in the error's `code`, so the app can show the right message:
 
   | Code | Meaning |
@@ -360,7 +360,7 @@ Each table here holds one student's data, readable by its owner only (`(select a
 **Creating the profile never blocks sign-up.**
 
 1. `private.handle_new_user()` is an `after insert` trigger on `auth.users`: `security definer` with `search_path = ''`. It inserts the `profiles` row and the `user_plans` row, both `on conflict do nothing`, inside a `begin … exception when others` block. A failure is written to `private.signup_failures` (`id`, `user_id`, `error text`, `created_at`, and no other personal data). It then raises a `WARNING`, and the sign-up goes through. It never reads `raw_user_meta_data`, which the user can edit.
-2. `public.ensure_profile()` is `security definer`, granted to authenticated, and works for the caller's own `auth.uid()` only. It does the same two inserts `on conflict do nothing` and returns the profile. The dashboard's server helper (`lib/db/server.ts`) calls it the first time it resolves a signed-in user in a request, so a profile the trigger failed to make is created on first use. The login, callback and auth files aren't changed.
+2. `public.ensure_profile()` (a security invoker wrapper over the security definer body `private.ensure_profile()`, [section 5](#5-server-side-functions)) is granted to authenticated and works for the caller's own `auth.uid()` only. It does the same two inserts `on conflict do nothing` and returns the profile. The dashboard's server helper (`lib/db/server.ts`) calls it the first time it resolves a signed-in user in a request, so a profile the trigger failed to make is created on first use. The login, callback and auth files aren't changed.
 3. **Production backfill:** a separate migration, `…_backfill_profiles.sql`, runs `insert into profiles (id) select id from auth.users on conflict do nothing`, and the same for `user_plans`. It's idempotent and safe to re-run, and a test runs it twice and checks that nothing changes.
 
 ### user_plans
@@ -508,7 +508,12 @@ It's in `private`, has no grant to `anon` or `authenticated`, and has RLS on wit
 
 ## 5. Server-side functions
 
-The **RPCs** are in `public`, `security definer`, with `search_path = ''`. `execute` is revoked from `public` and `anon` and granted to `authenticated` only. Each starts by checking `(select auth.uid()) is not null` (`EX401`).
+Each **RPC** comes in two parts with the same name and signature:
+
+- **The body** is in `private`: `security definer`, `search_path = ''`, schema-qualified names. It starts by checking `(select auth.uid()) is not null` (`EX401`) and does every other check itself.
+- **The wrapper** is in `public`: `security invoker`, `search_path = ''`, one `select` that passes its arguments to the body. It's what the app calls over the Data API.
+
+Both have `execute` revoked from `public` and `anon` and granted to `authenticated` only, and `authenticated` has `usage` on schema `private` for the bodies. The split exists because Supabase's advisor (lint 0029) flags any security definer function that signed-in users can call on the exposed API; the bodies keep their rights, but outside the exposed schema.
 
 | RPC | Does |
 | --- | --- |
@@ -658,6 +663,9 @@ Rules:
   4. `storage`: the buckets and `storage.objects` policies.
   5. `functions`: sections 5 and 6.
   6. `backfill_profiles`: idempotent; for production later.
+  7. `rpc_wrappers`: moves the seven RPC bodies to `private` and puts security invoker wrappers in `public` ([section 5](#5-server-side-functions)).
+
+  The files are named after the version the dev project records when a migration is applied, so the repo and the database share one history.
 - **Seed:** `supabase/seed.sql`, generated by `scripts/db/seed-curriculum.ts`. Reference data only, no CKE tasks.
 - **Applying:** first to the **local stack** (`supabase start`, Docker), then to the hosted dev project once it exists, through an MCP server scoped to it. Before any hosted write, `get_project` confirms the ref and name, and that it isn't `eijggddzbwjtmpifoalj`. The repo's `.mcp.json` `supabase` server is production-scoped and is never used.
 - **Advisors:** `supabase db advisors` locally, then `get_advisors` (security and performance) on the hosted dev project. Every finding is fixed in a new migration.
