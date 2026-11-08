@@ -63,3 +63,6 @@ next-env.d.ts
 
 # Private
 /DesignRules/
+
+# CKE pilot: downloaded PDFs, page renders, transcription and figures (never committed; the database and Storage are the source of truth)
+/.cke-cache/

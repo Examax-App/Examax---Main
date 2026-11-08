@@ -26,6 +26,7 @@
     "lint:fix": "eslint --fix",
     "typecheck": "next typegen && tsc --noEmit",
     "check": "pnpm typecheck && pnpm lint && pnpm build",
+    "cke:fetch": "node scripts/cke/fetch.mts",
     "audit:prod": "pnpm audit --prod",
     "film:studio": "remotion studio",
     "film:audio": "python3 remotion/audio/compose.py",
