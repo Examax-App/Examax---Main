@@ -13,8 +13,12 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { register } from "node:module";
 import { join } from "node:path";
-import { CACHE, DOCUMENTS, SCALE } from "./paper.mts";
+
+// The repo's TypeScript modules load through the same hook as scripts/db (extension-less imports).
+register("../db/alias-hook.mjs", import.meta.url);
+const { CACHE, DOCUMENTS, SCALE } = await import("./paper");
 
 async function download(url: string, file: string) {
   if (existsSync(file)) return readFileSync(file);
