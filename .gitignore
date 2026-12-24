@@ -94,3 +94,31 @@ __pycache__/
 !/.claude/skills/supabase/
 !/.claude/skills/supabase-postgres-best-practices/
 /Claude outputs/
+
+# Kept on the maintainers' machines, not in the public repository
+/supabase/
+/tests/
+/playwright.config.ts
+/.github/workflows/playwright.yml
+/docs/*
+!/docs/images/
+/Design/
+/DESIGN.md
+/PRODUCT.md
+/AGENTS.md
+/CLAUDE.md
+/.claude/
+/.mcp.json
+/skills-lock.json
+# Of the scripts, only what the build, `pnpm dev` and the app's own imports need
+/scripts/*
+!/scripts/build/
+/scripts/build/*
+!/scripts/build/check.mjs
+!/scripts/dev/
+!/scripts/cke/
+/scripts/cke/*
+!/scripts/cke/env.ts
+!/scripts/cke/paper.ts
+!/scripts/cke/paths.ts
+!/scripts/cke/catalog.ts
