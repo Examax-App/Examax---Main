@@ -265,7 +265,7 @@ export function ToolkitSection() {
       <SectionHeader
         id="toolkit-heading"
         icon={LayoutDashboard}
-        eyebrow="Panel nauczyciela"
+        eyebrow="W przygotowaniu"
         title="Panel nauczyciela"
         sub="Widzisz postępy uczniów, najważniejsze braki i tematy, które warto przećwiczyć z klasą."
       />

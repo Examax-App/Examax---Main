@@ -5,7 +5,6 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { AgentsHero } from "@/components/agents/AgentsHero";
 import { TeamSection } from "@/components/agents/TeamSection";
 import { WorkSection } from "@/components/agents/WorkSection";
-import { FilmSection } from "@/components/agents/FilmSection";
 import { GridSection } from "@/components/roadmap/sections";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { breadcrumbStructuredData, pageMetadata } from "@/lib/seo";
@@ -32,8 +31,8 @@ export const metadata: Metadata = pageMetadata({
  *
  *   hero: floating team + live window → AgentsHero
  *   your agents: builder + list       → TeamSection #team
- *   how they work: one row of two     → WorkSection #work
- *   the agent at work: Remotion film  → FilmSection #film
+ *   how they work                     → WorkSection #work
+ *   the agent at work: Remotion film  → FilmSection, off the page since 23 Dec 2026: it shows routines the app does not have
  *   closing band                      → CtaBand
  */
 export default function AgentsPage() {
@@ -51,7 +50,6 @@ export default function AgentsPage() {
         <AgentsHero />
         <TeamSection />
         <WorkSection />
-        <FilmSection />
         {/* The reference's empty ruled strip between the last band and the CTA notch */}
         <GridSection innerClassName="h-12" />
         <CtaBand

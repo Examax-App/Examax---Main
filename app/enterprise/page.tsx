@@ -14,7 +14,7 @@ import { breadcrumbStructuredData, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Dla szkół i placówek",
   description:
-    "Roadmapy, zadania CKE i postępy każdego ucznia w jednym panelu nauczyciela. Licencja dla szkół i placówek, z miesiącem pilotażu za darmo.",
+    "Zadania CKE, roadmapa i Korepetytor AI dla uczniów. Panel nauczyciela i raporty klasowe są w przygotowaniu. Miesiąc pilotażu za darmo.",
   path: "/enterprise",
   social: {
     title: "Examax dla szkół — Enterprise",
@@ -25,12 +25,16 @@ export const metadata: Metadata = pageMetadata({
 /** PLACEHOLDER COPY — terms of the pilot and the licence are illustrative. */
 const FAQS = [
   {
+    question: "Co jest jeszcze w przygotowaniu?",
+    answer: "Konta dla klas, panel nauczyciela, raporty klasowe i logowanie kontem szkoły. Zakres i termin ustalamy podczas rozmowy.",
+  },
+  {
     question: "Kto może skorzystać z Examax dla szkół?",
     answer: "Examax jest dla szkół podstawowych, liceów, techników oraz innych placówek przygotowujących uczniów do egzaminów CKE — od egzaminu ósmoklasisty po maturę.",
   },
   {
     question: "Jak wygląda pilotaż?",
-    answer: "Pilotaż zaczynamy od wybranej klasy lub grupy uczniów. Przez 30 dni szkoła może sprawdzić platformę, pracę uczniów i narzędzia dla nauczycieli przed wdrożeniem na większą skalę.",
+    answer: "Pilotaż zaczynamy od wybranej klasy lub grupy uczniów. Przez 30 dni szkoła może sprawdzić platformę i pracę uczniów przed wdrożeniem na większą skalę.",
   },
   {
     question: "Jak liczona jest cena?",
@@ -42,11 +46,11 @@ const FAQS = [
   },
   {
     question: "Czy uczniowie potrzebują osobnych kont?",
-    answer: "Uczniowie korzystają z własnych kont Examax lub kont szkolnych — zależnie od sposobu wdrożenia wybranego przez placówkę.",
+    answer: "Tak, każdy uczeń ma własne konto Examax. Logowanie kontem szkoły jest w przygotowaniu.",
   },
   {
     question: "Czy nauczyciel widzi rozmowy ucznia z Korepetytorem AI?",
-    answer: "Nie. Nauczyciele widzą wyniki nauki, aktywność i postępy uczniów, ale prywatne rozmowy z Korepetytorem AI pozostają prywatne.",
+    answer: "Nie. Panel nauczyciela, który przygotowujemy, pokaże wyniki i postępy uczniów, ale rozmowy z Korepetytorem AI pozostaną prywatne.",
   },
   {
     question: "Co się dzieje po roku szkolnym?",

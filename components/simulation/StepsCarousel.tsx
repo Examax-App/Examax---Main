@@ -140,7 +140,7 @@ const STEPS: Story[] = [
             Dodano do roadmapy
           </p>
           <div className="mt-2 space-y-1 border-t border-ash pt-2 sm:mt-3 sm:space-y-1.5 sm:pt-3">
-            {["Stereometria · 2 lekcje", "Planimetria · 6 zadań", "Statystyka · quiz"].map((row) => (
+            {["Stereometria · 2 tematy", "Planimetria · 6 zadań", "Statystyka · quiz"].map((row) => (
               <p key={row} className="flex items-center gap-1.5 text-[8px] text-steel sm:text-xs">
                 <CircleCheck className="size-2.5 text-vivid-green sm:size-3.5" strokeWidth={2} />
                 {row}

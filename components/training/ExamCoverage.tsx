@@ -15,8 +15,6 @@ import type { IconComponent } from "@/lib/icon";
  * extended level, as the column says), drawn as the footer draws them — chip
  * and name. The pills carry the first year the sheet archive goes back to.
  * Only what is available today is listed.
- *
- * PLACEHOLDER DATA — the archive years are illustrative.
  */
 
 type Subject = { name: string; icon: IconComponent; accent: Accent; since?: string };
@@ -29,8 +27,8 @@ const SUBJECTS: Subject[] = [
 
 const COLUMNS: Array<{ label: string; since: string }> = [
   { label: "Egzamin ósmoklasisty", since: "Od 2019" },
-  { label: "Matura podstawowa", since: "Od 2015" },
-  { label: "Matura rozszerzona", since: "Od 2015" },
+  { label: "Matura podstawowa", since: "Od 2023" },
+  { label: "Matura rozszerzona", since: "Od 2023" },
 ];
 
 function SubjectMark({ subject, since }: { subject: Subject; since?: string }) {

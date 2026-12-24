@@ -133,11 +133,11 @@ export function CoverageBand() {
 
 type Feature = { icon: IconComponent; label: string; tip?: string };
 
-const COLUMNS: Array<{ heading: string; items: Feature[] }> = [
+const COLUMNS: Array<{ heading: string; soon?: true; items: Feature[] }> = [
   {
     heading: "Dla uczniów",
     items: [
-      { icon: Route, label: "Indywidualny plan przygotowania", tip: "Cały materiał rozpisany na tygodnie aż do dnia egzaminu." },
+      { icon: Route, label: "Indywidualny plan przygotowania", tip: "Cały materiał egzaminu rozpisany na działy i tematy." },
       { icon: Timer, label: "Zadania i arkusze CKE", tip: "Pełne arkusze na czas, z raportem po każdym." },
       { icon: Zap, label: "Wsparcie AI podczas nauki", tip: "Tłumaczy zadania krok po kroku i pamięta błędy ucznia." },
       { icon: InfinityIcon, label: "Bez limitu lub własne limity", tip: "Każdy uczeń korzysta ze wszystkiego bez limitu — albo w limitach, które ustala szkoła. Przez cały rok szkolny." },
@@ -145,6 +145,7 @@ const COLUMNS: Array<{ heading: string; items: Feature[] }> = [
   },
   {
     heading: "Dla nauczycieli",
+    soon: true,
     items: [
       { icon: LayoutDashboard, label: "Panel klasy", tip: "Postępy, słabe działy i gotowość każdego ucznia w jednym widoku." },
       { icon: BarChart3, label: "Raporty klasowe", tip: "Wyniki klasy w podziale na działy wymagań CKE." },
@@ -154,6 +155,7 @@ const COLUMNS: Array<{ heading: string; items: Feature[] }> = [
   },
   {
     heading: "Dla dyrekcji",
+    soon: true,
     items: [
       { icon: Gauge, label: "Wyniki całego rocznika", tip: "Jedna liczba dla każdej klasy i całego rocznika, aktualna na bieżąco." },
       { icon: Building2, label: "Zarządzanie wieloma klasami", tip: "Wspólny panel dla sieci szkół i samorządów." },
@@ -266,7 +268,10 @@ export function OfferSection() {
           <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {COLUMNS.map((column) => (
               <div key={column.heading}>
-                <h4 className="text-body font-medium text-charcoal">{column.heading}</h4>
+                <h4 className="flex flex-wrap items-center gap-2 text-body font-medium text-charcoal">
+                  {column.heading}
+                  {column.soon ? <span className="rounded-md bg-ash px-1.5 py-0.5 text-xs font-medium text-slate">W przygotowaniu</span> : null}
+                </h4>
                 <ul className="mt-4 flex flex-col gap-3 text-body text-steel">
                   {column.items.map((item) => (
                     <li key={item.label} className="flex items-center gap-3">
@@ -293,7 +298,7 @@ export function OfferSection() {
             title="30 dni za darmo"
             strip={<DayStrip month="Wrzesień 2026" note="start!" days={[["nd", 30], ["pon", 31], ["wt", 1], ["śr", 2], ["czw", 3]]} />}
           >
-            Pierwsza klasa korzysta z <strong className="font-semibold text-charcoal">pełnego Examaxa</strong> — razem z panelem nauczyciela — bez opłat przez
+            Pierwsza klasa korzysta z <strong className="font-semibold text-charcoal">pełnego Examaxa</strong> bez opłat przez
             cały pierwszy miesiąc.
           </TermCard>
           <TermCard

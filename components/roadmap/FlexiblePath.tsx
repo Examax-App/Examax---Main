@@ -51,14 +51,14 @@ const TABS: Tab[] = [
   },
   {
     icon: ListChecks,
-    title: "Quiz zamiast lekcji",
-    description: "Znasz temat? Zrób sam quiz — dobry wynik zalicza temat bez przerabiania lekcji.",
+    title: "Od razu do quizu",
+    description: "Znasz temat? Zrób sam quiz — dobry wynik przybliża Cię do opanowania tematu.",
     cta: { label: "Zobacz trening", href: "/training" },
   },
   {
     icon: RefreshCcw,
     title: "Plan reaguje na wyniki",
-    description: "Słabszy wynik w quizie? Plan proponuje powtórkę tematu i odpowiednio przesuwa resztę tygodnia.",
+    description: "Słabszy wynik w quizie? Plan proponuje powtórkę tematu, zanim pójdziesz dalej.",
     cta: { label: "Poznaj Korepetytora AI", href: "/agents" },
   },
 ];
@@ -161,7 +161,7 @@ export function FlexiblePath() {
 /* ── Stage 1: every node open ────────────────────────────────────────────── */
 
 const KINDS = {
-  LEKCJA: "bg-blue-100 text-blue-600",
+  TEORIA: "bg-blue-100 text-blue-600",
   QUIZ: "bg-green-100 text-green-600",
   POWTÓRKA: "bg-yellow-100 text-yellow-700",
   ARKUSZ: "bg-orange-100 text-orange-600",
@@ -171,14 +171,14 @@ const KINDS = {
 type Kind = keyof typeof KINDS;
 
 const ROWS: Array<Array<[Kind, string]>> = [
-  [["LEKCJA", "Funkcja liniowa"], ["QUIZ", "Procenty"], ["POWTÓRKA", "Potęgi"], ["ARKUSZ", "Matura 2024"], ["AI", "Wyjaśnij błąd"]],
-  [["QUIZ", "Ciągi"], ["LEKCJA", "Trygonometria"], ["QUIZ", "Prawdopodobieństwo"], ["POWTÓRKA", "Równania"], ["LEKCJA", "Planimetria"]],
-  [["LEKCJA", "Lektury"], ["QUIZ", "Środki stylistyczne"], ["LEKCJA", "Rozprawka"], ["POWTÓRKA", "Epoki literackie"], ["AI", "Sprawdź tezę"]],
-  [["QUIZ", "Past Simple"], ["LEKCJA", "Reported Speech"], ["POWTÓRKA", "Phrasal verbs"], ["ARKUSZ", "E8 2024"], ["QUIZ", "Słownictwo"]],
-  [["AI", "Ułóż plan tygodnia"], ["LEKCJA", "Stereometria"], ["QUIZ", "Funkcja kwadratowa"], ["ARKUSZ", "Matura 2023"], ["POWTÓRKA", "Ułamki"]],
-  [["POWTÓRKA", "Procenty"], ["LEKCJA", "Logarytmy"], ["QUIZ", "Statystyka"], ["AI", "Podobne zadanie"], ["LEKCJA", "Wielomiany"]],
-  [["QUIZ", "Romantyzm"], ["LEKCJA", "Pozytywizm"], ["QUIZ", "Reading"], ["POWTÓRKA", "Lektury"], ["ARKUSZ", "E8 2023"]],
-  [["LEKCJA", "Geometria"], ["QUIZ", "Równania"], ["POWTÓRKA", "Funkcje"], ["AI", "Wyjaśnij krok"], ["QUIZ", "Writing"]],
+  [["TEORIA", "Funkcja liniowa"], ["QUIZ", "Procenty"], ["POWTÓRKA", "Potęgi"], ["ARKUSZ", "Matura 2024"], ["AI", "Wyjaśnij błąd"]],
+  [["QUIZ", "Ciągi"], ["TEORIA", "Trygonometria"], ["QUIZ", "Prawdopodobieństwo"], ["POWTÓRKA", "Równania"], ["TEORIA", "Planimetria"]],
+  [["TEORIA", "Lektury"], ["QUIZ", "Środki stylistyczne"], ["TEORIA", "Rozprawka"], ["POWTÓRKA", "Epoki literackie"], ["AI", "Sprawdź tezę"]],
+  [["QUIZ", "Past Simple"], ["TEORIA", "Reported Speech"], ["POWTÓRKA", "Phrasal verbs"], ["ARKUSZ", "E8 2024"], ["QUIZ", "Słownictwo"]],
+  [["AI", "Od czego zacząć"], ["TEORIA", "Stereometria"], ["QUIZ", "Funkcja kwadratowa"], ["ARKUSZ", "Matura 2023"], ["POWTÓRKA", "Ułamki"]],
+  [["POWTÓRKA", "Procenty"], ["TEORIA", "Logarytmy"], ["QUIZ", "Statystyka"], ["AI", "Podobne zadanie"], ["TEORIA", "Wielomiany"]],
+  [["QUIZ", "Romantyzm"], ["TEORIA", "Pozytywizm"], ["QUIZ", "Reading"], ["POWTÓRKA", "Lektury"], ["ARKUSZ", "E8 2023"]],
+  [["TEORIA", "Geometria"], ["QUIZ", "Równania"], ["POWTÓRKA", "Funkcje"], ["AI", "Wyjaśnij krok"], ["QUIZ", "Writing"]],
 ];
 
 function NodePill({ kind, topic }: { kind: Kind; topic: string }) {
@@ -219,7 +219,7 @@ function NodeMarquee() {
 /* ── Stage 2: a quiz instead of the lesson ───────────────────────────────── */
 
 const MODES: Array<{ key: string; label: string; icon: IconComponent }> = [
-  { key: "lesson", label: "Lekcja", icon: BookOpen },
+  { key: "lesson", label: "Teoria", icon: BookOpen },
   { key: "quiz", label: "Quiz", icon: ListChecks },
   { key: "example", label: "Przykład", icon: Lightbulb },
   { key: "diagram", label: "Schemat", icon: Shapes },
@@ -319,11 +319,11 @@ function QuizWindow() {
 const RESULTS: Sheet[] = [
   { exam: "matura", name: "Quiz · Procenty", detail: "Matura · wynik 45%", task: "Procenty → powtórka w czwartek", icon: Sigma },
   { exam: "e8", name: "Quiz · Ułamki", detail: "Ósmoklasista · wynik 92%", task: "Ułamki → temat zaliczony", icon: Sigma },
-  { exam: "matura", name: "Lekcja · Ciągi", detail: "Matura · ukończona", task: "Ciągi → quiz w sobotę", icon: Sigma },
+  { exam: "matura", name: "Teoria · Ciągi", detail: "Matura · ukończona", task: "Ciągi → quiz w sobotę", icon: Sigma },
   { exam: "e8", name: "Quiz · Past Simple", detail: "Ósmoklasista · wynik 58%", task: "Past Simple → powtórka w piątek", icon: Languages },
   { exam: "matura", name: "Arkusz 2024", detail: "Matura · 31 z 50 pkt", task: "Funkcje → więcej czasu w tygodniu", icon: FileText },
   { exam: "e8", name: "Quiz · Lektury", detail: "Ósmoklasista · wynik 74%", task: "Lektury → przykłady w piątek", icon: BookMarked },
-  { exam: "matura", name: "Quiz · Pochodne", detail: "Rozszerzona · wynik 40%", task: "Pochodne → lekcja od nowa", icon: Sigma },
+  { exam: "matura", name: "Quiz · Pochodne", detail: "Rozszerzona · wynik 40%", task: "Pochodne → teoria od nowa", icon: Sigma },
   { exam: "matura", name: "Quiz · Reading", detail: "Matura · wynik 88%", task: "Reading → temat zaliczony", icon: Languages },
 ];
 

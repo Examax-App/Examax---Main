@@ -1,5 +1,7 @@
-/** Where the site's contact links and forms send mail: support and everything general. */
+/** Help with an account or a payment: the support form. */
 export const CONTACT_EMAIL = "pomoc@examax.app";
+/** Everything general: the address search engines are given. */
+export const GENERAL_EMAIL = "contact@examax.app";
 /** Schools and institutions: the sales form and the contact hub's Sales card. */
 export const SALES_EMAIL = "instytucje@examax.app";
 

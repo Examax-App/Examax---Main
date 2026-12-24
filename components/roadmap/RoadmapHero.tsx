@@ -55,7 +55,7 @@ export function RoadmapHero() {
             className="animate-slide-up-fade mt-5 text-pretty text-base text-steel sm:text-xl"
             style={{ "--offset": "10px", "--delay": "200ms" } as React.CSSProperties}
           >
-            Wymagania egzaminacyjne rozpisane na tematy i&nbsp;tygodnie. W&nbsp;jednym planie widzisz, czego się uczyć, co już umiesz i&nbsp;nad czym pracować dalej.
+            Wymagania egzaminacyjne rozpisane na działy i&nbsp;tematy. W&nbsp;jednym planie widzisz, czego się uczyć, co już umiesz i&nbsp;nad czym pracować dalej.
           </p>
         </div>
         <div

@@ -11,7 +11,7 @@ import { register } from "node:module";
 
 register("./alias-hook.mjs", import.meta.url);
 
-const { CHAPTERS, SUBJECT_DATA, slugify } = await import("../../lib/dashboard/curriculum.ts");
+const { CHAPTERS, SUBJECT_DATA, slugify } = await import("../../lib/dashboard/curriculum");
 
 const q = (value: string | null | undefined) => (value === null || value === undefined ? "null" : `'${value.replace(/'/g, "''")}'`);
 

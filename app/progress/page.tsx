@@ -16,7 +16,7 @@ import { breadcrumbStructuredData, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Śledzenie postępów",
   description:
-    "Każde zadanie, lekcja i quiz trafia do statystyk od razu — opanowanie tematów, skuteczność, seria nauki i gotowość do egzaminu CKE w jednym miejscu.",
+    "Każde zadanie, quiz i arkusz trafia do statystyk od razu — opanowanie tematów, skuteczność, seria nauki i gotowość do egzaminu CKE w jednym miejscu.",
   path: "/progress",
   social: { description: "Zobacz, ile już umiesz, co się poprawiło i co ćwiczyć dalej — od pierwszego zadania do dnia egzaminu." },
 });

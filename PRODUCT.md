@@ -4,21 +4,18 @@
 
 Examax is an AI-powered exam preparation platform built specifically for the Polish CKE examinations. Its goal is to become the best available tool for Polish students preparing for these exams — and to stay honest about how it gets them there: the student does the work, and AI helps them understand it.
 
-This file describes **what the product is and why it exists**. For engineering conventions and how AI coding agents should work in this repository, see `CLAUDE.md` (Claude Code specific) and `AGENTS.md` (universal, for any AI coding agent).
+This file describes **what the product is and why it exists**. For engineering conventions and how AI coding agents should work in this repository, see `AGENTS.md`.
 
 ---
 
-## Current Status — Public Preview
+## Current Status: 1.0
 
-Examax is in **public preview**. The marketing site is live; the learning platform itself is not open yet.
+Version 1.0 is the first complete version: the public site, accounts and the learning platform.
 
-- **What is live:** every product page (Trening, Roadmapa, Postępy, Symulacja, Korepetytor AI), the subject pages (Matematyka, Język polski, Język angielski), pricing, the enterprise page for schools, About, the changelog (Aktualności) and Contact.
-- **Accounts:** sign-up and login work — e-mail and password (confirmed by an activation link), a sign-in link by e-mail, Google and Microsoft. Facebook is listed but unavailable until Meta's verification is done; passkeys and school SSO still say they are not available yet. Every form is protected by Cloudflare Turnstile.
-- **After signing in:** a temporary page (`/welcome`) greets the student and says the dashboard is still being prepared. It holds the account settings: change e-mail, change or set the password, log out, delete the account.
-- **What does not exist publicly:** the dashboard. It was removed from the build before the preview went live and returns once the learning platform opens.
-- **Not built yet, linked on purpose:** Documentation, Help Center, Reviews, Careers, the tutors page and the legal pages. Their links land on the site's 404 until each page exists.
-
-When the platform opens, the changelog (`/updates`) announces it first.
+- **Public site:** the product pages, the subject pages (Matematyka, Język polski, Język angielski), pricing, the page for schools, About, the changelog, Contact and the legal pages.
+- **Accounts:** e-mail and password, a sign-in link, Google, Microsoft and passkeys (examax.app only). Facebook and school SSO are not available yet. Every form is protected by Cloudflare Turnstile.
+- **Learning platform:** onboarding, Start, Trening, Roadmapa, Postępy, Symulacje, Korepetytor AI, notifications, settings and plans. A build serves it only when it is switched on (see `README.md`, Deployment).
+- **Not built yet, linked on purpose:** Documentation, Help Center, Reviews, Careers and the tutors page. Their links land on the site's 404 until each page exists.
 
 ---
 
@@ -87,8 +84,6 @@ A personalized landing page after login, shown after a short onboarding flow. It
 - Quick actions
 - Recent activity
 
-*Not part of the public preview — see Current Status.*
-
 ### Roadmap
 A structured, tree-like learning path, one per supported exam. Roadmap nodes (e.g. Introduction → Exam Tips → Fractions → Percentages → Geometry → Algebra → …) are **never locked** — students can freely skip ahead. Each node tracks its own completion percentage independently.
 
@@ -119,18 +114,41 @@ These rules apply to every part of the product and every plan, including Free.
 1. **Original CKE tasks, unchanged.** Examax does not write its own exam tasks and never presents CKE's tasks as its own. Tasks come from official CKE papers, unmodified, always with their source. What Examax adds is better explanation.
 2. **Understanding over answers.** The AI leads with questions, one step at a time. In the exam there is no chat — only what the student understands remains.
 3. **No ads, ever.** No advertising and no sponsored content, in any plan. Examax should grow because students recommend it.
-4. **Never lock learning.** Roadmap topics are never locked; practice is never capped by a hard content limit.
+4. **Never lock learning.** Roadmap topics are never locked. Practice has a daily allowance per plan (see Settled Decisions), and a review of the student's own mistakes is always open.
 5. **Honest numbers.** The product shows real results and real progress. Marketing never claims users, scores or testimonials Examax does not have.
 
 ---
 
-## Navigation Structure
+## The Student's Path (learning platform, in development)
 
-- **Home**
-- **Practice**
-- **Roadmap**
-- **Korepetytor AI** (also globally accessible, not just its own tab)
-- **Profile / Settings**
+1. **Sign up or sign in** on the site (e-mail, sign-in link, Google, Microsoft, passkey).
+2. **Onboarding**, once per account, one question per screen, resumable if left halfway:
+   - welcome and name;
+   - the exam (E8 or Matura, or "just exploring") and its level;
+   - the subjects and the exam date;
+   - how confident the student feels, and the topics they already know;
+   - where they heard about Examax;
+   - reminders (push and e-mail);
+   - a passkey;
+   - the plan.
+
+   Then a short preparation screen, and Start.
+3. **The dashboard.** An icon rail on the left switches between the areas. Each area has its own side panel and one main content panel:
+   - **Start (Dziś):** what to do today, where the student left off, and recent work. Each subject has its own page.
+   - **Trening:** build a training (subject, topics, difficulty, length), discover, history, saved tasks, and "Do powtórki", the review of the student's own mistakes.
+   - **Roadmapa:** the plan to the exam date, by subject, chapter and topic, each topic with its status.
+   - **Postępy:** accuracy, activity and results; strong and weak topics.
+   - **Symulacje:** full CKE papers under exam timing, with a report afterwards.
+   - **Korepetytor AI:** conversations, the student's own tutors and the AI's memory. Also available from inside a task.
+   - **Ustawienia:** account and security, notifications, appearance, privacy and data, exam profiles, learning preferences, subscription.
+4. **A task**, in practice or a simulation, reads like the CKE arkusz. After an answer, one sheet shows:
+   - the answer;
+   - where it went wrong;
+   - how to solve it (Examax's steps, or CKE's official solution);
+   - a similar example;
+   - CKE's marking rules, folded, with their source.
+
+   Examax's own explanations are always labelled as Examax's.
 
 The public site's navigation: **Produkt** (the five product parts), **Materiały** (exams, audiences, subjects), **O nas** (company, help, updates), **Cennik**, **Dla Instytucji**.
 
@@ -142,14 +160,26 @@ Examax is being built as a **real commercial product** with a tiered subscriptio
 
 | Plan | Price | For |
 | --- | --- | --- |
-| **Free** | 0 zł | A genuinely useful start: the roadmap, unlimited practice, official CKE papers, the diagnostic quiz, 15 AI questions a day, a trial simulation |
+| **Free** | 0 zł | A genuinely useful start: the roadmap, unlimited practice, official CKE papers, the diagnostic quiz, 3 AI questions a day, a trial simulation |
 | **Pro** | 49 zł / month | Serious preparation: 150 AI questions a day, 4 simulations a month, AI quizzes, AI-marked essays, readiness score, smart repetitions, error analysis |
 | **Max** | 79 zł / month | Everything, unlimited: the highest AI limit, memory of the student's mistakes, the strongest model, unlimited simulations, AI study sessions, a plan to exam day, weekly reports, a parent view |
 | **Enterprise** | Custom | Schools and institutions: class and year accounts, a teacher panel, class reports, SSO, a GDPR agreement, invoicing, a dedicated contact |
 
 Paying yearly charges 10 months for 12.
 
+Paid plans are bought on Stripe's hosted Checkout, through a session the server creates; a plan will change only when a Stripe webhook confirms it, never on the page the customer returns to.
+
 The guiding pricing principle: **do not limit learning itself.** Core practice, lessons, and roadmap progress are not gated by a hard content cap — doing so creates the wrong incentive (students hoarding questions instead of practicing freely) and works against the product's purpose. Premium tiers unlock **premium capabilities** instead: full simulations, expanded AI usage, AI-generated quizzes and sessions, deeper analytics and personalization. The Free plan is intended to remain good enough that a student can meaningfully improve without ever paying.
+
+---
+
+## Settled Decisions
+
+- **Topic statuses** are exactly four: Do odkrycia → W nauce → Przećwiczony → Opanowany. "W toku" is only for an active session.
+- **Practice limits** are set per plan (2026-11-20): questions per quiz 20 / 40 / 60, quizzes a day 15 / 30 / 50 and questions a day 100 / 300 / 600 on Free / Pro / Max, on the Europe/Warsaw day, enforced on the server. A review of verified mistakes and simulations don't count; a whole paper as a training is exempt from the per-quiz length.
+- **Learning mode** allows one try per task, then shows the worked solution (as built on 2026-11-13).
+- **Free AI** is one shared pool of 3 questions a day. AI summaries on Free are blurred with "Odblokuj". Non-AI learning stays free and uncounted.
+- **Upsells:** at most one per screen.
 
 ---
 
@@ -172,31 +202,28 @@ Examax's visual identity is inspired by modern, premium SaaS products — Dub ab
 - Official exam marks (E8, Matura, CKE) are used as they are, never redrawn
 - Motion is smooth, subtle and intentional; product films are built with Remotion from the same components as the UI
 
-The `DesignRules/` folder holds the references and `DESIGN.md` — the source of truth for visual decisions (see `CLAUDE.md` / `AGENTS.md` for how contributors are expected to use them).
+The `Design/` folder holds the references and `Design/designRules/DESIGN.md` (linked at the repo root as `DESIGN.md`) — the source of truth for visual decisions (see `AGENTS.md` for how contributors are expected to use them).
 
 ---
 
-## AI Provider Direction
+## AI Provider
 
-DeepSeek is under consideration as the underlying AI provider for Korepetytor AI, primarily for cost efficiency at scale. This is a direction, not yet a final architectural decision. Whatever the provider, the product rules above (guiding rather than solving, permissions, consent) are enforced by Examax, not left to the model.
+Korepetytor AI runs through the Vercel AI Gateway, on DeepSeek by default, with zero data retention required on every request. The product rules above (guiding rather than solving, permissions, consent) are enforced by Examax, not left to the model.
 
 ---
 
 ## What Comes Next
 
-1. **Open accounts** — sign-up and login go live; the dashboard returns behind authentication.
-2. **The learning platform** — Trening, Roadmapa and Postępy for the three launch subjects.
-3. **Korepetytor AI and simulations** — custom agents, routines, full CKE simulations with reports.
-4. **Help Center and documentation** — the pages already linked from the site.
-5. **More subjects** — Biologia, Chemia, Historia.
-6. **Schools** — class accounts and the teacher panel.
+1. **Help Center and documentation:** the pages already linked from the site.
+2. **More subjects:** Biologia, Chemia, Historia.
+3. **Schools:** class accounts and the teacher panel.
 
 ---
 
 ## Where to Look Next
 
-- **`CLAUDE.md`** — development rules specific to Claude Code.
-- **`AGENTS.md`** — universal rules for any AI coding agent working in this repository (including the "investigate first, ask second, implement last" philosophy this project follows).
-- **`DESIGN.md`** and the **`DesignRules/`** folder — the source of truth for all visual and UX decisions.
+- **`AGENTS.md`** — rules for anyone working in this repository, people and AI agents alike.
+- **`DESIGN.md`** (a link to `Design/designRules/DESIGN.md`) and the **`Design/`** folder — the source of truth for all visual and UX decisions.
 - **`README.md`** — how to run, build and deploy the project.
+- **`docs/database/SCHEMA.md`** and **`docs/backend/DATA-CONTRACT.md`** — the database and the wire format behind the dashboard.
 - **`SECURITY.md`** — how to report a vulnerability.

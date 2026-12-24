@@ -64,18 +64,21 @@ export function Button({
   variant = "primary",
   size = "md",
   className,
+  onClick,
   children,
 }: {
   href: string;
   variant?: ButtonVariant;
   size?: ButtonSize;
   className?: string;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
   children: React.ReactNode;
 }) {
   return (
     <Link
       href={href}
       prefetch={prefetchFor(href)}
+      onClick={onClick}
       className={cn(
         "focus-ring inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-buttons leading-5 transition-all duration-150",
         variantClasses[variant],

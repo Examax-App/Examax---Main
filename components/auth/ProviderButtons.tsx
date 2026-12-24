@@ -13,8 +13,9 @@ import type { ToastTone } from "@/components/ui/Toast";
  * sign-up (the same call does both: a new address gets an account, a known
  * one signs in). Google goes through Supabase's redirect, or — once
  * GOOGLE_SIGN_IN_VIA_SITE is on — through our own /auth/google, so its screen
- * names examax.app instead of the Supabase project (lib/auth/google.ts).
- * Microsoft goes through Supabase. Both spin while the browser leaves for the
+ * names examax.app instead of the Supabase project (lib/auth/siteOAuth.ts);
+ * Microsoft likewise through /auth/microsoft once MICROSOFT_SIGN_IN_VIA_SITE
+ * is on, and through Supabase until then. Both spin while the browser leaves for the
  * provider, and stop again if the visitor comes back with Back. Facebook
  * looks like the others but, until it is switched on in Supabase (Meta's
  * verification is not done), spins for a moment and answers with the "not
@@ -68,10 +69,11 @@ export function ProviderButtons({
               }, UNAVAILABLE_DELAY);
               return;
             }
-            if (id === "google" && providers.googleViaSite) {
-              // A full page load, not the router: /auth/google is a route handler that redirects to Google.
+            const ownRoute = id === "google" && providers.googleViaSite ? "/auth/google" : id === "azure" && providers.azureViaSite ? "/auth/microsoft" : null;
+            if (ownRoute) {
+              // A full page load, not the router: the route handler redirects to the provider.
               // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-              window.location.assign(`/auth/google?next=${encodeURIComponent(next)}`);
+              window.location.assign(`${ownRoute}?next=${encodeURIComponent(next)}`);
               return;
             }
             const error = await startOAuth(id, next);

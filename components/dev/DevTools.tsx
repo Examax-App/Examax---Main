@@ -1,10 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ChevronLeft, ChevronRight, Clapperboard, Download, House, ImageIcon, LayoutDashboard, X } from "lucide-react";
+import { Kbd } from "@/components/ui/Kbd";
 import { BrandMark } from "@/components/ui/BrandMark";
+import { DashboardPreviewMenu } from "@/components/dev/DashboardPreview";
+import { AiHealthMenu } from "@/components/dev/AiHealth";
+import { EntryScreenMenu, NotifyTestMenu } from "@/components/dev/NotifyTest";
 import { cn } from "@/lib/cn";
 import { setUiPreview } from "@/lib/dev/preview";
+import { setDevToolsHidden, useDevToolsHidden, useNextBadgeHidden } from "@/lib/dev/toolbar";
 import { LoginPanel } from "@/components/auth/LoginPanel";
 import { SignUpFlow } from "@/components/auth/SignUpFlow";
 import { InboxNotice } from "@/components/auth/InboxNotice";
@@ -20,6 +27,8 @@ import { AUTH_ERROR_MESSAGES } from "@/lib/auth/errors";
 import { LOGIN_ERRORS, LOGIN_NOTICES } from "@/lib/auth/loginNotices";
 import type { LinkIntent } from "@/lib/auth/emailLinks";
 import type { ProviderStatus } from "@/lib/auth/providers";
+import { AFTER_SIGN_IN } from "@/lib/auth/redirect";
+import type { ExportStatus } from "@/lib/dev/exports";
 
 /*
  * The Examax dev panel — localhost only (mounted from app/layout.tsx when
@@ -29,10 +38,20 @@ import type { ProviderStatus } from "@/lib/auth/providers";
  * what students see. While it is open the app is in UI preview mode
  * (lib/dev/preview.ts): nothing is sent to Supabase or Cloudflare, nobody is
  * signed out, nothing is deleted — so testing a screen never needs a new
- * account or a real e-mail.
+ * account or a real e-mail. Beside the mark, a "Panel" pill opens the
+ * dashboard (/dashboard), which is served in development only for now, and
+ * "Eksporty" downloads the renders in remotion/out/ (the short film and its
+ * cover), which never ship with the site. On dashboard pages "Dane" sets
+ * the dashboard's preview data: the plan, a sample history or a new account
+ * (components/dev/DashboardPreview.tsx).
+ * Both sit left of Next's own development badge, which next.config.ts puts
+ * in the bottom-right corner. The arrow beside the pills hides all of it —
+ * the pills, the mark and Next's badge (lib/dev/toolbar.ts) — leaving a
+ * small handle in the corner to bring it back; ⌥⇧D does the same from the
+ * keyboard. The choice is kept in this browser.
  */
 
-const PROVIDERS: ProviderStatus = { google: true, azure: true, facebook: false, googleViaSite: false };
+const PROVIDERS: ProviderStatus = { google: true, azure: true, facebook: false, googleViaSite: false, azureViaSite: false };
 const NEW_ACCOUNT: AccountSummary = { email: "ala.nowak@gmail.com", isNew: true, pendingEmail: null, hasPassword: true, methods: ["email"], passkeys: [] };
 const RETURNING: AccountSummary = { email: "ala.nowak@gmail.com", isNew: false, pendingEmail: "ala.nowak@outlook.com", hasPassword: true, methods: ["email", "google", "azure", "passkey"], passkeys: [{ id: "pk-1", name: "Touch ID · Mac", createdAt: "2026-10-08T10:00:00Z", lastUsedAt: "2026-10-10T18:20:00Z" }, { id: "pk-2", name: "Face ID · iPhone", createdAt: "2026-10-09T08:30:00Z", lastUsedAt: null }] };
 const noop = () => undefined;
@@ -137,8 +156,8 @@ const GROUPS: Array<{ title: string; entries: Entry[] }> = [
   {
     title: "Ekrany",
     entries: [
-      { id: "login", label: "Logowanie", when: "/login", render: () => <LoginPanel next="/welcome" providers={PROVIDERS} /> },
-      { id: "signup", label: "Rejestracja", when: "/signup", render: () => <SignUpFlow next="/welcome" providers={PROVIDERS} /> },
+      { id: "login", label: "Logowanie", when: "/login", render: () => <LoginPanel next={AFTER_SIGN_IN} providers={PROVIDERS} /> },
+      { id: "signup", label: "Rejestracja", when: "/signup", render: () => <SignUpFlow next={AFTER_SIGN_IN} providers={PROVIDERS} /> },
       { id: "inbox-signup", label: "Sprawdź skrzynkę — aktywacja", when: "Po „Załóż konto”", render: () => <Inbox lead="Wysłaliśmy link aktywacyjny na" back="Użyj innego adresu" /> },
       { id: "inbox-link", label: "Sprawdź skrzynkę — link do logowania", when: "Po „Wyślij link do logowania”", render: () => <Inbox lead="Wysłaliśmy link do logowania na" back="Wróć do logowania" /> },
       { id: "inbox-reset", label: "Sprawdź skrzynkę — nowe hasło", when: "Po „Nie pamiętasz hasła?”", render: () => <Inbox lead="Wysłaliśmy link do ustawienia nowego hasła na" back="Wróć do logowania" /> },
@@ -187,8 +206,128 @@ const GROUPS: Array<{ title: string; entries: Entry[] }> = [
 
 const ENTRIES = GROUPS.flatMap((group) => group.entries);
 
-export function DevTools() {
+const PILL =
+  "flex h-10 cursor-pointer items-center gap-2 rounded-full bg-white pl-3.5 pr-4 text-sm font-medium text-charcoal shadow-lg ring-1 ring-ash transition-[transform,box-shadow] hover:scale-105 hover:shadow-xl";
+
+function formatSize(bytes: number) {
+  return bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1).replace(".", ",")} MB` : `${Math.round(bytes / 1024)} KB`;
+}
+
+/**
+ * "Eksporty": the renders in remotion/out/ (lib/dev/exports.ts), each with a
+ * download link, or the command that makes it while it is missing. The list
+ * is read when the menu opens, so a fresh render shows up without a reload.
+ */
+function ExportsMenu() {
   const [open, setOpen] = useState(false);
+  const [files, setFiles] = useState<ExportStatus[] | null>(null);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    fetch("/api/dev/exports", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((list: ExportStatus[]) => live && setFiles(list))
+      .catch(() => live && setFiles([]));
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    const onPointer = (event: PointerEvent) => {
+      if (!ref.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      live = false;
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  const cover = files?.find((entry) => entry.type.startsWith("image/") && entry.size !== null);
+
+  return (
+    <div ref={ref} className="relative">
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="dialog" title="Pobierz wyrenderowane filmy (tylko localhost)" className={PILL}>
+        <Download className="size-4" strokeWidth={1.75} aria-hidden />
+        Eksporty
+      </button>
+      {open && (
+        <div role="dialog" aria-label="Eksporty" className="absolute bottom-12 right-0 w-[22rem] rounded-xl border border-ash bg-white p-2 shadow-xl">
+          <div className="flex items-center justify-between px-2 pb-2 pt-1">
+            <p className="text-sm font-semibold text-charcoal">Eksporty</p>
+            <p className="text-xs text-fog">Tylko localhost</p>
+          </div>
+          {files === null ? (
+            <p className="px-2 py-3 text-sm text-fog">Wczytywanie…</p>
+          ) : (
+            <ul className="flex flex-col gap-1">
+              {files.map((entry) => {
+                const video = entry.type.startsWith("video/");
+                const Icon = video ? Clapperboard : ImageIcon;
+                return (
+                  <li key={entry.file} className="flex items-center gap-3 rounded-lg p-2 hover:bg-canvas-muted">
+                    {video && cover ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={`/api/dev/exports/${cover.file}?inline&v=${cover.updatedAt}`} alt="" className="h-16 w-9 shrink-0 rounded-md object-cover ring-1 ring-ash" />
+                    ) : (
+                      <span className="grid h-16 w-9 shrink-0 place-items-center rounded-md bg-paper-mist text-steel ring-1 ring-ash">
+                        <Icon className="size-4" strokeWidth={1.75} aria-hidden />
+                      </span>
+                    )}
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-medium text-charcoal">{entry.label}</span>
+                      <span className="block truncate text-xs text-fog">{entry.detail}</span>
+                      {entry.size === null ? (
+                        <span className="mt-0.5 block truncate font-mono text-[11px] text-silver">Brak pliku · {entry.command}</span>
+                      ) : (
+                        <span className="mt-0.5 block text-[11px] text-silver">{formatSize(entry.size)}</span>
+                      )}
+                    </span>
+                    {entry.size === null ? null : (
+                      <a
+                        href={`/api/dev/exports/${entry.file}`}
+                        download={entry.file}
+                        className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-midnight-ink px-3 text-xs font-medium text-white transition-colors hover:bg-graphite"
+                      >
+                        <Download className="size-3.5" strokeWidth={2} aria-hidden />
+                        {video ? "MP4" : "JPG"}
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The pill beside the corner button: a way into the dashboard (/dashboard,
+ * development only for now) from any page, and back to the site from it.
+ */
+function DashboardShortcut() {
+  const inDashboard = usePathname().startsWith("/dashboard");
+  const Icon = inDashboard ? House : LayoutDashboard;
+  return (
+    <Link
+      href={inDashboard ? "/" : "/dashboard"}
+      title={inDashboard ? "Wróć na stronę Examax (tylko localhost)" : "Przejdź do panelu (tylko localhost)"}
+      className={PILL}
+    >
+      <Icon className="size-4" strokeWidth={1.75} aria-hidden />
+      {inDashboard ? "Strona" : "Panel"}
+    </Link>
+  );
+}
+
+export function DevTools() {
+  const inDashboard = usePathname().startsWith("/dashboard");
+  const [open, setOpen] = useState(false);
+  const hidden = useDevToolsHidden();
+  useNextBadgeHidden(hidden);
   const [selected, setSelected] = useState(ENTRIES[0].id);
   const entry = ENTRIES.find((candidate) => candidate.id === selected) ?? ENTRIES[0];
 
@@ -199,6 +338,18 @@ export function DevTools() {
     setUiPreview(next);
     setOpen(next);
   };
+
+  // ⌥⇧D hides or shows the tools from anywhere (the code, not the key: ⌥ changes the letter on a Mac).
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.code === "KeyD" && event.altKey && event.shiftKey && !event.metaKey && !event.ctrlKey) {
+        event.preventDefault();
+        setDevToolsHidden(!hidden);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [hidden]);
 
   useEffect(() => {
     if (!open) return;
@@ -216,16 +367,53 @@ export function DevTools() {
 
   return (
     <>
-      <button
+      {open || !hidden ? null : (
+        <button
+          type="button"
+          onClick={() => setDevToolsHidden(false)}
+          aria-label="Pokaż narzędzia deweloperskie"
+          aria-keyshortcuts="Alt+Shift+D"
+          className="group fixed bottom-2 right-2 z-[65] flex h-6 cursor-pointer items-center gap-1.5 rounded-full bg-white/70 px-1.5 text-fog opacity-60 shadow-sm ring-1 ring-ash backdrop-blur transition-[opacity,color,padding] duration-200 hover:pr-2 hover:text-charcoal hover:opacity-100"
+        >
+          <ChevronLeft className="size-3.5" strokeWidth={2} aria-hidden />
+          <span className="hidden items-center gap-1 text-[11px] font-medium group-hover:flex">
+            Narzędzia
+            <Kbd className="size-4 text-[10px]">⌥</Kbd>
+            <Kbd className="size-4 text-[10px]">⇧</Kbd>
+            <Kbd className="size-4 text-[10px]">D</Kbd>
+          </span>
+        </button>
+      )}
+      {open || hidden ? null : (
+        <div className="fixed bottom-5 right-[7.25rem] z-[65] flex items-center gap-2">
+          <DashboardPreviewMenu pill={PILL} inDashboard={inDashboard} />
+          {inDashboard ? <AiHealthMenu pill={PILL} /> : null}
+          {inDashboard ? <NotifyTestMenu pill={PILL} /> : null}
+          {inDashboard ? <EntryScreenMenu pill={PILL} /> : null}
+          <ExportsMenu />
+          <DashboardShortcut />
+          <button
+            type="button"
+            onClick={() => setDevToolsHidden(true)}
+            aria-label="Ukryj narzędzia deweloperskie"
+            aria-keyshortcuts="Alt+Shift+D"
+            title="Ukryj narzędzia · ⌥⇧D"
+            className="grid size-7 cursor-pointer place-items-center rounded-full bg-white text-steel shadow-lg ring-1 ring-ash transition-[transform,color] hover:scale-105 hover:text-charcoal"
+          >
+            <ChevronRight className="size-4" strokeWidth={2} aria-hidden />
+          </button>
+        </div>
+      )}
+      {!open && hidden ? null : <button
         type="button"
         onClick={() => show(!open)}
         aria-label={open ? "Zamknij panel deweloperski Examax" : "Otwórz panel deweloperski Examax"}
         aria-expanded={open}
         title="Examax · podgląd UI (tylko localhost)"
-        className="fixed bottom-5 right-5 z-[65] grid size-10 cursor-pointer place-items-center rounded-full bg-midnight-ink text-white shadow-lg ring-1 ring-white/10 transition-transform hover:scale-105"
+        className="fixed bottom-5 right-[4.25rem] z-[65] grid size-10 cursor-pointer place-items-center rounded-full bg-midnight-ink text-white shadow-lg ring-1 ring-white/10 transition-transform hover:scale-105"
       >
         {open ? <X className="size-4" strokeWidth={2} /> : <BrandMark className="h-3.5" />}
-      </button>
+      </button>}
 
       {open && (
         <div className="fixed inset-0 z-[45] flex bg-white" role="region" aria-label="Panel deweloperski Examax">

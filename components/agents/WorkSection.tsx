@@ -1,13 +1,12 @@
 import Link from "@/components/ui/Link";
 import { Workflow } from "lucide-react";
-import { FeatureGrid, GridSection, SectionHeader } from "@/components/roadmap/sections";
-import { ConnectedHub, RoutineCard } from "@/components/agents/WorkVisuals";
+import { FeatureCell, GridSection, SectionHeader } from "@/components/roadmap/sections";
+import { ConnectedHub } from "@/components/agents/WorkVisuals";
 
 /**
  * How the agents work — the band after the builder. The house feature grid
  * (dub.co/links', as /roadmap and /progress run it), one row deep, carrying
- * two of the cards under Grok Bot's window: it works where you learn, and
- * keeps a routine.
+ * the card under Grok Bot's window that says it works where you learn.
  */
 export function WorkSection() {
   return (
@@ -20,32 +19,24 @@ export function WorkSection() {
         sub="Pomocnicy korzystają z Twojego treningu, roadmapy i postępów, więc nie musisz za każdym razem zaczynać od początku. Zadania nadal rozwiązujesz sam."
       />
       <div className="mt-14">
-        <FeatureGrid
-          cells={[
-            {
-              title: "Pracuje tam, gdzie się uczysz",
-              description: (
-                <>
-                  Agent widzi Twój <Link href="/training">trening</Link>, roadmapę i postępy. Nie musisz niczego przeklejać ani tłumaczyć od nowa —
-                  wie, nad czym pracujesz.
-                </>
-              ),
-              cta: { label: "Zobacz trening", href: "/training" },
-              visual: <ConnectedHub />,
-            },
-            {
-              title: "Pomaga uczyć się regularnie",
-              description: (
-                <>
-                  Ustal czas nauki, a Examax pomoże przygotować kolejne sesje i dopasować <Link href="/roadmap">plan</Link>, gdy coś się
-                  zmieni.
-                </>
-              ),
-              cta: { label: "Zobacz roadmapę", href: "/roadmap" },
-              visual: <RoutineCard />,
-            },
-          ]}
-        />
+        {/* The routine's card (RoutineCard) comes back beside this cell once the app has routines */}
+        <div className="border-t border-ash">
+          <div className="mx-auto max-w-[540px]">
+            <FeatureCell
+              cell={{
+                title: "Pracuje tam, gdzie się uczysz",
+                description: (
+                  <>
+                    Agent widzi Twój <Link href="/training">trening</Link>, roadmapę i postępy. Nie musisz niczego przeklejać ani tłumaczyć od nowa —
+                    wie, nad czym pracujesz.
+                  </>
+                ),
+                cta: { label: "Zobacz trening", href: "/training" },
+                visual: <ConnectedHub />,
+              }}
+            />
+          </div>
+        </div>
       </div>
     </GridSection>
   );

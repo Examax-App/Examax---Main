@@ -1,5 +1,8 @@
 import { cn } from "@/lib/cn";
 
+/** The three slabs in the mark's 224×202 box — for drawing it inside another SVG. */
+export const BRAND_MARK_PATHS = ["M52 0h172l-52 54H0z", "M52 74h172l-52 54H0z", "M52 148h172l-52 54H0z"];
+
 /**
  * The Examax brand mark — three offset slabs, the same glyph the favicon set
  * uses (public/favicon.svg), simplified to straight edges. The viewBox is cropped tight to the ink so the mark
@@ -16,9 +19,9 @@ export function BrandMark({ className }: { className?: string }) {
       aria-hidden
       className={cn("shrink-0", className)}
     >
-      <path d="M52 0h172l-52 54H0z" />
-      <path d="M52 74h172l-52 54H0z" />
-      <path d="M52 148h172l-52 54H0z" />
+      {BRAND_MARK_PATHS.map((d) => (
+        <path key={d} d={d} />
+      ))}
     </svg>
   );
 }

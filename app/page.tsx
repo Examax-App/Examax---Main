@@ -31,7 +31,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { ProMark } from "@/components/ui/ProMark";
 import { EXAMAX_SOCIALS } from "@/components/ui/SocialIcons";
 import { JsonLd } from "@/components/layout/JsonLd";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import { GENERAL_EMAIL } from "@/lib/contact";
 import { siteStructuredData } from "@/lib/seo";
 // The pictures load as lazy islands — see components/landing/LazyVisuals.
 import {
@@ -57,7 +57,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
     <>
-      <JsonLd data={siteStructuredData({ email: CONTACT_EMAIL, sameAs: EXAMAX_SOCIALS.map((social) => social.href) })} />
+      <JsonLd data={siteStructuredData({ email: GENERAL_EMAIL, sameAs: EXAMAX_SOCIALS.map((social) => social.href) })} />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-buttons focus:bg-midnight-ink focus:px-4 focus:py-2 focus:text-white"
@@ -90,9 +90,9 @@ export default function Home() {
             },
             {
               icon: Layers,
-              title: "Arkusze z 6 lat",
+              title: "Arkusze od 2019 roku",
               description:
-                "Arkusze CKE z ostatnich sześciu lat, uporządkowane temat po temacie.",
+                "Egzamin ósmoklasisty od 2019 roku, matura od 2023. Uporządkowane temat po temacie.",
             },
             {
               icon: QrCode,

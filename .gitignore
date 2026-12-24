@@ -52,6 +52,9 @@ next-env.d.ts
 
 # remotion: the film's synthesised audio (regenerate with `pnpm film:audio`)
 /remotion/public/film/
+# remotion: the short's audio (`pnpm short:audio`) and the rendered exports (`pnpm short:render`, `pnpm short:cover`)
+/remotion/public/short/
+/remotion/out/
 
 # local tooling
 /.claude/settings.local.json
@@ -61,11 +64,33 @@ next-env.d.ts
 .vscode/*
 !.vscode/extensions.json
 
-# Private
-/DesignRules/
+# Design references: screenshots of other products, local only
+/Design/platform/
+/.design/
+
+# generated
+__pycache__/
+/.impeccable/hook.cache.json
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
 
 # CKE pilot: downloaded PDFs, page renders, transcription and figures (never committed; the database and Storage are the source of truth)
 /.cke-cache/
 
 # Private dev docs; the repo is public
 /docs/private/
+
+# Local AI tools and drafts: not part of the app (the Supabase skills already in the repo stay)
+/.agents/
+/.codex/
+/.impeccable/
+/.claude/agents/
+/.claude/skills/*
+!/.claude/skills/supabase/
+!/.claude/skills/supabase-postgres-best-practices/
+/Claude outputs/

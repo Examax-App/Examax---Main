@@ -93,7 +93,7 @@ export function AccentTile({
     <span
       aria-hidden
       className={cn(
-        "grid shrink-0 place-items-center border border-black/5",
+        "grid shrink-0 place-items-center border border-[rgb(0_0_0/0.05)]",
         accentStyles[accent].chip,
         // Every footprint keeps the glyph at about 0.6 of the tile, with the
         // radius scaled to match, so the mark is the same drawing at any size.

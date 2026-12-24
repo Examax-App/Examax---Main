@@ -24,14 +24,14 @@ export function PlanSection() {
       <FeatureGrid
         cells={[
           {
-            title: "Każdy temat łączy lekcję, przykłady i quiz",
+            title: "Każdy temat łączy wyjaśnienie, przykłady i quiz",
             description: (
               <>
                 Wyjaśnienie, przykłady krok po kroku, schematy i <Link href="/training">zadania z arkuszy CKE</Link> w jednym
                 miejscu.
               </>
             ),
-            cta: { label: "Dowiedz się więcej", href: "#schedule" },
+            cta: { label: "Dowiedz się więcej", href: "#flexible" },
             visual: <TopicPreview />,
           },
           {
@@ -49,8 +49,8 @@ export function PlanSection() {
             title: "Plan nauki w kilku prostych krokach",
             description: (
               <>
-                Wybierasz egzamin, termin i tempo — a plan rozkłada tematy na tygodnie i dni. Zmienisz zdanie? Plan{" "}
-                <Link href="#flexible">przeliczy się na nowo</Link>.
+                Wybierasz egzamin, termin i przedmioty, a Examax pokazuje działy i tematy do przerobienia.{" "}
+                <Link href="#flexible">Kolejność zmieniasz, kiedy chcesz</Link>.
               </>
             ),
             cta: { label: "Ułóż swój plan", href: "/signup" },
@@ -86,7 +86,7 @@ export function PlanSection() {
           {
             icon: CalendarClock,
             title: "Zmiana terminu",
-            description: "Przesuwasz datę egzaminu? Plan rozkłada pozostałe tematy na nowo.",
+            description: "Datę egzaminu zmienisz, kiedy chcesz. Twoje wyniki zostają.",
           },
           {
             icon: Smartphone,

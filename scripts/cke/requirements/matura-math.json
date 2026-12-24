@@ -1,0 +1,932 @@
+[
+ {
+  "code": "I.",
+  "parent": null,
+  "description": "Sprawność rachunkowa. Wykonywanie obliczeń na liczbach rzeczywistych, także przy użyciu kalkulatora, stosowanie praw działań matematycznych przy przekształcaniu wyrażeń algebraicznych oraz wykorzystywanie tych umiejętności przy rozwiązywaniu problemów w kontekstach rzeczywistych i teoretycznych."
+ },
+ {
+  "code": "II.",
+  "parent": null,
+  "description": "Wykorzystanie i tworzenie informacji."
+ },
+ {
+  "code": "II.1.",
+  "parent": "II.",
+  "description": "Interpretowanie i operowanie informacjami przedstawionymi w tekście, zarówno matematycznym, jak i popularnonaukowym, a także w formie wykresów, diagramów, tabel."
+ },
+ {
+  "code": "II.2.",
+  "parent": "II.",
+  "description": "Używanie języka matematycznego do tworzenia tekstów matematycznych, w tym do opisu prowadzonych rozumowań i uzasadniania wniosków, a także do przedstawiania danych."
+ },
+ {
+  "code": "III.",
+  "parent": null,
+  "description": "Wykorzystanie i interpretowanie reprezentacji."
+ },
+ {
+  "code": "III.1.",
+  "parent": "III.",
+  "description": "Stosowanie obiektów matematycznych i operowanie nimi, interpretowanie pojęć matematycznych."
+ },
+ {
+  "code": "III.2.",
+  "parent": "III.",
+  "description": "Dobieranie i tworzenie modeli matematycznych przy rozwiązywaniu problemów praktycznych i teoretycznych."
+ },
+ {
+  "code": "III.3.",
+  "parent": "III.",
+  "description": "Tworzenie pomocniczych obiektów matematycznych na podstawie istniejących, w celu przeprowadzenia argumentacji lub rozwiązania problemu."
+ },
+ {
+  "code": "IV.",
+  "parent": null,
+  "description": "Rozumowanie i argumentacja."
+ },
+ {
+  "code": "IV.1.",
+  "parent": "IV.",
+  "description": "Przeprowadzanie rozumowań, także kilkuetapowych, podawanie argumentów uzasadniających poprawność rozumowania, odróżnianie dowodu od przykładu."
+ },
+ {
+  "code": "IV.2.",
+  "parent": "IV.",
+  "description": "Dostrzeganie regularności, podobieństw oraz analogii, formułowanie wniosków na ich podstawie i uzasadnianie ich poprawności."
+ },
+ {
+  "code": "IV.3.",
+  "parent": "IV.",
+  "description": "Dobieranie argumentów do uzasadnienia poprawności rozwiązywania problemów, tworzenie ciągu argumentów gwarantujących poprawność rozwiązania i skuteczność w poszukiwaniu rozwiązań zagadnienia."
+ },
+ {
+  "code": "IV.4.",
+  "parent": "IV.",
+  "description": "Stosowanie i tworzenie strategii przy rozwiązywaniu zadań, również w sytuacjach nietypowych."
+ },
+ {
+  "code": "2024 IV.3.",
+  "parent": "IV.",
+  "description": "Dobieranie argumentów do uzasadnienia poprawności rozwiązywania problemów, tworzenie ciągu argumentów, gwarantujących poprawność rozwiązania i skuteczność w poszukiwaniu rozwiązań zagadnienia."
+ },
+ {
+  "code": "zbiór 2022 I.",
+  "parent": null,
+  "description": "Sprawność rachunkowa. Wykonywanie obliczeń na liczbach rzeczywistych, także przy użyciu kalkulatora, stosowanie praw matematycznych przy przekształcaniu wyrażeń algebraicznych oraz wykorzystywanie tych umiejętności przy rozwiązywaniu problemów w kontekstach rzeczywistych i teoretycznych."
+ },
+ {
+  "code": "dział I.",
+  "parent": null,
+  "description": "Liczby rzeczywiste."
+ },
+ {
+  "code": "I.1)",
+  "parent": "dział I.",
+  "description": "wykonuje działania (dodawanie, odejmowanie, mnożenie, dzielenie, potęgowanie, pierwiastkowanie, logarytmowanie) w zbiorze liczb rzeczywistych;"
+ },
+ {
+  "code": "I.2)",
+  "parent": "dział I.",
+  "description": "przeprowadza proste dowody dotyczące podzielności liczb całkowitych i reszt z dzielenia, np.: a) dowód podzielności przez 24 iloczynu czterech kolejnych liczb naturalnych, b) dowód własności: jeśli liczba przy dzieleniu przez 4 daje resztę 3, to nie jest kwadratem liczby całkowitej;"
+ },
+ {
+  "code": "I.3)",
+  "parent": "dział I.",
+  "description": "stosuje własności pierwiastków dowolnego stopnia, w tym pierwiastków stopnia nieparzystego z liczb ujemnych;"
+ },
+ {
+  "code": "I.4)",
+  "parent": "dział I.",
+  "description": "stosuje związek pierwiastkowania z potęgowaniem oraz prawa działań na potęgach i pierwiastkach;"
+ },
+ {
+  "code": "I.6)",
+  "parent": "dział I.",
+  "description": "posługuje się pojęciem przedziału liczbowego, zaznacza przedziały na osi liczbowej;"
+ },
+ {
+  "code": "I.7)",
+  "parent": "dział I.",
+  "description": "stosuje interpretację geometryczną i algebraiczną wartości bezwzględnej, rozwiązuje równania typu: $|x + 4| = 5$;"
+ },
+ {
+  "code": "I.8)",
+  "parent": "dział I.",
+  "description": "wykorzystuje własności potęgowania i pierwiastkowania w sytuacjach praktycznych, w tym do obliczania procentów składanych, zysków z lokat i kosztów kredytów;"
+ },
+ {
+  "code": "I.9)",
+  "parent": "dział I.",
+  "description": "stosuje związek logarytmowania z potęgowaniem, posługuje się wzorami na logarytm iloczynu, logarytm ilorazu i logarytm potęgi."
+ },
+ {
+  "code": "dział II.",
+  "parent": null,
+  "description": "Wyrażenia algebraiczne."
+ },
+ {
+  "code": "II.1)",
+  "parent": "dział II.",
+  "description": "stosuje wzory skróconego mnożenia na: $(a + b)^2$, $(a - b)^2$, $a^2 - b^2$;"
+ },
+ {
+  "code": "II.2)",
+  "parent": "dział II.",
+  "description": "dodaje, odejmuje i mnoży wielomiany jednej i wielu zmiennych;"
+ },
+ {
+  "code": "II.4)",
+  "parent": "dział II.",
+  "description": "mnoży i dzieli wyrażenia wymierne."
+ },
+ {
+  "code": "II.R5)",
+  "parent": "dział II.",
+  "description": "korzysta ze wzorów na: $a^3 + b^3$, $a^3 - b^3$, $a^n - b^n$, $(a + b)^n$ i $(a - b)^n$;"
+ },
+ {
+  "code": "dział III.",
+  "parent": null,
+  "description": "Równania i nierówności."
+ },
+ {
+  "code": "III.1)",
+  "parent": "dział III.",
+  "description": "przekształca równania i nierówności w sposób równoważny, w tym np. przekształca równoważnie równanie $\\frac{5}{x + 1} = \\frac{x + 3}{2x - 1}$;"
+ },
+ {
+  "code": "III.3)",
+  "parent": "dział III.",
+  "description": "rozwiązuje nierówności liniowe z jedną niewiadomą;"
+ },
+ {
+  "code": "III.4)",
+  "parent": "dział III.",
+  "description": "rozwiązuje równania i nierówności kwadratowe;"
+ },
+ {
+  "code": "III.5)",
+  "parent": "dział III.",
+  "description": "rozwiązuje równania wielomianowe postaci $W(x) = 0$ dla wielomianów doprowadzonych do postaci iloczynowej."
+ },
+ {
+  "code": "III.R3)",
+  "parent": "dział III.",
+  "description": "stosuje wzory Viète’a dla równań kwadratowych;"
+ },
+ {
+  "code": "III.R4)",
+  "parent": "dział III.",
+  "description": "rozwiązuje równania i nierówności z wartością bezwzględną;"
+ },
+ {
+  "code": "III.R5)",
+  "parent": "dział III.",
+  "description": "analizuje równania i nierówności liniowe z parametrami oraz równania i nierówności kwadratowe z parametrami, w szczególności: wyznacza liczbę rozwiązań w zależności od parametrów, podaje warunki, przy których rozwiązania mają określone znaki bądź należą do określonego przedziału, wyznacza rozwiązania w zależności od parametrów;"
+ },
+ {
+  "code": "dział IV.",
+  "parent": null,
+  "description": "Układy równań."
+ },
+ {
+  "code": "IV.2)",
+  "parent": "dział IV.",
+  "description": "stosuje układy równań do rozwiązywania zadań tekstowych."
+ },
+ {
+  "code": "dział V.",
+  "parent": null,
+  "description": "Funkcje."
+ },
+ {
+  "code": "V.3)",
+  "parent": "dział V.",
+  "description": "odczytuje i interpretuje wartości funkcji określonych za pomocą tabel, wykresów, wzorów itp., również w sytuacjach wielokrotnego użycia tego samego źródła informacji lub kilku źródeł jednocześnie;"
+ },
+ {
+  "code": "V.4)",
+  "parent": "dział V.",
+  "description": "odczytuje z wykresu funkcji: dziedzinę, zbiór wartości, miejsca zerowe, przedziały monotoniczności, przedziały, w których funkcja przyjmuje wartości większe (nie mniejsze) lub mniejsze (nie większe) od danej liczby, największe i najmniejsze wartości funkcji (o ile istnieją) w danym przedziale domkniętym oraz argumenty, dla których wartości największe i najmniejsze są przez funkcję przyjmowane;"
+ },
+ {
+  "code": "V.5)",
+  "parent": "dział V.",
+  "description": "interpretuje współczynniki występujące we wzorze funkcji liniowej;"
+ },
+ {
+  "code": "V.6)",
+  "parent": "dział V.",
+  "description": "wyznacza wzór funkcji liniowej na podstawie informacji o jej wykresie lub o jej własnościach;"
+ },
+ {
+  "code": "V.9)",
+  "parent": "dział V.",
+  "description": "wyznacza wzór funkcji kwadratowej na podstawie informacji o tej funkcji lub o jej wykresie;"
+ },
+ {
+  "code": "V.11)",
+  "parent": "dział V.",
+  "description": "wykorzystuje własności funkcji liniowej i kwadratowej do interpretacji zagadnień geometrycznych, fizycznych itp., także osadzonych w kontekście praktycznym;"
+ },
+ {
+  "code": "V.12)",
+  "parent": "dział V.",
+  "description": "na podstawie wykresu funkcji $y = f(x)$ szkicuje wykresy funkcji $y = f(x - a)$, $y = f(x) + b$;"
+ },
+ {
+  "code": "V.14)",
+  "parent": "dział V.",
+  "description": "posługuje się funkcjami wykładniczą i logarytmiczną, w tym ich wykresami, do opisu i interpretacji zagadnień związanych z zastosowaniami praktycznymi."
+ },
+ {
+  "code": "dział VI.",
+  "parent": null,
+  "description": "Ciągi."
+ },
+ {
+  "code": "VI.2)",
+  "parent": "dział VI.",
+  "description": "oblicza początkowe wyrazy ciągów określonych rekurencyjnie;"
+ },
+ {
+  "code": "VI.4)",
+  "parent": "dział VI.",
+  "description": "sprawdza, czy dany ciąg jest arytmetyczny lub geometryczny;"
+ },
+ {
+  "code": "VI.5)",
+  "parent": "dział VI.",
+  "description": "stosuje wzór na n-ty wyraz i na sumę n początkowych wyrazów ciągu arytmetycznego;"
+ },
+ {
+  "code": "VI.6)",
+  "parent": "dział VI.",
+  "description": "stosuje wzór na n-ty wyraz i na sumę n początkowych wyrazów ciągu geometrycznego;"
+ },
+ {
+  "code": "VI.7)",
+  "parent": "dział VI.",
+  "description": "wykorzystuje własności ciągów, w tym arytmetycznych i geometrycznych, do rozwiązywania zadań, również osadzonych w kontekście praktycznym."
+ },
+ {
+  "code": "VI.R1)",
+  "parent": "dział VI.",
+  "description": "oblicza granice ciągów, korzystając z granic ciągów typu $\\frac{1}{n}$, $\\sqrt[n]{a}$ oraz twierdzeń o granicach sumy, różnicy, iloczynu i ilorazu ciągów zbieżnych, a także twierdzenia o trzech ciągach;"
+ },
+ {
+  "code": "VI.R2)",
+  "parent": "dział VI.",
+  "description": "rozpoznaje zbieżne szeregi geometryczne i oblicza ich sumę."
+ },
+ {
+  "code": "dział VII.",
+  "parent": null,
+  "description": "Trygonometria."
+ },
+ {
+  "code": "VII.1)",
+  "parent": "dział VII.",
+  "description": "wykorzystuje definicje funkcji: sinus, cosinus i tangens dla kątów od 0° do 180°, w szczególności wyznacza wartości funkcji trygonometrycznych dla kątów 30°, 45°, 60°;"
+ },
+ {
+  "code": "VII.2)",
+  "parent": "dział VII.",
+  "description": "korzysta z wzorów $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$, $\\operatorname{tg} \\alpha = \\frac{\\sin \\alpha}{\\cos \\alpha}$;"
+ },
+ {
+  "code": "VII.3)",
+  "parent": "dział VII.",
+  "description": "stosuje twierdzenie cosinusów oraz wzór na pole trójkąta $P = \\frac{1}{2} \\cdot a \\cdot b \\cdot \\sin \\gamma$;"
+ },
+ {
+  "code": "VII.R6)",
+  "parent": "dział VII.",
+  "description": "rozwiązuje równania trygonometryczne;"
+ },
+ {
+  "code": "VII.R8)",
+  "parent": "dział VII.",
+  "description": "oblicza kąty trójkąta i długości jego boków przy odpowiednich danych (rozwiązuje trójkąty)."
+ },
+ {
+  "code": "dział VIII.",
+  "parent": null,
+  "description": "Planimetria."
+ },
+ {
+  "code": "VIII.3)",
+  "parent": "dział VIII.",
+  "description": "rozpoznaje wielokąty foremne i korzysta z ich podstawowych własności;"
+ },
+ {
+  "code": "VIII.5)",
+  "parent": "dział VIII.",
+  "description": "stosuje własności kątów wpisanych i środkowych;"
+ },
+ {
+  "code": "VIII.7)",
+  "parent": "dział VIII.",
+  "description": "stosuje twierdzenie Talesa;"
+ },
+ {
+  "code": "VIII.8)",
+  "parent": "dział VIII.",
+  "description": "korzysta z cech podobieństwa trójkątów;"
+ },
+ {
+  "code": "VIII.10)",
+  "parent": "dział VIII.",
+  "description": "wskazuje podstawowe punkty szczególne w trójkącie: środek okręgu wpisanego w trójkąt, środek okręgu opisanego na trójkącie, ortocentrum, środek ciężkości oraz korzysta z ich własności;"
+ },
+ {
+  "code": "VIII.11)",
+  "parent": "dział VIII.",
+  "description": "przeprowadza dowody geometryczne;"
+ },
+ {
+  "code": "VIII.R1)",
+  "parent": "dział VIII.",
+  "description": "stosuje własności czworokątów wpisanych w okrąg i opisanych na okręgu;"
+ },
+ {
+  "code": "dział IX.",
+  "parent": null,
+  "description": "Geometria analityczna na płaszczyźnie kartezjańskiej."
+ },
+ {
+  "code": "IX.1)",
+  "parent": "dział IX.",
+  "description": "rozpoznaje wzajemne położenie prostych na płaszczyźnie na podstawie ich równań, w tym znajduje wspólny punkt dwóch prostych, jeśli taki istnieje;"
+ },
+ {
+  "code": "IX.2)",
+  "parent": "dział IX.",
+  "description": "posługuje się równaniami prostych na płaszczyźnie, w postaci kierunkowej i ogólnej, w tym wyznacza równanie prostej o zadanych własnościach (takich, jak np. przechodzenie przez dwa dane punkty, znany współczynnik kierunkowy, równoległość do innej prostej);"
+ },
+ {
+  "code": "IX.3)",
+  "parent": "dział IX.",
+  "description": "oblicza odległość dwóch punktów w układzie współrzędnych;"
+ },
+ {
+  "code": "IX.4)",
+  "parent": "dział IX.",
+  "description": "posługuje się równaniem okręgu $(x - a)^2 + (y - b)^2 = r^2$;"
+ },
+ {
+  "code": "IX.R2)",
+  "parent": "dział IX.",
+  "description": "znajduje punkty wspólne dwóch okręgów;"
+ },
+ {
+  "code": "IX.R3)",
+  "parent": "dział IX.",
+  "description": "zna pojęcie wektora i oblicza jego współrzędne oraz długość, dodaje wektory i mnoży wektor przez liczbę, oba te działania wykonuje zarówno analitycznie, jak i geometrycznie;"
+ },
+ {
+  "code": "IX.R4)",
+  "parent": "dział IX.",
+  "description": "wyznacza równanie prostej prostopadłej do zadanej prostej i prostej stycznej do zadanego okręgu."
+ },
+ {
+  "code": "dział X.",
+  "parent": null,
+  "description": "Stereometria."
+ },
+ {
+  "code": "X.2)",
+  "parent": "dział X.",
+  "description": "posługuje się pojęciem kąta między prostą a płaszczyzną oraz pojęciem kąta dwuściennego między półpłaszczyznami;"
+ },
+ {
+  "code": "X.3)",
+  "parent": "dział X.",
+  "description": "rozpoznaje w graniastosłupach i ostrosłupach kąty między odcinkami (np. krawędziami, krawędziami i przekątnymi) oraz kąty między ścianami, oblicza miary tych kątów;"
+ },
+ {
+  "code": "X.4)",
+  "parent": "dział X.",
+  "description": "rozpoznaje w walcach i w stożkach kąt między odcinkami oraz kąt między odcinkami i płaszczyznami (np. kąt rozwarcia stożka, kąt między tworzącą a podstawą), oblicza miary tych kątów;"
+ },
+ {
+  "code": "X.5)",
+  "parent": "dział X.",
+  "description": "oblicza objętości i pola powierzchni graniastosłupów, ostrosłupów, walca, stożka i kuli, również z wykorzystaniem trygonometrii;"
+ },
+ {
+  "code": "X.R2)",
+  "parent": "dział X.",
+  "description": "wyznacza przekroje sześcianu i ostrosłupów prawidłowych oraz oblicza ich pola, także z wykorzystaniem trygonometrii."
+ },
+ {
+  "code": "dział XI.",
+  "parent": null,
+  "description": "Kombinatoryka."
+ },
+ {
+  "code": "XI.2)",
+  "parent": "dział XI.",
+  "description": "zlicza obiekty, stosując reguły mnożenia i dodawania (także łącznie) dla dowolnej liczby czynności, np.: a) obliczenie, ile jest czterocyfrowych nieparzystych liczb całkowitych dodatnich takich, że w ich zapisie dziesiętnym występuje dokładnie jedna cyfra 1 i dokładnie jedna cyfra 2, b) obliczenie, ile jest czterocyfrowych parzystych liczb całkowitych dodatnich takich, że w ich zapisie dziesiętnym występuje dokładnie jedna cyfra 0 i dokładnie jedna cyfra 1."
+ },
+ {
+  "code": "XI.R2)",
+  "parent": "dział XI.",
+  "description": "stosuje współczynnik dwumianowy (symbol Newtona) i jego własności przy rozwiązywaniu problemów kombinatorycznych."
+ },
+ {
+  "code": "dział XII.",
+  "parent": null,
+  "description": "Rachunek prawdopodobieństwa i statystyka."
+ },
+ {
+  "code": "XII.1)",
+  "parent": "dział XII.",
+  "description": "oblicza prawdopodobieństwo w modelu klasycznym;"
+ },
+ {
+  "code": "XII.2)",
+  "parent": "dział XII.",
+  "description": "oblicza średnią arytmetyczną i średnią ważoną, znajduje medianę i dominantę."
+ },
+ {
+  "code": "XII.R1)",
+  "parent": "dział XII.",
+  "description": "oblicza prawdopodobieństwo warunkowe i stosuje wzór Bayesa, stosuje twierdzenie o prawdopodobieństwie całkowitym;"
+ },
+ {
+  "code": "dział XIII.",
+  "parent": null,
+  "description": "Optymalizacja i rachunek różniczkowy."
+ },
+ {
+  "code": "XIII)",
+  "parent": "dział XIII.",
+  "description": "rozwiązuje zadania optymalizacyjne w sytuacjach dających się opisać funkcją kwadratową."
+ },
+ {
+  "code": "XIII.R4)",
+  "parent": "dział XIII.",
+  "description": "oblicza pochodną funkcji potęgowej o wykładniku rzeczywistym oraz oblicza pochodną, korzystając z twierdzeń o pochodnej sumy, różnicy, iloczynu, ilorazu i funkcji złożonej;"
+ },
+ {
+  "code": "XIII.R5)",
+  "parent": "dział XIII.",
+  "description": "stosuje pochodną do badania monotoniczności funkcji;"
+ },
+ {
+  "code": "XIII.R6)",
+  "parent": "dział XIII.",
+  "description": "rozwiązuje zadania optymalizacyjne z zastosowaniem pochodnej."
+ },
+ {
+  "code": "2024 dział I.",
+  "parent": null,
+  "description": "Liczby rzeczywiste."
+ },
+ {
+  "code": "2024 I.1)",
+  "parent": "2024 dział I.",
+  "description": "wykonuje działania (dodawanie, odejmowanie, mnożenie, dzielenie, potęgowanie, pierwiastkowanie, logarytmowanie) w zbiorze liczb rzeczywistych;"
+ },
+ {
+  "code": "2024 I.2)",
+  "parent": "2024 dział I.",
+  "description": "przeprowadza proste dowody dotyczące podzielności liczb całkowitych i reszt z dzielenia nie trudniejsze niż dowód podzielności przez 24 iloczynu czterech kolejnych liczb naturalnych;"
+ },
+ {
+  "code": "2024 I.4)",
+  "parent": "2024 dział I.",
+  "description": "stosuje związek pierwiastkowania z potęgowaniem oraz prawa działań na potęgach i pierwiastkach;"
+ },
+ {
+  "code": "2024 I.7)",
+  "parent": "2024 dział I.",
+  "description": "stosuje interpretację geometryczną i algebraiczną wartości bezwzględnej, rozwiązuje równania i nierówności typu: $|x + 4| = 5$, $|x - 2| < 3$, $|x + 3| \\ge 4$;"
+ },
+ {
+  "code": "2024 I.9)",
+  "parent": "2024 dział I.",
+  "description": "stosuje związek logarytmowania z potęgowaniem, posługuje się wzorami na logarytm iloczynu, logarytm ilorazu i logarytm potęgi."
+ },
+ {
+  "code": "2024 I.R1)",
+  "parent": "2024 dział I.",
+  "description": "stosuje wzór na zamianę podstawy logarytmu;"
+ },
+ {
+  "code": "2024 dział II.",
+  "parent": null,
+  "description": "Wyrażenia algebraiczne."
+ },
+ {
+  "code": "2024 II.1)",
+  "parent": "2024 dział II.",
+  "description": "stosuje wzory skróconego mnożenia na: $(a + b)^2$, $(a - b)^2$, $a^2 - b^2$;"
+ },
+ {
+  "code": "2024 II.2)",
+  "parent": "2024 dział II.",
+  "description": "dodaje, odejmuje i mnoży wielomiany jednej i wielu zmiennych;"
+ },
+ {
+  "code": "2024 II.R3)",
+  "parent": "2024 dział II.",
+  "description": "korzysta ze wzorów na: $(a + b)^3$, $(a - b)^3$, $a^3 + b^3$ i $a^3 - b^3$."
+ },
+ {
+  "code": "2024 dział III.",
+  "parent": null,
+  "description": "Równania i nierówności."
+ },
+ {
+  "code": "2024 III.3)",
+  "parent": "2024 dział III.",
+  "description": "rozwiązuje nierówności liniowe z jedną niewiadomą;"
+ },
+ {
+  "code": "2024 III.5)",
+  "parent": "2024 dział III.",
+  "description": "rozwiązuje równania wielomianowe postaci $W(x) = 0$ dla wielomianów doprowadzonych do postaci iloczynowej lub takich, które dają się doprowadzić do postaci iloczynowej metodą wyłączania wspólnego czynnika przed nawias lub metodą grupowania;"
+ },
+ {
+  "code": "2024 III.6)",
+  "parent": "2024 dział III.",
+  "description": "rozwiązuje równania wymierne postaci $\\frac{V(x)}{W(x)} = 0$, gdzie wielomiany $V(x)$ i $W(x)$ są zapisane w postaci iloczynowej."
+ },
+ {
+  "code": "2024 III.R3)",
+  "parent": "2024 dział III.",
+  "description": "stosuje wzory Viète’a dla równań kwadratowych;"
+ },
+ {
+  "code": "2024 III.R4)",
+  "parent": "2024 dział III.",
+  "description": "rozwiązuje równania i nierówności z wartością bezwzględną, o stopniu trudności nie większym niż: $2|x + 3| + 3|x - 1| = 13$, $|x + 2| + 2|x - 3| < 11$;"
+ },
+ {
+  "code": "2024 III.R5)",
+  "parent": "2024 dział III.",
+  "description": "analizuje równania i nierówności liniowe z parametrami oraz równania i nierówności kwadratowe z parametrami, w szczególności wyznacza liczbę rozwiązań w zależności od parametrów, podaje warunki, przy których rozwiązania mają żądaną własność, i wyznacza rozwiązania w zależności od parametrów."
+ },
+ {
+  "code": "2024 dział IV.",
+  "parent": null,
+  "description": "Układy równań."
+ },
+ {
+  "code": "2024 IV.1)",
+  "parent": "2024 dział IV.",
+  "description": "rozwiązuje układy równań liniowych z dwiema niewiadomymi, podaje interpretację geometryczną układów oznaczonych, nieoznaczonych i sprzecznych;"
+ },
+ {
+  "code": "2024 IV.2)",
+  "parent": "2024 dział IV.",
+  "description": "stosuje układy równań do rozwiązywania zadań tekstowych."
+ },
+ {
+  "code": "2024 dział V.",
+  "parent": null,
+  "description": "Funkcje."
+ },
+ {
+  "code": "2024 V.2)",
+  "parent": "2024 dział V.",
+  "description": "oblicza wartość funkcji zadanej wzorem algebraicznym;"
+ },
+ {
+  "code": "2024 V.3)",
+  "parent": "2024 dział V.",
+  "description": "odczytuje i interpretuje wartości funkcji określonych za pomocą tabel, wykresów, wzorów itp., również w sytuacjach wielokrotnego użycia tego samego źródła informacji lub kilku źródeł jednocześnie;"
+ },
+ {
+  "code": "2024 V.4)",
+  "parent": "2024 dział V.",
+  "description": "odczytuje z wykresu funkcji: dziedzinę, zbiór wartości, miejsca zerowe, przedziały monotoniczności, przedziały, w których funkcja przyjmuje wartości większe (nie mniejsze) lub mniejsze (nie większe) od danej liczby, największe i najmniejsze wartości funkcji (o ile istnieją) w danym przedziale domkniętym oraz argumenty, dla których wartości największe i najmniejsze są przez funkcję przyjmowane;"
+ },
+ {
+  "code": "2024 V.5)",
+  "parent": "2024 dział V.",
+  "description": "interpretuje współczynniki występujące we wzorze funkcji liniowej;"
+ },
+ {
+  "code": "2024 V.6)",
+  "parent": "2024 dział V.",
+  "description": "wyznacza wzór funkcji liniowej na podstawie informacji o jej wykresie lub o jej własnościach;"
+ },
+ {
+  "code": "2024 V.9)",
+  "parent": "2024 dział V.",
+  "description": "wyznacza wzór funkcji kwadratowej na podstawie informacji o tej funkcji lub o jej wykresie;"
+ },
+ {
+  "code": "2024 V.11)",
+  "parent": "2024 dział V.",
+  "description": "wykorzystuje własności funkcji liniowej i kwadratowej do interpretacji zagadnień geometrycznych, fizycznych itp., także osadzonych w kontekście praktycznym;"
+ },
+ {
+  "code": "2024 V.12)",
+  "parent": "2024 dział V.",
+  "description": "na podstawie wykresu funkcji $y = f(x)$ szkicuje wykresy funkcji $y = f(x - a)$, $y = f(x) + b$, $y = -f(x)$, $y = f(-x)$;"
+ },
+ {
+  "code": "2024 V.13)",
+  "parent": "2024 dział V.",
+  "description": "posługuje się funkcjami wykładniczą i logarytmiczną, w tym ich wykresami, do opisu i interpretacji zagadnień związanych z zastosowaniami praktycznymi."
+ },
+ {
+  "code": "2024 dział VI.",
+  "parent": null,
+  "description": "Ciągi."
+ },
+ {
+  "code": "2024 VI.1)",
+  "parent": "2024 dział VI.",
+  "description": "oblicza wyrazy ciągu określonego wzorem ogólnym;"
+ },
+ {
+  "code": "2024 VI.2)",
+  "parent": "2024 dział VI.",
+  "description": "w prostych przypadkach bada, czy ciąg jest rosnący, czy malejący;"
+ },
+ {
+  "code": "2024 VI.4)",
+  "parent": "2024 dział VI.",
+  "description": "stosuje wzór na n-ty wyraz i na sumę n początkowych wyrazów ciągu arytmetycznego;"
+ },
+ {
+  "code": "2024 VI.6)",
+  "parent": "2024 dział VI.",
+  "description": "wykorzystuje własności ciągów, w tym arytmetycznych i geometrycznych, do rozwiązywania zadań, również osadzonych w kontekście praktycznym."
+ },
+ {
+  "code": "2024 VI.R2)",
+  "parent": "2024 dział VI.",
+  "description": "rozpoznaje zbieżne szeregi geometryczne i oblicza ich sumę."
+ },
+ {
+  "code": "2024 dział VII.",
+  "parent": null,
+  "description": "Trygonometria."
+ },
+ {
+  "code": "2024 VII.1)",
+  "parent": "2024 dział VII.",
+  "description": "wykorzystuje definicje funkcji: sinus, cosinus i tangens dla kątów od 0° do 180°, w szczególności wyznacza wartości funkcji trygonometrycznych dla kątów 30°, 45°, 60°;"
+ },
+ {
+  "code": "2024 VII.2)",
+  "parent": "2024 dział VII.",
+  "description": "korzysta ze wzorów $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$, $\\operatorname{tg} \\alpha = \\frac{\\sin \\alpha}{\\cos \\alpha}$;"
+ },
+ {
+  "code": "2024 VII.4)",
+  "parent": "2024 dział VII.",
+  "description": "oblicza kąty trójkąta i długości jego boków przy odpowiednich danych (rozwiązuje trójkąty m.in. z wykorzystaniem twierdzenia cosinusów)."
+ },
+ {
+  "code": "2024 VII.R5)",
+  "parent": "2024 dział VII.",
+  "description": "korzysta ze wzorów na sinus, cosinus i tangens sumy i różnicy kątów, a także na funkcje trygonometryczne kątów podwojonych;"
+ },
+ {
+  "code": "2024 VII.R6)",
+  "parent": "2024 dział VII.",
+  "description": "rozwiązuje równania trygonometryczne o stopniu trudności nie większym niż w przykładzie $4\\cos 2x \\cos 5x = 2\\cos 7x + 1$;"
+ },
+ {
+  "code": "2024 dział VIII.",
+  "parent": null,
+  "description": "Planimetria."
+ },
+ {
+  "code": "2024 VIII.4)",
+  "parent": "2024 dział VIII.",
+  "description": "korzysta z własności kątów i przekątnych w prostokątach, równoległobokach, rombach i trapezach;"
+ },
+ {
+  "code": "2024 VIII.5)",
+  "parent": "2024 dział VIII.",
+  "description": "stosuje własności kątów wpisanych i środkowych;"
+ },
+ {
+  "code": "2024 VIII.7)",
+  "parent": "2024 dział VIII.",
+  "description": "stosuje twierdzenia: Talesa, o dwusiecznej kąta oraz o kącie między styczną a cięciwą;"
+ },
+ {
+  "code": "2024 VIII.8)",
+  "parent": "2024 dział VIII.",
+  "description": "korzysta z cech podobieństwa trójkątów;"
+ },
+ {
+  "code": "2024 VIII.11)",
+  "parent": "2024 dział VIII.",
+  "description": "stosuje funkcje trygonometryczne do wyznaczania długości odcinków w figurach płaskich oraz obliczania pól figur."
+ },
+ {
+  "code": "2024 VIII.R1)",
+  "parent": "2024 dział VIII.",
+  "description": "stosuje własności czworokątów wpisanych w okrąg i opisanych na okręgu;"
+ },
+ {
+  "code": "2024 VIII.R3)",
+  "parent": "2024 dział VIII.",
+  "description": "przeprowadza dowody geometryczne."
+ },
+ {
+  "code": "2024 dział IX.",
+  "parent": null,
+  "description": "Geometria analityczna na płaszczyźnie kartezjańskiej."
+ },
+ {
+  "code": "2024 IX.1)",
+  "parent": "2024 dział IX.",
+  "description": "rozpoznaje wzajemne położenie prostych na płaszczyźnie na podstawie ich równań, w tym znajduje wspólny punkt dwóch prostych, jeśli taki istnieje;"
+ },
+ {
+  "code": "2024 IX.2)",
+  "parent": "2024 dział IX.",
+  "description": "posługuje się równaniem prostej na płaszczyźnie w postaci kierunkowej, w tym wyznacza równanie prostej o zadanych własnościach (takich jak na przykład przechodzenie przez dwa dane punkty, znany współczynnik kierunkowy, równoległość lub prostopadłość do innej prostej, styczność do okręgu);"
+ },
+ {
+  "code": "2024 IX.3)",
+  "parent": "2024 dział IX.",
+  "description": "oblicza odległość dwóch punktów w układzie współrzędnych;"
+ },
+ {
+  "code": "2024 IX.5)",
+  "parent": "2024 dział IX.",
+  "description": "oblicza odległość punktu od prostej;"
+ },
+ {
+  "code": "2024 IX.R1)",
+  "parent": "2024 dział IX.",
+  "description": "posługuje się równaniem prostej w postaci ogólnej na płaszczyźnie, w tym wyznacza równanie prostej o zadanych własnościach (takich jak na przykład przechodzenie przez dwa dane punkty, równoległość lub prostopadłość do innej prostej, styczność do okręgu);"
+ },
+ {
+  "code": "2024 IX.R3)",
+  "parent": "2024 dział IX.",
+  "description": "znajduje punkty wspólne prostej i okręgu oraz prostej i paraboli będącej wykresem funkcji kwadratowej."
+ },
+ {
+  "code": "2024 dział X.",
+  "parent": null,
+  "description": "Stereometria."
+ },
+ {
+  "code": "2024 X.1)",
+  "parent": "2024 dział X.",
+  "description": "rozpoznaje wzajemne położenie prostych w przestrzeni, w szczególności proste prostopadłe nieprzecinające się;"
+ },
+ {
+  "code": "2024 X.2)",
+  "parent": "2024 dział X.",
+  "description": "posługuje się pojęciem kąta między prostą a płaszczyzną;"
+ },
+ {
+  "code": "2024 X.3)",
+  "parent": "2024 dział X.",
+  "description": "rozpoznaje w graniastosłupach i ostrosłupach kąty między odcinkami (np. krawędziami, krawędziami i przekątnymi), oblicza miary tych kątów;"
+ },
+ {
+  "code": "2024 X.4)",
+  "parent": "2024 dział X.",
+  "description": "oblicza objętości i pola powierzchni graniastosłupów i ostrosłupów, również z wykorzystaniem trygonometrii i poznanych twierdzeń;"
+ },
+ {
+  "code": "2024 X.5)",
+  "parent": "2024 dział X.",
+  "description": "wykorzystuje zależność między objętościami graniastosłupów oraz ostrosłupów podobnych."
+ },
+ {
+  "code": "2024 X.R5)",
+  "parent": "2024 dział X.",
+  "description": "wyznacza przekroje sześcianu i ostrosłupów prawidłowych oraz oblicza ich pola, także z wykorzystaniem trygonometrii."
+ },
+ {
+  "code": "2024 dział XI.",
+  "parent": null,
+  "description": "Kombinatoryka."
+ },
+ {
+  "code": "2024 XI.1)",
+  "parent": "2024 dział XI.",
+  "description": "zlicza obiekty w prostych sytuacjach kombinatorycznych;"
+ },
+ {
+  "code": "2024 XI.2)",
+  "parent": "2024 dział XI.",
+  "description": "zlicza obiekty, stosując reguły mnożenia i dodawania (także łącznie) dla dowolnej liczby czynności w sytuacjach nie trudniejszych niż: a) obliczenie, ile jest czterocyfrowych nieparzystych liczb całkowitych dodatnich takich, że w ich zapisie dziesiętnym występuje dokładnie jedna cyfra 1 i dokładnie jedna cyfra 2, b) obliczenie, ile jest czterocyfrowych parzystych liczb całkowitych dodatnich takich, że w ich zapisie dziesiętnym występuje dokładnie jedna cyfra 0 i dokładnie jedna cyfra 1."
+ },
+ {
+  "code": "2024 XI.R1)",
+  "parent": "2024 dział XI.",
+  "description": "oblicza liczbę możliwych sytuacji, spełniających określone kryteria, z wykorzystaniem reguły mnożenia i dodawania (także łącznie) oraz wzorów na liczbę: permutacji, kombinacji i wariacji, również w przypadkach wymagających rozważenia złożonego modelu zliczania elementów;"
+ },
+ {
+  "code": "2024 dział XII.",
+  "parent": null,
+  "description": "Rachunek prawdopodobieństwa i statystyka."
+ },
+ {
+  "code": "2024 XII.1)",
+  "parent": "2024 dział XII.",
+  "description": "oblicza prawdopodobieństwo w modelu klasycznym;"
+ },
+ {
+  "code": "2024 XII.2)",
+  "parent": "2024 dział XII.",
+  "description": "oblicza średnią arytmetyczną i średnią ważoną, znajduje medianę i dominantę;"
+ },
+ {
+  "code": "2024 XII.R2)",
+  "parent": "2024 dział XII.",
+  "description": "stosuje schemat Bernoulliego."
+ },
+ {
+  "code": "2024 dział XIII.",
+  "parent": null,
+  "description": "Optymalizacja i rachunek różniczkowy."
+ },
+ {
+  "code": "2024 XIII)",
+  "parent": "2024 dział XIII.",
+  "description": "rozwiązuje zadania optymalizacyjne w sytuacjach dających się opisać funkcją kwadratową."
+ },
+ {
+  "code": "2024 XIII.R1)",
+  "parent": "2024 dział XIII.",
+  "description": "oblicza granice funkcji (w tym jednostronne);"
+ },
+ {
+  "code": "2024 XIII.R2)",
+  "parent": "2024 dział XIII.",
+  "description": "stosuje definicję pochodnej funkcji, podaje interpretację geometryczną pochodnej;"
+ },
+ {
+  "code": "2024 XIII.R3)",
+  "parent": "2024 dział XIII.",
+  "description": "oblicza pochodną funkcji potęgowej o wykładniku rzeczywistym oraz oblicza pochodną, korzystając z twierdzeń o pochodnej sumy, różnicy, iloczynu i ilorazu;"
+ },
+ {
+  "code": "2024 XIII.R4)",
+  "parent": "2024 dział XIII.",
+  "description": "stosuje pochodną do badania monotoniczności funkcji;"
+ },
+ {
+  "code": "2024 XIII.R5)",
+  "parent": "2024 dział XIII.",
+  "description": "rozwiązuje zadania optymalizacyjne z zastosowaniem pochodnej."
+ },
+ {
+  "code": "zbiór 2022 I.3)",
+  "parent": null,
+  "description": "stosuje własności pierwiastków dowolnego stopnia, w tym pierwiastków stopnia nieparzystego z liczb ujemnych;"
+ },
+ {
+  "code": "zbiór 2022 I.4)",
+  "parent": null,
+  "description": "stosuje związek pierwiastkowania z potęgowaniem oraz prawa działań na potęgach i pierwiastkach."
+ },
+ {
+  "code": "zbiór 2022 I.8)",
+  "parent": null,
+  "description": "wykorzystuje własności potęgowania i pierwiastkowania w sytuacjach praktycznych, w tym do obliczania procentów składanych, zysków z lokat i kosztów kredytów."
+ },
+ {
+  "code": "zbiór 2022 I.R)",
+  "parent": null,
+  "description": "stosuje wzór na zamianę podstawy logarytmu."
+ },
+ {
+  "code": "zbiór 2022 II.1)",
+  "parent": null,
+  "description": "stosuje wzory skróconego mnożenia na: $(a + b)^2$, $(a - b)^2$, $a^2 - b^2$, $(a + b)^3$, $(a - b)^3$, $a^3 - b^3$, $a^n - b^n$."
+ },
+ {
+  "code": "zbiór 2022 II.R3)",
+  "parent": null,
+  "description": "korzysta ze wzorów na: $a^3 + b^3$, $(a + b)^n$, $(a - b)^n$."
+ },
+ {
+  "code": "zbiór 2022 III.1)",
+  "parent": null,
+  "description": "przekształca równania i nierówności w sposób równoważny."
+ },
+ {
+  "code": "zbiór 2022 III.R2)",
+  "parent": null,
+  "description": "rozwiązuje równania i nierówności wymierne nie trudniejsze niż $\\frac{x + 1}{x(x - 1)} + \\frac{1}{x + 1} \\ge \\frac{2x}{(x - 1)(x + 1)}$."
+ },
+ {
+  "code": "zbiór 2022 III.R4)",
+  "parent": null,
+  "description": "rozwiązuje równania i nierówności z wartością bezwzględną, o stopniu trudności nie większym niż: $2|x + 3| + 3|x - 1| = 13$, $|x + 2| + 2|x - 3| < 13$."
+ },
+ {
+  "code": "zbiór 2022 III.R5)",
+  "parent": null,
+  "description": "analizuje równania i nierówności liniowe z parametrami oraz równania i nierówności kwadratowe z parametrami, w szczególności wyznacza liczbę rozwiązań w zależności od parametrów, podaje warunki, przy których rozwiązania mają żądaną własność, i wyznacza rozwiązania w zależności od parametrów."
+ }
+]

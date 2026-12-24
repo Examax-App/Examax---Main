@@ -65,7 +65,7 @@ export const POLISH: Subject = {
       icon: PenLine,
       diagram: "essay",
       description: "Teza, argumenty i przykłady z lektur — jak zbudować tekst, który spełnia kryteria oceniania CKE.",
-      inside: ["Lekcja: kompozycja, argumentacja i styl", "Korepetytor AI ocenia wypracowanie według kryteriów CKE"],
+      inside: ["Teoria: kompozycja, argumentacja i styl", "Korepetytor AI ocenia wypracowanie według kryteriów CKE"],
       exams: ["e8", "mp", "mr"],
     },
     {
@@ -81,7 +81,7 @@ export const POLISH: Subject = {
       icon: Sparkles,
       diagram: "devices",
       description: "Metafora, epitet, porównanie, anafora — jak je rozpoznać i jaką pełnią funkcję w tekście.",
-      inside: ["Lekcja z przykładami z lektur", "Zadania z arkuszy CKE: nazwij środek i jego funkcję"],
+      inside: ["Wyjaśnienie z przykładami z lektur", "Zadania z arkuszy CKE: nazwij środek i jego funkcję"],
       exams: ["e8", "mp"],
     },
     {
@@ -89,7 +89,7 @@ export const POLISH: Subject = {
       icon: BookOpenText,
       diagram: "reading",
       description: "Teksty literackie i nieliterackie: szukanie informacji, wnioskowanie i odpowiedź pełnym zdaniem.",
-      inside: ["Lekcja: jak czytać polecenie i tekst", "Teksty i pytania z arkuszy CKE"],
+      inside: ["Teoria: jak czytać polecenie i tekst", "Teksty i pytania z arkuszy CKE"],
       exams: ["e8", "mp", "mr"],
     },
     {
@@ -97,7 +97,7 @@ export const POLISH: Subject = {
       icon: Dot,
       diagram: "commas",
       description: "Przecinek w zdaniu złożonym, przy wtrąceniach i imiesłowach — zasady, które warto znać na pamięć.",
-      inside: ["Lekcja: zasady z przykładami", "Krótkie ćwiczenia, które pokazują, gdzie zwykle brakuje przecinka"],
+      inside: ["Teoria: zasady z przykładami", "Krótkie ćwiczenia, które pokazują, gdzie zwykle brakuje przecinka"],
       exams: ["e8", "mp"],
     },
   ],

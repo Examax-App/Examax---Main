@@ -12,5 +12,7 @@ import { createClient } from "@/lib/supabase/server";
 export async function GET(request: NextRequest) {
   const supabase = await createClient();
   await supabase.auth.signOut({ scope: "local" });
-  return NextResponse.redirect(new URL("/account-deleted", request.nextUrl.origin));
+  // Every removal goes to the landing page, signed out, a clean slate (2 Dec 2026): Main can't tell a removal by us
+  // from a deletion on another device, and there's no admin removal yet. /account-deleted waits for that (post-MVP).
+  return NextResponse.redirect(new URL("/", request.nextUrl.origin));
 }

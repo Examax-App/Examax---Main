@@ -1,5 +1,8 @@
+import { readFileSync } from "node:fs";
 import type { NextConfig } from "next";
 import { projectId as sanityProjectId } from "./lib/sanity/env";
+import { missingForDashboard } from "./lib/dashboard/enabled";
+import { missingForPayments } from "./lib/stripe/mode";
 import { supabaseEnv, supabaseOrigin } from "./lib/supabase/env";
 
 const isDev = process.env.NODE_ENV !== "production";
@@ -11,6 +14,14 @@ const isDev = process.env.NODE_ENV !== "production";
  * builds without it still pass.
  */
 if (process.env.VERCEL_ENV === "production") supabaseEnv();
+
+/** The same for payments: switched on there (STRIPE_CHECKOUT_ENABLED), they need the live key, the webhook's secret and the billing store. */
+const unpayable = missingForPayments(process.env);
+if (unpayable) throw new Error(`${unpayable} is missing or not live, but STRIPE_CHECKOUT_ENABLED is "true" (see .env.example).`);
+
+/** And for the dashboard: a production build with it on (NEXT_PUBLIC_DASHBOARD_ENABLED) needs its database and the billing store. */
+const undashed = missingForDashboard(process.env);
+if (undashed) throw new Error(`${undashed} is missing or not on, but NEXT_PUBLIC_DASHBOARD_ENABLED is "true" (see .env.example).`);
 
 /**
  * Content Security Policy. Everything the site loads is its own: fonts are
@@ -58,9 +69,19 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+/** The app's version for the dashboard's footer line, set at build time: importing package.json in a component would ship the whole file (scripts included) to the browser. */
+const APP_VERSION: string = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version;
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_APP_VERSION: APP_VERSION },
   /** No "X-Powered-By: Next.js" on responses. */
   poweredByHeader: false,
+  /**
+   * Next's development badge sits in the bottom-right corner, at the end of
+   * the Examax dev panel's buttons (components/dev/DevTools.tsx), so it no
+   * longer covers the dashboard's account menu in the bottom-left.
+   */
+  devIndicators: { position: "bottom-right" },
   /** Never ship source maps to the browser (the default, kept explicit). */
   productionBrowserSourceMaps: false,
   /**
@@ -68,6 +89,7 @@ const nextConfig: NextConfig = {
    * page.dev.tsx or route.dev.ts, such as the CKE review tool under
    * app/dashboard/review, are routes only under `next dev`. Any other build
    * keeps Next's default extensions, so those files are never routes there.
+   * The dashboard's own routes are ordinary files, behind lib/dashboard/enabled.ts.
    */
   ...(process.env.NODE_ENV === "development" ? { pageExtensions: ["tsx", "ts", "jsx", "js", "dev.tsx", "dev.ts"] } : {}),
   /** Sanity's image CDN, for next/image (build the URL with urlFor in lib/sanity/image.ts). */

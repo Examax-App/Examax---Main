@@ -47,6 +47,12 @@ function keepSharedContextAlive(metal: typeof import("metal-fx")) {
   });
 }
 
+/** Readies the shared metal for any mark that uses it: the slowed sheen and the kept-alive context. */
+export function prepareMetal(metal: typeof import("metal-fx")) {
+  slowSharedSheen(metal);
+  keepSharedContextAlive(metal);
+}
+
 /**
  * metal-fx renders its fallback on the server and the WebGL version in the
  * browser, which React reports as a hydration mismatch, so the badge loads
@@ -56,27 +62,27 @@ function keepSharedContextAlive(metal: typeof import("metal-fx")) {
 const MetalBadge = dynamic(
   () =>
     import("metal-fx").then((metal) => {
-      slowSharedSheen(metal);
-      keepSharedContextAlive(metal);
+      prepareMetal(metal);
       return metal.MetalBadge;
     }),
   { ssr: false, loading: () => <Placeholder scale={0.8} /> },
 );
 
-function Placeholder({ scale }: { scale: number }) {
+function Placeholder({ scale, label = "Pro" }: { scale: number; label?: string }) {
   return (
     <span
       className="flex items-center justify-center rounded-full border border-ash bg-white text-[10px] font-medium text-charcoal"
       style={{ width: BADGE.width * scale, height: BADGE.height * scale }}
     >
-      Pro
+      {label}
     </span>
   );
 }
 
 /**
  * The Pro mark: metal-fx's liquid-metal pill (the library's "New" badge)
- * relabelled "Pro", for features that need a paid plan.
+ * relabelled "Pro", for features that need a paid plan — or, with `label`,
+ * a plan's own name (the Max card on Plany).
  *
  * Pinned to the light theme because the page is always light; `auto` would
  * paint the dark metal for a visitor whose OS is in dark mode. Browsers
@@ -92,7 +98,7 @@ function Placeholder({ scale }: { scale: number }) {
  * `scale` is the library's own size multiplier on its 45×25 pill; 0.8 sits
  * on the 20px line of a section eyebrow.
  */
-export function ProMark({ scale = 0.8 }: { scale?: number }) {
+export function ProMark({ scale = 0.8, label = "Pro" }: { scale?: number; label?: string }) {
   // The metal (a WebGL library) loads only once the mark nears the screen:
   // set up at page load it was the single most expensive script on the
   // landing page, for a pill far below the fold. Until then the plain pill
@@ -115,13 +121,13 @@ export function ProMark({ scale = 0.8 }: { scale?: number }) {
   }, []);
 
   return (
-    <span ref={ref} className="inline-flex shrink-0 cursor-default select-none items-center [&_*]:cursor-default [&_.metal-fx-glow-svg]:hidden" role="img" aria-label="Funkcja Pro">
+    <span ref={ref} className="inline-flex shrink-0 cursor-default select-none items-center [&_*]:cursor-default [&_.metal-fx-glow-svg]:hidden" role="img" aria-label={label === "Pro" ? "Funkcja Pro" : `Plan ${label}`}>
       {near ? (
         <MetalBadge theme="light" scale={scale}>
-          Pro
+          {label}
         </MetalBadge>
       ) : (
-        <Placeholder scale={scale} />
+        <Placeholder scale={scale} label={label} />
       )}
     </span>
   );

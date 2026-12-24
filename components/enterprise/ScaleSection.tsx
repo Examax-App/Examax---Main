@@ -1,7 +1,7 @@
 "use client";
 
 import NumberFlow from "@number-flow/react";
-import { CircleCheck, Clock, Headset, KeyRound, Mail, Phone, Presentation, ShieldCheck, TrendingUp, Users } from "lucide-react";
+import { CircleCheck, Clock, Headset, KeyRound, Mail, Presentation, ShieldCheck, TrendingUp, Users } from "lucide-react";
 import { GoogleGlyph, MicrosoftGlyph } from "@/components/auth/pieces";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { Reveal } from "@/components/ui/Reveal";
@@ -101,11 +101,11 @@ function ReadinessChart() {
   );
 }
 
-/** PLACEHOLDER FIGURES — swap for real ones before launch. */
+/** The published bank on 23 Dec 2026, the same figures as /training. */
 const FIGURES: Array<{ label: string; value: number; suffix: string }> = [
-  { label: "Zadań CKE w bazie", value: 4800, suffix: "+" },
-  { label: "Arkuszy egzaminacyjnych", value: 120, suffix: "+" },
-  { label: "Dostępność platformy", value: 99.9, suffix: "%" },
+  { label: "Zadań CKE w bazie", value: 1076, suffix: "" },
+  { label: "Arkuszy CKE", value: 50, suffix: "" },
+  { label: "Roczników egzaminów", value: 8, suffix: "" },
 ];
 
 function Figures() {
@@ -171,8 +171,7 @@ function SupportThread() {
 }
 
 const CONTACT: Array<{ icon: IconComponent; label: string; value: string }> = [
-  { icon: Clock, label: "Odpowiedź", value: "do 2 godzin" },
-  { icon: Phone, label: "Telefon", value: "pn–pt, 8:00–16:00" },
+  { icon: Clock, label: "Odpowiedź", value: "e-mailem" },
   { icon: Presentation, label: "Szkolenie rady", value: "czwartek, 14:00" },
   { icon: CircleCheck, label: "Wdrożenie", value: "3 z 4 klas" },
 ];
@@ -276,7 +275,7 @@ export function ScaleSection() {
         <SectionHeader
           id="scale-heading"
           icon={TrendingUp}
-          eyebrow="Skala szkoły"
+          eyebrow="W przygotowaniu"
           title="Od pojedynczej klasy do całej sieci placówek"
           sub="Dyrekcja widzi gotowość każdej klasy, a nauczyciel — każdego ucznia."
         />
@@ -298,7 +297,7 @@ export function ScaleSection() {
           <Cell
             icon={ShieldCheck}
             title="Logowanie kontem szkoły"
-            text="Uczniowie i nauczyciele logują się kontami Microsoft 365 albo Google Workspace, a listy klas synchronizują się same."
+            text="W przygotowaniu: logowanie kontami Microsoft 365 i Google Workspace oraz listy klas, które synchronizują się same."
           >
             <div className="md:h-[340px]">
               <SignInDiagram />

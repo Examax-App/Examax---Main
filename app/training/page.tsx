@@ -35,7 +35,7 @@ export const metadata: Metadata = pageMetadata({
  *   "Migrated off…" logos   → ExamCoverage      (exams × subjects)
  *   Revenue on autopilot    → FeatureTrio #autopilot
  *   Effortless payouts      → FeatureTrio #checking
- *   Battle-tested + globe   → CoverageBand      (map of Poland)
+ *   Battle-tested + globe   → CoverageBand      (its map of Poland is off)
  *   Seamless integration    → FeatureTrio #tools
  *   Reward viral content    → DiagnosticBand
  *   Partner discovery       → SimilarTasks

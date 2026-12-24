@@ -14,6 +14,11 @@ const noop = () => () => {};
  * 540px wide, 12px radius, over a dimmed page. It slides in on vaul's ease
  * (0.5s, cubic-bezier(0.32, 0.72, 0, 1)) and back out the same way.
  *
+ * `bar` is the app's own sheet (dub's claim-bounty and submission sheets):
+ * the title in a hairlined bar that stays put, the body scrolling under it,
+ * and `footer`, when given, pinned in a bar of its own at the foot.
+ * `actions` sit beside the close button (a sheet's ↑ ↓).
+ *
  * Rendered into <body> through a portal, so a transformed or clipped band
  * around the trigger can never trap it. The parent owns `open`; Escape, the
  * close button and a click on the dimmed page all call `onClose`. Focus moves
@@ -24,11 +29,17 @@ export function Sheet({
   open,
   onClose,
   title,
+  bar = false,
+  actions,
+  footer,
   children,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
+  bar?: boolean;
+  actions?: React.ReactNode;
+  footer?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
@@ -50,7 +61,7 @@ export function Sheet({
         return;
       }
       if (event.key !== "Tab" || !panel.current) return;
-      const focusable = panel.current.querySelectorAll<HTMLElement>('button, [href], [tabindex]:not([tabindex="-1"])');
+      const focusable = panel.current.querySelectorAll<HTMLElement>('button:not(:disabled), [href], input:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])');
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) {
@@ -72,12 +83,25 @@ export function Sheet({
 
   if (!hydrated) return null;
 
+  const close = (
+    <button
+      ref={closeButton}
+      type="button"
+      onClick={onClose}
+      aria-label="Zamknij"
+      className="focus-ring flex items-center justify-center rounded-lg p-1 text-slate transition-colors hover:bg-charcoal/5"
+    >
+      <X className="size-5" strokeWidth={1.5} />
+    </button>
+  );
+
   return createPortal(
-    <div className={cn("fixed inset-0 z-50", !open && "pointer-events-none")} inert={!open}>
+    // The app's sheet rises over the dashboard's floating Korepetytor AI (z-55), whose corner its footer shares.
+    <div className={cn("fixed inset-0", bar ? "z-[56]" : "z-50", !open && "pointer-events-none")} inert={!open}>
       <div
         aria-hidden
         onClick={onClose}
-        className={cn("absolute inset-0 bg-black/20 transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]", open ? "opacity-100" : "opacity-0")}
+        className={cn("absolute inset-0 bg-[rgb(0_0_0/0.2)] transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]", open ? "opacity-100" : "opacity-0")}
       />
       <div
         ref={panel}
@@ -90,21 +114,27 @@ export function Sheet({
           open ? "visible translate-x-0 transition-transform" : "invisible translate-x-[calc(100%+8px)] transition-[transform,visibility]",
         )}
       >
-        <div className="flex size-full grow flex-col overflow-y-auto rounded-xl bg-white [scrollbar-width:none]">
-          <div className="flex items-start justify-between p-6">
-            <h2 className="text-xl font-semibold text-charcoal">{title}</h2>
-            <button
-              ref={closeButton}
-              type="button"
-              onClick={onClose}
-              aria-label="Zamknij"
-              className="focus-ring flex items-center justify-center rounded-lg p-1 text-slate transition-colors hover:bg-charcoal/5"
-            >
-              <X className="size-5" strokeWidth={1.5} />
-            </button>
+        {bar ? (
+          <div className="flex size-full grow flex-col overflow-hidden rounded-xl bg-white">
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-ash px-5 py-4">
+              <h2 className="min-w-0 truncate text-base font-semibold text-charcoal">{title}</h2>
+              <div className="flex shrink-0 items-center gap-1">
+                {actions}
+                {close}
+              </div>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none]">{children}</div>
+            {footer ? <div className="flex shrink-0 items-center justify-between gap-2 border-t border-ash bg-white p-4">{footer}</div> : null}
           </div>
-          {children}
-        </div>
+        ) : (
+          <div className="flex size-full grow flex-col overflow-y-auto rounded-xl bg-white [scrollbar-width:none]">
+            <div className="flex items-start justify-between p-6">
+              <h2 className="text-xl font-semibold text-charcoal">{title}</h2>
+              {close}
+            </div>
+            {children}
+          </div>
+        )}
       </div>
     </div>,
     document.body,

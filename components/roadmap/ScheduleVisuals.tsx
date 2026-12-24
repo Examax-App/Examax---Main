@@ -173,11 +173,11 @@ export function StageStack({ stages = STAGES }: { stages?: Stage[] } = {}) {
 /* ── Module page ─────────────────────────────────────────────────────────── */
 
 const MODULE_PARTS: Array<{ part: string; icon: IconComponent; kind: string; time: string; done: boolean }> = [
-  { part: "Wprowadzenie", icon: BookOpen, kind: "Lekcja", time: "5 min", done: true },
-  { part: "Wyjaśnienie", icon: BookOpen, kind: "Lekcja", time: "12 min", done: true },
+  { part: "Wprowadzenie", icon: BookOpen, kind: "Teoria", time: "5 min", done: true },
+  { part: "Wyjaśnienie", icon: BookOpen, kind: "Teoria", time: "12 min", done: true },
   { part: "Przykłady krok po kroku", icon: Lightbulb, kind: "Przykłady", time: "10 min", done: true },
   { part: "Schematy i wykresy", icon: Shapes, kind: "Schemat", time: "6 min", done: true },
-  { part: "Techniki zapamiętywania", icon: Sparkles, kind: "Lekcja", time: "4 min", done: false },
+  { part: "Techniki zapamiętywania", icon: Sparkles, kind: "Teoria", time: "4 min", done: false },
   { part: "Zadania CKE", icon: FileText, kind: "Quiz", time: "20 min", done: false },
   { part: "Podsumowanie", icon: CircleCheck, kind: "Podsumowanie", time: "3 min", done: false },
 ];
@@ -247,7 +247,7 @@ export function ModulePage() {
               </div>
               <div>
                 <p className="text-[9px] font-semibold text-charcoal">Zadania CKE</p>
-                <p className="mt-1">12 zadań · 2015–2024</p>
+                <p className="mt-1">12 zadań · 2019–2026</p>
               </div>
               <div>
                 <p className="text-[9px] font-semibold text-charcoal">Korepetytor AI</p>
@@ -268,10 +268,10 @@ export function ModulePage() {
 /* ── Week table ──────────────────────────────────────────────────────────── */
 
 const WEEK: Array<{ day: string; topic: string; kind: string; icon: IconComponent; time: string; done: boolean }> = [
-  { day: "pon", topic: "Funkcja liniowa", kind: "Lekcja", icon: BookOpen, time: "40 min", done: true },
+  { day: "pon", topic: "Funkcja liniowa", kind: "Teoria", icon: BookOpen, time: "40 min", done: true },
   { day: "wt", topic: "Funkcja liniowa", kind: "Quiz", icon: ListChecks, time: "20 min", done: true },
   { day: "śr", topic: "Procenty", kind: "Powtórka", icon: RefreshCcw, time: "15 min", done: true },
-  { day: "czw", topic: "Funkcja kwadratowa", kind: "Lekcja", icon: BookOpen, time: "45 min", done: false },
+  { day: "czw", topic: "Funkcja kwadratowa", kind: "Teoria", icon: BookOpen, time: "45 min", done: false },
   { day: "pt", topic: "Funkcja kwadratowa", kind: "Przykłady", icon: Lightbulb, time: "30 min", done: false },
   { day: "sob", topic: "Arkusz 2023", kind: "Zadania CKE", icon: FileText, time: "60 min", done: false },
   { day: "nd", topic: "Podsumowanie tygodnia", kind: "Podsumowanie", icon: CircleCheck, time: "10 min", done: false },

@@ -2,7 +2,7 @@ import { Fragment } from "react";
 
 /**
  * Renders the pricing copy's one bit of markup: `**x**` sets x in `<strong>`.
- * Enough for "**15** wiadomości dziennie" without shipping a Markdown parser.
+ * Enough for "**3** pytania dziennie" without shipping a Markdown parser.
  */
 export function rich(text: string, strongClassName?: string) {
   return text.split(/\*\*(.+?)\*\*/g).map((part, index) =>

@@ -4,6 +4,7 @@ import Link from "@/components/ui/Link";
 import { AuthHeading } from "@/components/auth/pieces";
 import { NoticeIconByName } from "@/components/auth/NoticeIconByName";
 import { VerifyResend } from "@/components/auth/VerifyResend";
+import { AFTER_SIGN_IN } from "@/lib/auth/redirect";
 
 /*
  * The body of /verify: where a link that did not work ends up (/auth/confirm
@@ -24,7 +25,8 @@ export function VerifyView({ error, type, notice }: { error?: string; type?: str
         <AuthHeading description="Kliknij jeszcze link wysłany na drugi adres, aby dokończyć zmianę.">Jeden adres potwierdzony</AuthHeading>
         <div className="mt-8">
           <Link
-            href="/welcome"
+            href={AFTER_SIGN_IN}
+            prefetch={false}
             className="flex h-10 w-full items-center justify-center rounded-lg border border-ash bg-white text-sm text-charcoal transition-colors hover:bg-canvas-muted"
           >
             Przejdź do konta
@@ -54,7 +56,7 @@ export function VerifyView({ error, type, notice }: { error?: string; type?: str
             Wróć do logowania
           </Link>
         ) : type === "email_change" ? (
-          <Link href="/welcome" className={primaryLink}>
+          <Link href={AFTER_SIGN_IN} prefetch={false} className={primaryLink}>
             Przejdź do konta
           </Link>
         ) : (

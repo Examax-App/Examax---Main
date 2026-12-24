@@ -1,6 +1,7 @@
 import "server-only";
 
 import { hasSupabaseEnv, supabaseEnv } from "@/lib/supabase/env";
+import { viaSite } from "@/lib/auth/siteOAuth";
 
 /*
  * Which sign-in providers Supabase has switched on, read from its public
@@ -13,19 +14,21 @@ import { hasSupabaseEnv, supabaseEnv } from "@/lib/supabase/env";
 export type OAuthProvider = "google" | "azure" | "facebook";
 export type ProviderStatus = Record<OAuthProvider, boolean> & {
   /**
-   * Google runs through our own /auth/google (lib/auth/google.ts) instead of
+   * Google runs through our own /auth/google (lib/auth/siteOAuth.ts) instead of
    * Supabase's redirect, so its screen names examax.app, not supabase.co.
    * Off until GOOGLE_SIGN_IN_VIA_SITE=true — set it once the OAuth client
    * lists <origin>/auth/google/callback among its redirect URIs, or Google
    * answers "redirect_uri_mismatch".
    */
   googleViaSite: boolean;
+  /** Microsoft's twin, /auth/microsoft, behind MICROSOFT_SIGN_IN_VIA_SITE (Entra lists <origin>/auth/microsoft/callback). */
+  azureViaSite: boolean;
 };
 
-const googleViaSite = () =>
-  process.env.GOOGLE_SIGN_IN_VIA_SITE === "true" && Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+/** Which providers go through our own routes; Settings › Połącz reads the same flags. */
+export const siteFlags = () => ({ googleViaSite: viaSite("google"), azureViaSite: viaSite("microsoft") });
 
-const NONE: ProviderStatus = { google: false, azure: false, facebook: false, googleViaSite: false };
+const NONE: ProviderStatus = { google: false, azure: false, facebook: false, googleViaSite: false, azureViaSite: false };
 
 export async function getProviderStatus(): Promise<ProviderStatus> {
   if (!hasSupabaseEnv) return NONE;
@@ -36,10 +39,10 @@ export async function getProviderStatus(): Promise<ProviderStatus> {
       next: { revalidate: 300 },
       signal: AbortSignal.timeout(5000),
     });
-    if (!response.ok) return { ...NONE, googleViaSite: googleViaSite() };
+    if (!response.ok) return { ...NONE, ...siteFlags() };
     const { external } = (await response.json()) as { external?: Partial<Record<OAuthProvider, boolean>> };
-    return { google: Boolean(external?.google), azure: Boolean(external?.azure), facebook: Boolean(external?.facebook), googleViaSite: googleViaSite() };
+    return { google: Boolean(external?.google), azure: Boolean(external?.azure), facebook: Boolean(external?.facebook), ...siteFlags() };
   } catch {
-    return { ...NONE, googleViaSite: googleViaSite() };
+    return { ...NONE, ...siteFlags() };
   }
 }

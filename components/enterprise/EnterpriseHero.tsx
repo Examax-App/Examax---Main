@@ -283,7 +283,7 @@ export function EnterpriseHero() {
             style={{ "--offset": "10px" } as React.CSSProperties}
           >
             <BrandMark className="h-3 text-charcoal" />
-            Examax dla szkół
+            Examax dla szkół · W przygotowaniu
           </span>
           <h1
             id="enterprise-heading"

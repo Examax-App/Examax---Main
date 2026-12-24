@@ -1,17 +1,10 @@
-import type { Metadata } from "next";
-import { AuthLayout } from "@/components/auth/AuthLayout";
-import { AccountDeleted } from "@/components/auth/AccountDeleted";
+import { notFound } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Konto usunięte",
-  robots: { index: false, follow: false },
-};
-
-/** Where a browser lands when the account its session belonged to no longer exists (app/auth/deleted). */
+/**
+ * Not reachable for now (2 Dec 2026): the site's own 404, as for an unknown address. It returns with an admin removal
+ * path (post-MVP), which will write a record and set a one-time pass for it. The page's body (components/auth/
+ * AccountDeleted) stays, shown in the dev panel.
+ */
 export default function AccountDeletedPage() {
-  return (
-    <AuthLayout terms={false}>
-      <AccountDeleted />
-    </AuthLayout>
-  );
+  notFound();
 }

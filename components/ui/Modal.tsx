@@ -21,7 +21,8 @@ export function Modal({
   open: boolean;
   onClose: () => void;
   labelledBy?: string;
-  size?: "md" | "lg";
+  /** md 448px, wide 576px (a launch card with choices), lg 896px. */
+  size?: "md" | "wide" | "lg";
   className?: string;
   children: React.ReactNode;
 }) {
@@ -53,7 +54,7 @@ export function Modal({
         onClick={(event) => event.stopPropagation()}
         className={cn(
           "w-full rounded-largecards border border-ash bg-white shadow-md",
-          size === "lg" ? "max-w-4xl" : "max-w-md",
+          size === "lg" ? "max-w-4xl" : size === "wide" ? "max-w-xl" : "max-w-md",
           className,
         )}
       >

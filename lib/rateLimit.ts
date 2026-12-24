@@ -18,6 +18,9 @@ function prune(now: number) {
 
 export type Limit = { key: string; max: number; windowMs: number };
 
+/** Starts one counter afresh. Only for the development reset (app/api/dev/reset-payments), never for a route students use. */
+export const forget = (key: string) => void windows.delete(key);
+
 /**
  * Counts one hit against every limit, or none if any is already full (so a
  * refused request does not use up the others). Returns the seconds until

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { KeyRound, Lock } from "lucide-react";
 import {
   AnimatedHeight,
@@ -58,7 +57,6 @@ export function LoginForm({
   onInbox: (reason: "link" | "reset" | "confirm", email: string) => void;
   notify: (message: string, tone: ToastTone) => void;
 }) {
-  const router = useRouter();
   const email = useEmailField(initialEmail);
   const [step, setStep] = useState<"email" | "password">("email");
   // Focus the address on arrival (not on touch screens) and whenever someone comes back to it.
@@ -67,6 +65,8 @@ export function LoginForm({
   const [passwordError, setPasswordError] = useState<string>();
   const [unconfirmed, setUnconfirmed] = useState(false);
   const [busy, setBusy] = useState<Busy | null>(null);
+  // Signed in: the button stays pending until the next page replaces this one (a full navigation, decided on the server).
+  const leaving = useRef(false);
   const turnstile = useRef<TurnstileHandle>(null);
   const passkeyTurnstile = useRef<TurnstileHandle>(null);
   // Every send on the password step waits for Cloudflare's approval.
@@ -99,14 +99,14 @@ export function LoginForm({
       }
       const { error } = await createClient().auth.signInWithPasskey({ options: { captchaToken } });
       if (!error) {
-        router.replace(next);
-        router.refresh();
+        leaving.current = true;
+        window.location.assign(next);
         return;
       }
       const message = passkeyErrorMessage(error);
       if (message) notify(message, "error");
     } finally {
-      setBusy(null);
+      if (!leaving.current) setBusy(null);
     }
   };
 
@@ -125,7 +125,7 @@ export function LoginForm({
       // A failed send spent the token for nothing: earn a fresh one for the next try.
       if (!(await request(captchaToken))) turnstile.current?.reset();
     } finally {
-      setBusy(null);
+      if (!leaving.current) setBusy(null);
     }
   };
 
@@ -134,8 +134,8 @@ export function LoginForm({
       const { error } = await createClient().auth.signInWithPassword({ email: email.value, password, options: { captchaToken } });
       if (!error) {
         void offerToSavePassword(email.value, password);
-        router.replace(next);
-        router.refresh();
+        leaving.current = true;
+        window.location.assign(next);
         return true;
       }
       if (error.code === "email_not_confirmed") setUnconfirmed(true);

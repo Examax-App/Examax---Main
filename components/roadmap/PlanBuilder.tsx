@@ -70,7 +70,7 @@ export function PlanBuilder() {
         <div
           className="mx-auto h-[500px] max-w-[940px] [mask-image:linear-gradient(black_50%,transparent)]"
           role="img"
-          aria-label="Kreator roadmapy: egzamin, termin, dni nauki, etap, ścieżka i podgląd tygodnia"
+          aria-label="Kreator roadmapy: egzamin, termin, poziom, etap, ścieżka i następny temat"
         >
           <div aria-hidden className="pointer-events-none origin-top scale-[0.85] select-none rounded-xl border border-ash bg-white text-left shadow-[0_98px_64px_0_#0001]">
             {/* Header: breadcrumb and close */}
@@ -123,11 +123,11 @@ export function PlanBuilder() {
                   </div>
                   <div>
                     <div className="mb-1 flex items-center gap-2">
-                      <Label help>Dni nauki</Label>
+                      <Label help>Poziom</Label>
                     </div>
                     <div className="flex w-full items-center gap-2 rounded-lg border border-smoke bg-white px-2.5 py-1.5 text-sm text-silver">
                       <CalendarDays className="size-4 shrink-0" strokeWidth={1.75} />
-                      <span className="my-px block py-0.5">Wybierz dni nauki…</span>
+                      <span className="my-px block py-0.5">Podstawowy</span>
                     </div>
                   </div>
                   <div>
@@ -164,7 +164,7 @@ export function PlanBuilder() {
                     </div>
                     <div>
                       <div className="flex items-center justify-between">
-                        <Label help>Podgląd tygodnia</Label>
+                        <Label help>Następny temat</Label>
                         <span className="grid h-7 place-items-center px-1 text-graphite">
                           <Pencil className="size-3.5" strokeWidth={1.75} />
                         </span>
@@ -187,13 +187,12 @@ export function PlanBuilder() {
                           <div className="absolute -inset-1/2 opacity-15 blur-2xl [background:var(--gradient-conic-spectrum)]" />
                           <div className="absolute left-4 top-4 flex items-center gap-1.5 text-midnight-ink">
                             <BrandMark className="h-3.5" />
-                            <span className="font-satoshi text-[11px] font-bold">Tydzień 12</span>
+                            <span className="font-satoshi text-[11px] font-bold">Funkcje</span>
                           </div>
                           <span className="absolute bottom-4 left-4 text-sm font-medium text-graphite">Funkcja liniowa</span>
                         </div>
                       </div>
-                      <p className="mt-4 text-xs font-medium text-slate">Pon, śr, pt · 3 sesje</p>
-                      <p className="mt-2.5 text-xs text-fog">Lekcja, quiz i powtórka z poprzedniego tygodnia.</p>
+                      <p className="mt-4 text-xs font-medium text-slate">Teoria, quiz i zadania CKE</p>
                     </div>
                   </div>
                 </div>

@@ -145,7 +145,7 @@ function PlanCard({ shown }: { shown: boolean }) {
         </span>
         <div className="min-w-0">
           <h3 className={cn(rise, "text-[15px] font-semibold tracking-[-0.01em] text-[#050505]")}>
-            Twój plan na pierwszy tydzień
+            Od tego zacznij
           </h3>
           <div className={cn(rise, "mt-0.5 flex items-center gap-1.5 text-[13px] font-medium tracking-[-0.01em] text-[#606060] delay-100")}>
             <span>Korepetytor AI</span>
@@ -217,7 +217,7 @@ export function DiagnosticBand() {
             </h2>
             <p className="mx-auto max-w-[564px] text-pretty text-lg tracking-[-0.02em] text-fog">
               Dwadzieścia zadań z całego materiału. Po ostatnim Examax wie, od
-              czego zacząć — i proponuje pierwszy tydzień pod Twoje słabe tematy.
+              czego zacząć — i proponuje tematy, które warto nadrobić.
             </p>
           </div>
           <Button href="/signup" variant="outline" className="mt-8">

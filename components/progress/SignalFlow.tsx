@@ -65,14 +65,14 @@ const ASKS: Item[] = [
 
 const EVENTS: Item[] = [
   { part: TRAINING, card: "Temat opanowany", icon: Target },
-  { part: ROADMAP, card: "Tydzień ukończony", icon: CalendarCheck },
+  { part: ROADMAP, card: "Dział ukończony", icon: CalendarCheck },
   { part: SIMULATION, card: "Arkusz oceniony", icon: FileCheck },
   { part: TUTOR, card: "Nowa rekomendacja", icon: Sparkles },
 ];
 
 const LANDS: Array<{ label: string; icon: IconComponent; tint: string }> = [
   { label: "Przypomnienie", icon: Bell, tint: "text-[#ca8a04]" },
-  { label: "Raport dla rodzica", icon: Users, tint: "text-lavender" },
+  { label: "Podsumowanie tygodnia", icon: Users, tint: "text-lavender" },
   { label: "Seria", icon: Flame, tint: "text-tangerine" },
 ];
 
@@ -297,7 +297,7 @@ export function SignalFlow() {
         <p className="sr-only" aria-live="polite">
           {mode === "ask"
             ? "Korepetytor AI, roadmapa, trening i symulacja pytają Examax o Twoje wyniki i dostają odpowiedź."
-            : "Każdy nowy wynik trafia do Examaxu i stamtąd do przypomnień, raportu dla rodzica i Twojej serii."}
+            : "Każdy nowy wynik trafia do Examaxu i stamtąd do przypomnień, podsumowania tygodnia i Twojej serii."}
         </p>
       </div>
     </div>

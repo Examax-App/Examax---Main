@@ -186,14 +186,14 @@ function TopicRow({ row, Mark, onRemove }: { row: Row; Mark: typeof E8Icon; onRe
           <div className="flex items-center gap-1 sm:gap-2">
             <span className="truncate font-semibold text-graphite">{row.topic}</span>
             <div className="flex items-center gap-1 sm:gap-2">
-              <NodeButton icon={BookOpen} label="Lekcja" />
+              <NodeButton icon={BookOpen} label="Teoria" />
               <NodeButton icon={ListChecks} label="Quiz" />
             </div>
           </div>
           <div className="flex items-center gap-1">
             <CornerDownRight className="size-4 shrink-0 text-silver" strokeWidth={1.5} aria-hidden />
             <span className="max-w-60 truncate text-sm text-fog sm:max-w-72">
-              Tydzień {row.week} · {row.unit}
+              {row.unit}
             </span>
           </div>
         </div>
