@@ -1657,6 +1657,27 @@ export function SimulationShowcase() {
   );
 }
 
+/**
+ * The same film as a bare picture, for the dashboard's simulations upgrade
+ * popup: no caption, no CKE link and no buttons over it, inert and hidden
+ * from assistive tech. It plays while on screen (the Player's own observer)
+ * and stops with the popup, which unmounts it. Under reduced motion — the
+ * system's, or `still` for the dashboard's own setting — it is
+ * SimulationStill's frame alone.
+ */
+export function SimulationReel({ className, still = false }: { className?: string; still?: boolean }) {
+  const reducedMotion = useReducedMotion() || still;
+  const player = useRef<PlayerRef>(null);
+  return (
+    <div aria-hidden inert className={cn("pointer-events-none relative aspect-[1200/640] select-none overflow-hidden", className)}>
+      {reducedMotion ? <SimulationPoster frame={T.answered10 + FPS / 2} /> : <FilmPlayer playerRef={player} onResults={ignoreResults} />}
+    </div>
+  );
+}
+
+/** The reel has no button that follows the film's screens. */
+function ignoreResults() {}
+
 /** A box in composition pixels, as a position over the scaled film. */
 function overlay(box: { x: number; y: number; w: number; h: number }): React.CSSProperties {
   return {

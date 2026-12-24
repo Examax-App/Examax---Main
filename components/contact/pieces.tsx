@@ -61,19 +61,6 @@ export function FormBand({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** "Wszystkie systemy działają" — the footer's status pill, as dub sets it under the hub's heading. */
-export function SystemsPill() {
-  return (
-    <span className="mt-10 inline-flex cursor-default select-none items-center gap-2 rounded-lg border border-ash bg-white py-2 pl-2 pr-2.5">
-      <span className="relative size-2">
-        <span className="absolute inset-0 m-auto size-2 animate-ping rounded-full bg-vivid-green/40 motion-reduce:animate-none" />
-        <span className="absolute inset-0 z-10 m-auto size-2 rounded-full bg-vivid-green" />
-      </span>
-      <span className="text-[12px] font-medium leading-none text-steel">Wszystkie systemy działają</span>
-    </span>
-  );
-}
-
 /**
  * The hub's "Zgłoś problem" icon: lucide's triangle-alert, path for path,
  * with a heavier exclamation. Lucide draws the mark as a 4-unit stem and a

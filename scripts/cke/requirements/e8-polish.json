@@ -1,0 +1,912 @@
+[
+ {
+  "code": "I.",
+  "parent": null,
+  "description": "Kształcenie literackie i kulturowe."
+ },
+ {
+  "code": "II.",
+  "parent": null,
+  "description": "Kształcenie językowe."
+ },
+ {
+  "code": "III.",
+  "parent": null,
+  "description": "Tworzenie wypowiedzi."
+ },
+ {
+  "code": "IV.",
+  "parent": null,
+  "description": "Samokształcenie."
+ },
+ {
+  "code": "I.1.",
+  "parent": "I.",
+  "description": "Wyrabianie i rozwijanie zdolności rozumienia utworów literackich oraz innych tekstów kultury."
+ },
+ {
+  "code": "I.2.",
+  "parent": "I.",
+  "description": "Znajomość wybranych utworów z literatury polskiej i światowej oraz umiejętność mówienia o nich z wykorzystaniem potrzebnej terminologii."
+ },
+ {
+  "code": "I.3.",
+  "parent": "I.",
+  "description": "Kształtowanie umiejętności uczestniczenia w kulturze polskiej i europejskiej, szczególnie w jej wymiarze symbolicznym i aksjologicznym."
+ },
+ {
+  "code": "II.2.",
+  "parent": "II.",
+  "description": "Rozwijanie rozumienia twórczego i sprawczego charakteru działań językowych oraz formowanie odpowiedzialności za własne zachowania językowe."
+ },
+ {
+  "code": "II.3.",
+  "parent": "II.",
+  "description": "Poznawanie podstawowych pojęć oraz terminów służących do opisywania języka i językowego komunikowania się ludzi."
+ },
+ {
+  "code": "II.5.",
+  "parent": "II.",
+  "description": "Kształcenie umiejętności poprawnego mówienia oraz pisania zgodnego z zasadami ortofonii oraz pisowni polskiej."
+ },
+ {
+  "code": "II.6.",
+  "parent": "II.",
+  "description": "Rozwijanie wiedzy o elementach składowych wypowiedzi ustnych i pisemnych oraz ich funkcjach w strukturze tekstów i w komunikowaniu się."
+ },
+ {
+  "code": "III.1.",
+  "parent": "III.",
+  "description": "Rozwijanie umiejętności wypowiadania się w określonych formach wypowiedzi ustnych i pisemnych."
+ },
+ {
+  "code": "III.4.",
+  "parent": "III.",
+  "description": "Rozwijanie umiejętności stosowania środków stylistycznych i dbałości o estetykę tekstu oraz umiejętności organizacji tekstu."
+ },
+ {
+  "code": "III.5.",
+  "parent": "III.",
+  "description": "Poznawanie podstawowych zasad retoryki, w szczególności argumentowania, oraz rozpoznawanie manipulacji językowej."
+ },
+ {
+  "code": "IV.3.",
+  "parent": "IV.",
+  "description": "Rozwijanie umiejętności rzetelnego korzystania ze źródeł wiedzy, w tym stosowania cudzysłowu, przypisów i odsyłaczy, oraz szacunku dla cudzej własności intelektualnej."
+ },
+ {
+  "code": "IV–VI I.1.",
+  "parent": null,
+  "description": "Kształcenie literackie i kulturowe. Czytanie utworów literackich."
+ },
+ {
+  "code": "IV–VI I.1.7)",
+  "parent": "IV–VI I.1.",
+  "description": "opowiada o wydarzeniach fabuły oraz ustala kolejność zdarzeń i rozumie ich wzajemną zależność;"
+ },
+ {
+  "code": "IV–VI I.1.9)",
+  "parent": "IV–VI I.1.",
+  "description": "charakteryzuje podmiot liryczny, narratora i bohaterów w czytanych utworach;"
+ },
+ {
+  "code": "IV–VI I.1.12)",
+  "parent": "IV–VI I.1.",
+  "description": "określa tematykę oraz problematykę utworu;"
+ },
+ {
+  "code": "IV–VI I.1.13)",
+  "parent": "IV–VI I.1.",
+  "description": "wskazuje i omawia wątek główny oraz wątki poboczne;"
+ },
+ {
+  "code": "IV–VI I.2.",
+  "parent": null,
+  "description": "Kształcenie literackie i kulturowe. Odbiór tekstów kultury."
+ },
+ {
+  "code": "IV–VI I.2.2)",
+  "parent": "IV–VI I.2.",
+  "description": "wyszukuje w tekście informacje wyrażone wprost i pośrednio;"
+ },
+ {
+  "code": "IV–VI I.2.3)",
+  "parent": "IV–VI I.2.",
+  "description": "określa temat i główną myśl tekstu;"
+ },
+ {
+  "code": "IV–VI I.2.4)",
+  "parent": "IV–VI I.2.",
+  "description": "dostrzega relacje między częściami wypowiedzi (np. tytuł, wstęp, rozwinięcie, zakończenie);"
+ },
+ {
+  "code": "IV–VI I.2.12)",
+  "parent": "IV–VI I.2.",
+  "description": "dokonuje odczytania tekstów poprzez przekład intersemiotyczny (np. rysunek, drama, spektakl teatralny);"
+ },
+ {
+  "code": "IV–VI II.1.",
+  "parent": null,
+  "description": "Kształcenie językowe. Gramatyka języka polskiego."
+ },
+ {
+  "code": "IV–VI II.1.3)",
+  "parent": "IV–VI II.1.",
+  "description": "dostrzega rolę czasownika w wypowiedzi, odróżnia czasowniki dokonane od niedokonanych, rozpoznaje bezosobowe formy czasownika: formy zakończone na -no, -to, konstrukcje z się; rozumie ich znaczenie w wypowiedzeniu oraz funkcje w tekście;"
+ },
+ {
+  "code": "IV–VI II.1.4)",
+  "parent": "IV–VI II.1.",
+  "description": "rozpoznaje formy przypadków, liczby, osoby, czasu, trybu i rodzaju gramatycznego odpowiednio: rzeczownika, przymiotnika, liczebnika, czasownika i zaimka oraz określa ich funkcje w wypowiedzi;"
+ },
+ {
+  "code": "IV–VI II.1.8)",
+  "parent": "IV–VI II.1.",
+  "description": "nazywa części zdania i rozpoznaje ich funkcje składniowe w wypowiedzeniach (podmiot, orzeczenie, dopełnienie, przydawka, okolicznik);"
+ },
+ {
+  "code": "IV–VI II.1.12)",
+  "parent": "IV–VI II.1.",
+  "description": "rozpoznaje w tekście typy wypowiedzeń: zdanie pojedyncze, zdania złożone (podrzędnie i współrzędnie), równoważniki zdań; rozumie ich funkcje i stosuje w praktyce językowej;"
+ },
+ {
+  "code": "IV–VI II.1.13)",
+  "parent": "IV–VI II.1.",
+  "description": "przekształca konstrukcje składniowe, np. zdania złożone w pojedyncze i odwrotnie, zdania w równoważniki zdań i odwrotnie."
+ },
+ {
+  "code": "IV–VI II.2.",
+  "parent": null,
+  "description": "Kształcenie językowe. Zróżnicowanie języka."
+ },
+ {
+  "code": "IV–VI II.2.5)",
+  "parent": "IV–VI II.2.",
+  "description": "rozpoznaje w wypowiedziach związki frazeologiczne, rozumie ich znaczenie oraz poprawnie stosuje w wypowiedziach;"
+ },
+ {
+  "code": "IV–VI II.4.",
+  "parent": null,
+  "description": "Kształcenie językowe. Ortografia i interpunkcja."
+ },
+ {
+  "code": "IV–VI II.4.1)",
+  "parent": "IV–VI II.4.",
+  "description": "pisze poprawnie pod względem ortograficznym oraz stosuje reguły pisowni;"
+ },
+ {
+  "code": "IV–VI II.4.2)",
+  "parent": "IV–VI II.4.",
+  "description": "poprawnie używa znaków interpunkcyjnych: kropki, przecinka, znaku zapytania, znaku wykrzyknika, cudzysłowu, dwukropka, średnika, nawiasu."
+ },
+ {
+  "code": "IV–VI III.2.",
+  "parent": null,
+  "description": "Tworzenie wypowiedzi. Mówienie i pisanie."
+ },
+ {
+  "code": "IV–VI III.2.1)",
+  "parent": "IV–VI III.2.",
+  "description": "tworzy spójne wypowiedzi w formach gatunkowych: dialog, opowiadanie (twórcze, odtwórcze), opis (w tym opis przeżyć wewnętrznych), list, sprawozdanie, dedykacja, zaproszenie, podziękowanie, ogłoszenie, życzenia, charakterystyka, tekst o charakterze argumentacyjnym;"
+ },
+ {
+  "code": "IV–VI IV.",
+  "parent": null,
+  "description": "Samokształcenie."
+ },
+ {
+  "code": "IV–VI IV.5)",
+  "parent": "IV–VI IV.",
+  "description": "korzysta ze słowników ogólnych języka polskiego, także specjalnych, oraz słownika terminów literackich;"
+ },
+ {
+  "code": "VII–VIII I.1.",
+  "parent": null,
+  "description": "Kształcenie literackie i kulturowe. Czytanie utworów literackich."
+ },
+ {
+  "code": "VII–VIII I.1.7)",
+  "parent": "VII–VIII I.1.",
+  "description": "określa w poznawanych tekstach problematykę egzystencjalną i poddaje ją refleksji;"
+ },
+ {
+  "code": "VII–VIII I.1.9)",
+  "parent": "VII–VIII I.1.",
+  "description": "wykorzystuje w interpretacji utworów literackich odwołania do wartości uniwersalnych związane z postawami społecznymi, narodowymi, religijnymi, etycznymi;"
+ },
+ {
+  "code": "VII–VIII I.1.10)",
+  "parent": "VII–VIII I.1.",
+  "description": "wykorzystuje w interpretacji utworów literackich potrzebne konteksty, np. biograficzny, historyczny, kulturowy, społeczny."
+ },
+ {
+  "code": "VII–VIII I.2.",
+  "parent": null,
+  "description": "Kształcenie literackie i kulturowe. Odbiór tekstów kultury."
+ },
+ {
+  "code": "VII–VIII I.2.1)",
+  "parent": "VII–VIII I.2.",
+  "description": "wyszukuje w tekście potrzebne informacje oraz cytuje odpowiednie fragmenty tekstu publicystycznego, popularnonaukowego lub naukowego;"
+ },
+ {
+  "code": "VII–VIII II.1.",
+  "parent": null,
+  "description": "Kształcenie językowe. Gramatyka języka polskiego."
+ },
+ {
+  "code": "VII–VIII II.1.2)",
+  "parent": "VII–VIII II.1.",
+  "description": "rozpoznaje wyraz podstawowy i wyraz pochodny; w wyrazie pochodnym wskazuje temat słowotwórczy i formant; określa rodzaj formantu, wskazuje funkcje formantów w nadawaniu znaczenia wyrazom pochodnym rozpoznaje rodzinę wyrazów, łączy wyrazy pokrewne, wskazuje rdzeń;"
+ },
+ {
+  "code": "VII–VIII II.1.5)",
+  "parent": "VII–VIII II.1.",
+  "description": "rozróżnia wypowiedzenia wielokrotnie złożone;"
+ },
+ {
+  "code": "VII–VIII II.3.",
+  "parent": null,
+  "description": "Kształcenie językowe. Komunikacja językowa i kultura języka."
+ },
+ {
+  "code": "VII–VIII II.3.2)",
+  "parent": "VII–VIII II.3.",
+  "description": "rozróżnia normę językową wzorcową oraz użytkową i stosuje się do nich;"
+ },
+ {
+  "code": "VII–VIII III.1.",
+  "parent": null,
+  "description": "Tworzenie wypowiedzi. Elementy retoryki."
+ },
+ {
+  "code": "VII–VIII III.1.1)",
+  "parent": "VII–VIII III.1.",
+  "description": "funkcjonalnie wykorzystuje środki retoryczne oraz rozumie ich oddziaływanie na odbiorcę;"
+ },
+ {
+  "code": "VII–VIII III.1.2)",
+  "parent": "VII–VIII III.1.",
+  "description": "gromadzi i porządkuje materiał rzeczowy potrzebny do tworzenia wypowiedzi; redaguje plan kompozycyjny własnej wypowiedzi;"
+ },
+ {
+  "code": "VII–VIII III.1.3)",
+  "parent": "VII–VIII III.1.",
+  "description": "tworzy wypowiedź, stosując odpowiednią dla danej formy gatunkowej kompozycję oraz zasady spójności językowej między akapitami; rozumie rolę akapitów jako spójnych całości myślowych w tworzeniu wypowiedzi pisemnych;"
+ },
+ {
+  "code": "VII–VIII III.1.4)",
+  "parent": "VII–VIII III.1.",
+  "description": "wykorzystuje znajomość zasad tworzenia tezy i hipotezy oraz argumentów przy tworzeniu rozprawki oraz innych tekstów argumentacyjnych;"
+ },
+ {
+  "code": "VII–VIII III.1.5)",
+  "parent": "VII–VIII III.1.",
+  "description": "odróżnia przykład od argumentu;"
+ },
+ {
+  "code": "VII–VIII III.1.6)",
+  "parent": "VII–VIII III.1.",
+  "description": "przeprowadza wnioskowanie jako element wywodu argumentacyjnego;"
+ },
+ {
+  "code": "VII–VIII III.1.7)",
+  "parent": "VII–VIII III.1.",
+  "description": "zgadza się z cudzymi poglądami lub polemizuje z nimi, rzeczowo uzasadniając własne zdanie;"
+ },
+ {
+  "code": "VII–VIII III.2.",
+  "parent": null,
+  "description": "Tworzenie wypowiedzi. Mówienie i pisanie."
+ },
+ {
+  "code": "VII–VIII III.2.1)",
+  "parent": "VII–VIII III.2.",
+  "description": "tworzy spójne wypowiedzi w formach gatunkowych: recenzja, rozprawka, podanie, CV, list motywacyjny, przemówienie, wywiad;"
+ },
+ {
+  "code": "VII–VIII III.2.2)",
+  "parent": "VII–VIII III.2.",
+  "description": "wykonuje przekształcenia na tekście cudzym, w tym streszcza i parafrazuje;"
+ },
+ {
+  "code": "2024 II.4.",
+  "parent": "II.",
+  "description": "Kształcenie umiejętności poprawnego pisania zgodnego z zasadami pisowni polskiej."
+ },
+ {
+  "code": "2024 III.1.",
+  "parent": "III.",
+  "description": "Rozwijanie umiejętności wypowiadania się w określonych formach wypowiedzi pisemnych."
+ },
+ {
+  "code": "2024 III.3.",
+  "parent": "III.",
+  "description": "Rozwijanie umiejętności stosowania środków stylistycznych i dbałości o estetykę tekstu oraz umiejętności organizacji tekstu."
+ },
+ {
+  "code": "2024 III.4.",
+  "parent": "III.",
+  "description": "Poznawanie podstawowych zasad retoryki, w szczególności argumentowania, oraz rozpoznawanie manipulacji językowej."
+ },
+ {
+  "code": "2024 IV.3.",
+  "parent": "IV.",
+  "description": "Rozwijanie umiejętności rzetelnego korzystania ze źródeł wiedzy, w tym umiejętności stosowania cudzysłowu, przypisów i odsyłaczy, oraz szacunku dla cudzej własności intelektualnej."
+ },
+ {
+  "code": "2024 dział I.1.",
+  "parent": null,
+  "description": "Kształcenie literackie i kulturowe. Czytanie utworów literackich."
+ },
+ {
+  "code": "2024 I.1.1)",
+  "parent": "2024 dział I.1.",
+  "description": "rozpoznaje rodzaje literackie: epika, liryka, dramat; określa cechy charakterystyczne dla poszczególnych rodzajów i przypisuje czytany utwór do odpowiedniego rodzaju;"
+ },
+ {
+  "code": "2024 I.1.7)",
+  "parent": "2024 dział I.1.",
+  "description": "charakteryzuje i ocenia bohaterów;"
+ },
+ {
+  "code": "2024 I.1.15)",
+  "parent": "2024 dział I.1.",
+  "description": "określa w poznawanych tekstach problematykę egzystencjalną i poddaje ją refleksji;"
+ },
+ {
+  "code": "2024 I.1.18)",
+  "parent": "2024 dział I.1.",
+  "description": "wykorzystuje w interpretacji utworów literackich odwołania do wartości uniwersalnych związane z postawami społecznymi, narodowymi, religijnymi, etycznymi i dokonuje ich hierarchizacji;"
+ },
+ {
+  "code": "2024 I.1.20)",
+  "parent": "2024 dział I.1.",
+  "description": "wykorzystuje w interpretacji utworów literackich potrzebne konteksty, np. biograficzny, historyczny, historycznoliteracki, kulturowy, filozoficzny, społeczny;"
+ },
+ {
+  "code": "2024 dział I.2.",
+  "parent": null,
+  "description": "Kształcenie literackie i kulturowe. Odbiór tekstów kultury."
+ },
+ {
+  "code": "2024 I.2.1)",
+  "parent": "2024 dział I.2.",
+  "description": "określa temat i główną myśl tekstu;"
+ },
+ {
+  "code": "2024 I.2.3)",
+  "parent": "2024 dział I.2.",
+  "description": "wyszukuje w tekście potrzebne informacje oraz cytuje odpowiednie fragmenty tekstu publicystycznego, popularnonaukowego lub naukowego;"
+ },
+ {
+  "code": "2024 I.2.5)",
+  "parent": "2024 dział I.2.",
+  "description": "wyszukuje w tekście informacje wyrażone wprost i pośrednio (ukryte);"
+ },
+ {
+  "code": "2024 I.2.7)",
+  "parent": "2024 dział I.2.",
+  "description": "wyciąga wnioski wynikające z przesłanek zawartych w tekście (w tym rozpoznaje w nim prawdę lub fałsz);"
+ },
+ {
+  "code": "2024 I.2.8)",
+  "parent": "2024 dział I.2.",
+  "description": "rozumie dosłowne i przenośne znaczenie wyrazów w wypowiedzi;"
+ },
+ {
+  "code": "2024 I.2.9)",
+  "parent": "2024 dział I.2.",
+  "description": "porządkuje informacje w zależności od ich funkcji w przekazie;"
+ },
+ {
+  "code": "2024 I.2.11)",
+  "parent": "2024 dział I.2.",
+  "description": "interpretuje dzieła sztuki (obraz, grafika, rzeźba, fotografia);"
+ },
+ {
+  "code": "2024 I.2.15)",
+  "parent": "2024 dział I.2.",
+  "description": "znajduje w tekstach współczesnej kultury popularnej (np. w filmach, komiksach, piosenkach) nawiązania do tradycyjnych wątków literackich i kulturowych."
+ },
+ {
+  "code": "2024 dział II.1.",
+  "parent": null,
+  "description": "Kształcenie językowe. Gramatyka języka polskiego."
+ },
+ {
+  "code": "2024 II.1.3)",
+  "parent": "2024 dział II.1.",
+  "description": "poprawnie stopniuje przymiotniki i przysłówki oraz używa ich we właściwych kontekstach;"
+ },
+ {
+  "code": "2024 II.1.4)",
+  "parent": "2024 dział II.1.",
+  "description": "rozpoznaje podstawowe funkcje składniowe wyrazów użytych w wypowiedziach (podmiot, orzeczenie, dopełnienie, przydawka, okolicznik);"
+ },
+ {
+  "code": "2024 dział II.2.",
+  "parent": null,
+  "description": "Kształcenie językowe. Zróżnicowanie języka."
+ },
+ {
+  "code": "2024 II.2.3)",
+  "parent": "2024 dział II.2.",
+  "description": "zna sposoby wzbogacania słownictwa;"
+ },
+ {
+  "code": "2024 dział II.3.",
+  "parent": null,
+  "description": "Kształcenie językowe. Komunikacja językowa i kultura języka."
+ },
+ {
+  "code": "2024 II.3.2)",
+  "parent": "2024 dział II.3.",
+  "description": "rozróżnia normę językową wzorcową oraz użytkową i stosuje się do nich;"
+ },
+ {
+  "code": "2024 II.3.4)",
+  "parent": "2024 dział II.3.",
+  "description": "świadomie posługuje się różnymi formami językowymi oraz (w wypowiedzi ustnej) mimiką, gestykulacją, postawą ciała."
+ },
+ {
+  "code": "2024 dział II.4.",
+  "parent": null,
+  "description": "Kształcenie językowe. Ortografia i interpunkcja."
+ },
+ {
+  "code": "2024 II.4.1)",
+  "parent": "2024 dział II.4.",
+  "description": "pisze poprawnie pod względem ortograficznym;"
+ },
+ {
+  "code": "2024 II.4.5)",
+  "parent": "2024 dział II.4.",
+  "description": "zna zasady pisowni wyrazów nieodmiennych i pisowni partykuły „nie” z różnymi częściami mowy;"
+ },
+ {
+  "code": "2024 II.4.7)",
+  "parent": "2024 dział II.4.",
+  "description": "poprawnie używa znaków interpunkcyjnych: kropki, przecinka, znaku zapytania, cudzysłowu, dwukropka, nawiasu, znaku wykrzyknika."
+ },
+ {
+  "code": "2024 dział III.1.",
+  "parent": null,
+  "description": "Tworzenie wypowiedzi. Elementy retoryki."
+ },
+ {
+  "code": "2024 III.1.1)",
+  "parent": "2024 dział III.1.",
+  "description": "funkcjonalnie wykorzystuje środki retoryczne oraz rozumie ich oddziaływanie na odbiorcę;"
+ },
+ {
+  "code": "2024 III.1.2)",
+  "parent": "2024 dział III.1.",
+  "description": "gromadzi i porządkuje materiał rzeczowy potrzebny do tworzenia wypowiedzi; redaguje plan kompozycyjny własnej wypowiedzi;"
+ },
+ {
+  "code": "2024 III.1.3)",
+  "parent": "2024 dział III.1.",
+  "description": "tworzy wypowiedź, stosując odpowiednią dla danej formy gatunkowej kompozycję oraz zasady spójności językowej między akapitami; rozumie rolę akapitów jako spójnych całości myślowych w tworzeniu wypowiedzi pisemnych oraz stosuje rytm akapitowy (przeplatanie akapitów dłuższych i krótszych);"
+ },
+ {
+  "code": "2024 III.1.4)",
+  "parent": "2024 dział III.1.",
+  "description": "wykorzystuje znajomość zasad formułowania tezy i hipotezy oraz argumentów przy tworzeniu rozprawki oraz innych tekstów argumentacyjnych;"
+ },
+ {
+  "code": "2024 III.1.5)",
+  "parent": "2024 dział III.1.",
+  "description": "odróżnia przykład od argumentu;"
+ },
+ {
+  "code": "2024 III.1.6)",
+  "parent": "2024 dział III.1.",
+  "description": "przeprowadza wnioskowanie jako element wywodu argumentacyjnego;"
+ },
+ {
+  "code": "2024 III.1.7)",
+  "parent": "2024 dział III.1.",
+  "description": "zgadza się z cudzymi poglądami lub polemizuje z nimi, rzeczowo uzasadniając własne zdanie;"
+ },
+ {
+  "code": "2024 dział III.2.",
+  "parent": null,
+  "description": "Tworzenie wypowiedzi. Mówienie i pisanie."
+ },
+ {
+  "code": "2024 III.2.2)",
+  "parent": "2024 dział III.2.",
+  "description": "tworzy spójne wypowiedzi w następujących formach gatunkowych: zaproszenie, ogłoszenie, rozprawka, opowiadanie z dialogiem (twórcze i odtwórcze), opis postaci, przedmiotu, krajobrazu, prosta notatka;"
+ },
+ {
+  "code": "2024 III.2.3)",
+  "parent": "2024 dział III.2.",
+  "description": "wykonuje przekształcenia na tekście cudzym, w tym skraca, streszcza, rozbudowuje i parafrazuje;"
+ },
+ {
+  "code": "2024 dział IV.",
+  "parent": null,
+  "description": "Samokształcenie."
+ },
+ {
+  "code": "2024 IV.1)",
+  "parent": "2024 dział IV.",
+  "description": "rzetelnie, z poszanowaniem praw autorskich, korzysta z informacji;"
+ },
+ {
+  "code": "2022 II.4.",
+  "parent": "II.",
+  "description": "Kształcenie umiejętności poprawnego pisania zgodnego z zasadami pisowni polskiej."
+ },
+ {
+  "code": "2022 III.1.",
+  "parent": "III.",
+  "description": "Rozwijanie umiejętności wypowiadania się w określonych formach wypowiedzi pisemnych."
+ },
+ {
+  "code": "2022 III.3.",
+  "parent": "III.",
+  "description": "Rozwijanie umiejętności stosowania środków stylistycznych i dbałości o estetykę tekstu oraz umiejętności organizacji tekstu."
+ },
+ {
+  "code": "2022 III.4.",
+  "parent": "III.",
+  "description": "Poznawanie podstawowych zasad retoryki, w szczególności argumentowania, oraz rozpoznawanie manipulacji językowej."
+ },
+ {
+  "code": "2022 dział I.1.",
+  "parent": null,
+  "description": "Kształcenie literackie i kulturowe. Czytanie utworów literackich."
+ },
+ {
+  "code": "2022 I.1.1)",
+  "parent": "2022 dział I.1.",
+  "description": "rozpoznaje rodzaje literackie: epika, liryka i dramat; określa cechy charakterystyczne dla poszczególnych rodzajów i przypisuje czytany utwór do odpowiedniego rodzaju;"
+ },
+ {
+  "code": "2022 I.1.4)",
+  "parent": "2022 dział I.1.",
+  "description": "omawia akcję, wyodrębnia wątki i wydarzenia;"
+ },
+ {
+  "code": "2022 I.1.7)",
+  "parent": "2022 dział I.1.",
+  "description": "charakteryzuje i ocenia bohaterów;"
+ },
+ {
+  "code": "2022 I.1.10)",
+  "parent": "2022 dział I.1.",
+  "description": "wskazuje elementy dramatu (rodzaj): akt, scena, tekst główny, didaskalia, monolog, dialog;"
+ },
+ {
+  "code": "2022 I.1.13)",
+  "parent": "2022 dział I.1.",
+  "description": "zna pojęcie komizmu, rozpoznaje jego rodzaje w tekstach oraz określa ich funkcje;"
+ },
+ {
+  "code": "2022 I.1.15)",
+  "parent": "2022 dział I.1.",
+  "description": "określa w poznawanych tekstach problematykę egzystencjalną i poddaje ją refleksji;"
+ },
+ {
+  "code": "2022 I.1.18)",
+  "parent": "2022 dział I.1.",
+  "description": "wykorzystuje w interpretacji utworów literackich odwołania do wartości uniwersalnych związane z postawami społecznymi, narodowymi, religijnymi, etycznymi i dokonuje ich hierarchizacji;"
+ },
+ {
+  "code": "2022 I.1.20)",
+  "parent": "2022 dział I.1.",
+  "description": "wykorzystuje w interpretacji utworów literackich potrzebne konteksty, np. biograficzny, historyczny, historycznoliteracki, kulturowy, filozoficzny, społeczny;"
+ },
+ {
+  "code": "2022 dział I.2.",
+  "parent": null,
+  "description": "Kształcenie literackie i kulturowe. Odbiór tekstów kultury."
+ },
+ {
+  "code": "2022 I.2.3)",
+  "parent": "2022 dział I.2.",
+  "description": "wyszukuje w tekście potrzebne informacje oraz cytuje odpowiednie fragmenty tekstu publicystycznego, popularnonaukowego lub naukowego;"
+ },
+ {
+  "code": "2022 I.2.4)",
+  "parent": "2022 dział I.2.",
+  "description": "odróżnia zawarte w tekście informacje ważne od informacji drugorzędnych;"
+ },
+ {
+  "code": "2022 I.2.5)",
+  "parent": "2022 dział I.2.",
+  "description": "wyszukuje w tekście informacje wyrażone wprost i pośrednio (ukryte);"
+ },
+ {
+  "code": "2022 I.2.7)",
+  "parent": "2022 dział I.2.",
+  "description": "wyciąga wnioski wynikające z przesłanek zawartych w tekście (w tym rozpoznaje w nim prawdę lub fałsz);"
+ },
+ {
+  "code": "2022 I.2.8)",
+  "parent": "2022 dział I.2.",
+  "description": "rozumie dosłowne i przenośne znaczenie wyrazów w wypowiedzi;"
+ },
+ {
+  "code": "2022 I.2.9)",
+  "parent": "2022 dział I.2.",
+  "description": "porządkuje informacje w zależności od ich funkcji w przekazie;"
+ },
+ {
+  "code": "2022 I.2.11)",
+  "parent": "2022 dział I.2.",
+  "description": "interpretuje dzieła sztuki (obraz, grafika, rzeźba, fotografia);"
+ },
+ {
+  "code": "2022 I.2.15)",
+  "parent": "2022 dział I.2.",
+  "description": "znajduje w tekstach współczesnej kultury popularnej (np. w filmach, komiksach, piosenkach) nawiązania do tradycyjnych wątków literackich i kulturowych."
+ },
+ {
+  "code": "2022 dział II.1.",
+  "parent": null,
+  "description": "Kształcenie językowe. Gramatyka języka polskiego."
+ },
+ {
+  "code": "2022 II.1.1)",
+  "parent": "2022 dział II.1.",
+  "description": "rozpoznaje w wypowiedziach podstawowe części mowy (rzeczownik, czasownik, przymiotnik, przysłówek, liczebnik, zaimek, przyimek, spójnik) i wskazuje różnice między nimi;"
+ },
+ {
+  "code": "2022 II.1.2)",
+  "parent": "2022 dział II.1.",
+  "description": "rozpoznaje w tekście formy przypadków, liczb, osób, czasów i rodzajów gramatycznych – rozumie ich funkcje w wypowiedzi;"
+ },
+ {
+  "code": "2022 II.1.4)",
+  "parent": "2022 dział II.1.",
+  "description": "rozpoznaje podstawowe funkcje składniowe wyrazów użytych w wypowiedziach (podmiot, orzeczenie, dopełnienie, przydawka, okolicznik);"
+ },
+ {
+  "code": "2022 II.1.7)",
+  "parent": "2022 dział II.1.",
+  "description": "rozpoznaje wyraz podstawowy i wyraz pochodny; rozumie pojęcie podstawy słowotwórczej; w wyrazie pochodnym wskazuje temat słowotwórczy i formant, wskazuje funkcje formantów w nadawaniu znaczenia wyrazom pochodnym, rozumie realne i słowotwórcze znaczenie wyrazu, rozpoznaje rodzinę wyrazów, łączy wyrazy pokrewne, wskazuje rdzeń;"
+ },
+ {
+  "code": "2022 dział II.3.",
+  "parent": null,
+  "description": "Kształcenie językowe. Komunikacja językowa i kultura języka."
+ },
+ {
+  "code": "2022 II.3.2)",
+  "parent": "2022 dział II.3.",
+  "description": "rozróżnia normę językową wzorcową oraz użytkową i stosuje się do nich;"
+ },
+ {
+  "code": "2022 II.3.4)",
+  "parent": "2022 dział II.3.",
+  "description": "świadomie posługuje się różnymi formami językowymi oraz (w wypowiedzi ustnej) mimiką, gestykulacją, postawą ciała."
+ },
+ {
+  "code": "2022 dział II.4.",
+  "parent": null,
+  "description": "Kształcenie językowe. Ortografia i interpunkcja."
+ },
+ {
+  "code": "2022 II.4.1)",
+  "parent": "2022 dział II.4.",
+  "description": "pisze poprawnie pod względem ortograficznym;"
+ },
+ {
+  "code": "2022 II.4.7)",
+  "parent": "2022 dział II.4.",
+  "description": "poprawnie używa znaków interpunkcyjnych: kropki, przecinka, znaku zapytania, cudzysłowu, dwukropka, nawiasu, znaku wykrzyknika."
+ },
+ {
+  "code": "2022 dział III.1.",
+  "parent": null,
+  "description": "Tworzenie wypowiedzi. Elementy retoryki."
+ },
+ {
+  "code": "2022 III.1.1)",
+  "parent": "2022 dział III.1.",
+  "description": "funkcjonalnie wykorzystuje środki retoryczne oraz rozumie ich oddziaływanie na odbiorcę;"
+ },
+ {
+  "code": "2022 III.1.2)",
+  "parent": "2022 dział III.1.",
+  "description": "gromadzi i porządkuje materiał rzeczowy potrzebny do tworzenia wypowiedzi; redaguje plan kompozycyjny własnej wypowiedzi;"
+ },
+ {
+  "code": "2022 III.1.3)",
+  "parent": "2022 dział III.1.",
+  "description": "tworzy wypowiedź, stosując odpowiednią dla danej formy gatunkowej kompozycję oraz zasady spójności językowej między akapitami; rozumie rolę akapitów jako spójnych całości myślowych w tworzeniu wypowiedzi pisemnych oraz stosuje rytm akapitowy (przeplatanie akapitów dłuższych i krótszych);"
+ },
+ {
+  "code": "2022 III.1.4)",
+  "parent": "2022 dział III.1.",
+  "description": "wykorzystuje znajomość zasad tworzenia tezy i hipotezy oraz argumentów przy tworzeniu rozprawki oraz innych tekstów argumentacyjnych;"
+ },
+ {
+  "code": "2022 III.1.5)",
+  "parent": "2022 dział III.1.",
+  "description": "odróżnia przykład od argumentu;"
+ },
+ {
+  "code": "2022 III.1.6)",
+  "parent": "2022 dział III.1.",
+  "description": "przeprowadza wnioskowanie jako element wywodu argumentacyjnego;"
+ },
+ {
+  "code": "2022 III.1.7)",
+  "parent": "2022 dział III.1.",
+  "description": "zgadza się z cudzymi poglądami lub polemizuje z nimi, rzeczowo uzasadniając własne zdanie;"
+ },
+ {
+  "code": "2022 dział III.2.",
+  "parent": null,
+  "description": "Tworzenie wypowiedzi. Mówienie i pisanie."
+ },
+ {
+  "code": "2022 III.2.2)",
+  "parent": "2022 dział III.2.",
+  "description": "tworzy spójne wypowiedzi w następujących formach gatunkowych: zaproszenie, ogłoszenie, rozprawka, opowiadanie z dialogiem (twórcze i odtwórcze), opis postaci, przedmiotu, krajobrazu, prosta notatka;"
+ },
+ {
+  "code": "2022 III.2.3)",
+  "parent": "2022 dział III.2.",
+  "description": "wykonuje przekształcenia na tekście cudzym, w tym skraca, streszcza, rozbudowuje i parafrazuje;"
+ },
+ {
+  "code": "2022 dział IV.",
+  "parent": null,
+  "description": "Samokształcenie."
+ },
+ {
+  "code": "2022 IV.1)",
+  "parent": "2022 dział IV.",
+  "description": "rzetelnie, z poszanowaniem praw autorskich, korzysta z informacji;"
+ },
+ {
+  "code": "2017 III.2.",
+  "parent": "III.",
+  "description": "Rozwijanie umiejętności wypowiadania się w określonych formach wypowiedzi ustnych i pisemnych."
+ },
+ {
+  "code": "2017 III.4.",
+  "parent": "III.",
+  "description": "Rozpoznawanie intencji rozmówcy oraz wyrażanie intencji własnych, rozpoznawanie języka jako działania (akty mowy)."
+ },
+ {
+  "code": "2017 III.5.",
+  "parent": "III.",
+  "description": "Rozwijanie umiejętności stosowania środków stylistycznych i dbałości o estetykę tekstu oraz umiejętności organizacji tekstu."
+ },
+ {
+  "code": "2017 III.6.",
+  "parent": "III.",
+  "description": "Poznawanie podstawowych zasad retoryki, w szczególności argumentowania, oraz rozpoznawanie manipulacji językowej."
+ },
+ {
+  "code": "2017 VII–VIII I.1.",
+  "parent": null,
+  "description": "Kształcenie literackie i kulturowe. Czytanie utworów literackich."
+ },
+ {
+  "code": "2017 VII–VIII I.1.4)",
+  "parent": "2017 VII–VIII I.1.",
+  "description": "rozpoznaje w tekście literackim: neologizm, eufemizm, porównanie homeryckie, inwokację, symbol, alegorię i określa ich funkcje;"
+ },
+ {
+  "code": "2017 VII–VIII I.1.7)",
+  "parent": "2017 VII–VIII I.1.",
+  "description": "określa w poznawanych tekstach problematykę egzystencjalną i poddaje ją refleksji;"
+ },
+ {
+  "code": "2017 VII–VIII I.1.9)",
+  "parent": "2017 VII–VIII I.1.",
+  "description": "wykorzystuje w interpretacji utworów literackich odwołania do wartości uniwersalnych związane z postawami społecznymi, narodowymi, religijnymi, etycznymi i dokonuje ich hierarchizacji;"
+ },
+ {
+  "code": "2017 VII–VIII I.1.10)",
+  "parent": "2017 VII–VIII I.1.",
+  "description": "wykorzystuje w interpretacji tekstów literackich elementy wiedzy o historii i kulturze;"
+ },
+ {
+  "code": "2017 VII–VIII I.1.11)",
+  "parent": "2017 VII–VIII I.1.",
+  "description": "wykorzystuje w interpretacji utworów literackich potrzebne konteksty, np. biograficzny, historyczny, historycznoliteracki, kulturowy, filozoficzny, społeczny;"
+ },
+ {
+  "code": "2017 VII–VIII I.2.",
+  "parent": null,
+  "description": "Kształcenie literackie i kulturowe. Odbiór tekstów kultury."
+ },
+ {
+  "code": "2017 VII–VIII I.2.1)",
+  "parent": "2017 VII–VIII I.2.",
+  "description": "wyszukuje w tekście potrzebne informacje oraz cytuje odpowiednie fragmenty tekstu publicystycznego, popularnonaukowego lub naukowego;"
+ },
+ {
+  "code": "2017 VII–VIII I.2.2)",
+  "parent": "2017 VII–VIII I.2.",
+  "description": "porządkuje informacje w zależności od ich funkcji w przekazie;"
+ },
+ {
+  "code": "2017 VII–VIII II.1.",
+  "parent": null,
+  "description": "Kształcenie językowe. Gramatyka języka polskiego."
+ },
+ {
+  "code": "2017 VII–VIII II.1.2)",
+  "parent": "2017 VII–VIII II.1.",
+  "description": "rozpoznaje wyraz podstawowy i wyraz pochodny; rozumie pojęcie podstawy słowotwórczej; w wyrazie pochodnym wskazuje temat słowotwórczy i formant; określa rodzaj formantu, wskazuje funkcje formantów w nadawaniu znaczenia wyrazom pochodnym, rozumie realne i słowotwórcze znaczenie wyrazu, rozpoznaje rodzinę wyrazów, łączy wyrazy pokrewne, wskazuje rdzeń;"
+ },
+ {
+  "code": "2017 VII–VIII II.1.4)",
+  "parent": "2017 VII–VIII II.1.",
+  "description": "rozpoznaje imiesłowy, rozumie zasady ich tworzenia i odmiany, poprawnie stosuje imiesłowowy równoważnik zdania i rozumie jego funkcje; przekształca go na zdanie złożone i odwrotnie;"
+ },
+ {
+  "code": "2017 VII–VIII III.1.",
+  "parent": null,
+  "description": "Tworzenie wypowiedzi. Elementy retoryki."
+ },
+ {
+  "code": "2017 VII–VIII III.1.1)",
+  "parent": "2017 VII–VIII III.1.",
+  "description": "funkcjonalnie wykorzystuje środki retoryczne oraz rozumie ich oddziaływanie na odbiorcę;"
+ },
+ {
+  "code": "2017 VII–VIII III.1.2)",
+  "parent": "2017 VII–VIII III.1.",
+  "description": "gromadzi i porządkuje materiał rzeczowy potrzebny do tworzenia wypowiedzi; redaguje plan kompozycyjny własnej wypowiedzi;"
+ },
+ {
+  "code": "2017 VII–VIII III.1.3)",
+  "parent": "2017 VII–VIII III.1.",
+  "description": "tworzy wypowiedź, stosując odpowiednią dla danej formy gatunkowej kompozycję oraz zasady spójności językowej między akapitami; rozumie rolę akapitów jako spójnych całości myślowych w tworzeniu wypowiedzi pisemnych oraz stosuje rytm akapitowy (przeplatanie akapitów dłuższych i krótszych);"
+ },
+ {
+  "code": "2017 VII–VIII III.1.4)",
+  "parent": "2017 VII–VIII III.1.",
+  "description": "wykorzystuje znajomość zasad tworzenia tezy i hipotezy oraz argumentów przy tworzeniu rozprawki oraz innych tekstów argumentacyjnych;"
+ },
+ {
+  "code": "2017 VII–VIII III.1.5)",
+  "parent": "2017 VII–VIII III.1.",
+  "description": "odróżnia przykład od argumentu;"
+ },
+ {
+  "code": "2017 VII–VIII III.1.6)",
+  "parent": "2017 VII–VIII III.1.",
+  "description": "przeprowadza wnioskowanie jako element wywodu argumentacyjnego;"
+ },
+ {
+  "code": "2017 VII–VIII III.1.7)",
+  "parent": "2017 VII–VIII III.1.",
+  "description": "zgadza się z cudzymi poglądami lub polemizuje z nimi, rzeczowo uzasadniając własne zdanie;"
+ },
+ {
+  "code": "2017 VII–VIII III.2.",
+  "parent": null,
+  "description": "Tworzenie wypowiedzi. Mówienie i pisanie."
+ },
+ {
+  "code": "2017 VII–VIII III.2.1)",
+  "parent": "2017 VII–VIII III.2.",
+  "description": "tworzy spójne wypowiedzi w następujących formach gatunkowych: recenzja, rozprawka, podanie, życiorys, CV, list motywacyjny, przemówienie, wywiad;"
+ },
+ {
+  "code": "2017 VII–VIII III.2.2)",
+  "parent": "2017 VII–VIII III.2.",
+  "description": "wykonuje przekształcenia na tekście cudzym, w tym skraca, streszcza, rozbudowuje i parafrazuje;"
+ },
+ {
+  "code": "2017 VII–VIII IV.",
+  "parent": null,
+  "description": "Samokształcenie."
+ },
+ {
+  "code": "2017 VII–VIII IV.1)",
+  "parent": "2017 VII–VIII IV.",
+  "description": "rzetelnie, z poszanowaniem praw autorskich, korzysta z informacji;"
+ }
+]

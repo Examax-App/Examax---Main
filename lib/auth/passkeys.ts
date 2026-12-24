@@ -41,7 +41,7 @@ export function passkeyErrorMessage(error: WebAuthnLike): string | null {
   if (error.code === "ERROR_INVALID_DOMAIN" || error.code === "ERROR_INVALID_RP_ID") return "Klucze dostępu działają tylko na examax.app.";
   if (error.code === "ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED") return "To urządzenie ma już klucz dostępu do tego konta.";
   // NotAllowedError: the prompt was closed or timed out.
-  if (error.name === "NotAllowedError" || /NotAllowedError|not allowed|cancel/i.test(error.message ?? "")) return "Anulowano. Spróbuj ponownie, gdy będziesz gotowy.";
+  if (error.name === "NotAllowedError" || /NotAllowedError|not allowed|cancel/i.test(error.message ?? "")) return "Anulowano klucz dostępu. Spróbuj ponownie";
   if (error.code === "webauthn_challenge_expired") return "Minęło zbyt dużo czasu. Spróbuj ponownie.";
   if (typeof error.code === "string" && error.code.startsWith("ERROR_")) return "Nie udało się użyć klucza dostępu na tym urządzeniu.";
   return authErrorMessage(error as Parameters<typeof authErrorMessage>[0]);

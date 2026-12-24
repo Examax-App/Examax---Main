@@ -34,7 +34,7 @@ export function TrialBand() {
               Umów rozmowę
             </Link>
             <a
-              href="mailto:pomoc@examax.app"
+              href="mailto:instytucje@examax.app"
               className="focus-ring flex h-10 items-center justify-center rounded-lg border border-transparent bg-white/20 px-5 text-center text-sm font-medium text-white ring-white/10 backdrop-blur-sm transition-all hover:ring"
             >
               Skontaktuj się

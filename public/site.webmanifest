@@ -1,5 +1,6 @@
 {
-  "name": "Examax — Zamień naukę w wyniki",
+  "id": "/",
+  "name": "Examax",
   "short_name": "Examax",
   "description": "Kompletny system przygotowań do egzaminu ósmoklasisty i matury: roadmapa nauki, zadania z arkuszy CKE i Korepetytor AI.",
   "lang": "pl",

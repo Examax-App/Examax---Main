@@ -2,9 +2,7 @@ import type { ReactNode } from "react";
 import {
   BadgePercent,
   BarChart3,
-  BookOpenCheck,
   Brain,
-  CalendarDays,
   FileSignature,
   FileSpreadsheet,
   FileText,
@@ -14,16 +12,13 @@ import {
   LayoutDashboard,
   LifeBuoy,
   Mail,
-  MessagesSquare,
   PencilLine,
   Receipt,
-  RefreshCcw,
   Route,
   ScanSearch,
   ShieldCheck,
   Sparkles,
   Timer,
-  Users,
   Zap,
 } from "lucide-react";
 import { E8Icon } from "@/components/ui/E8Icon";
@@ -111,6 +106,9 @@ const YEARLY_MONTHS_CHARGED = 10;
 
 export const YEARLY_DISCOUNT_NOTE = "2 miesiące gratis";
 
+/** AI questions a day, for display and the dashboard's local store. This enforces nothing: the server will, once the AI is wired up. */
+export const AI_DAILY_LIMIT = { free: 3, pro: 150 } as const;
+
 /** The figure a plan shows for the chosen period: per month, or per year. */
 export function priceFor(plan: Plan, yearly: boolean): number | null {
   if (plan.monthly === null || plan.monthly === 0) return plan.monthly;
@@ -128,9 +126,9 @@ export function yearlySaving(plan: Plan): { amount: number; percent: number } | 
 /* ── Plans ─────────────────────────────────────────────────────────────── */
 
 const AI_TIP_FREE =
-  "Korepetytor AI tłumaczy zadania krok po kroku i odpowiada na pytania z materiału. Limit odnawia się codziennie.";
-const AI_TIP_PRO = "Dziesięć razy więcej rozmów z Korepetytorem AI niż w planie Free.";
-const AI_TIP_MAX = "Najwyższy dzienny limit pytań do Korepetytora AI, z zapasem na najbardziej intensywne tygodnie przed egzaminem.";
+  "Sesja nauki to jedna rozmowa z Korepetytorem AI, w czacie albo przy zadaniu. Limit odnawia się codziennie.";
+const AI_TIP_PRO = "Znacznie więcej sesji nauki niż w planie Free i dłuższe rozmowy.";
+const AI_TIP_MAX = "Najwyższy dzienny limit sesji nauki i najdłuższe rozmowy, z zapasem na najbardziej intensywne tygodnie przed egzaminem.";
 
 export const plans: Plan[] = [
   {
@@ -148,8 +146,8 @@ export const plans: Plan[] = [
       },
       {
         icon: PencilLine,
-        label: "Trening bez limitu zadań",
-        tip: "Nie ograniczamy nauki: w każdym planie rozwiązujesz tyle zadań, ile chcesz.",
+        label: "Do 100 zadań dziennie",
+        tip: "Do 20 zadań w jednym treningu. Powtórka własnych błędów się nie wlicza, a limit wraca o północy.",
       },
       {
         icon: FileSpreadsheet,
@@ -161,7 +159,7 @@ export const plans: Plan[] = [
         label: "Quiz diagnostyczny",
         tip: "Pierwszy, przekrojowy quiz, po którym Examax wie, od czego zacząć.",
       },
-      { icon: Zap, label: "15 pytań do AI dziennie", tip: AI_TIP_FREE },
+      { icon: Zap, label: `${AI_DAILY_LIMIT.free} sesje nauki z AI dziennie`, tip: AI_TIP_FREE },
       {
         icon: Timer,
         label: "Próbna symulacja",
@@ -179,7 +177,8 @@ export const plans: Plan[] = [
     cta: { label: "Wybierz Pro", href: "/signup" },
     featuresHeading: "Wszystko z Free, plus:",
     features: [
-      { icon: Zap, label: "Wyższy limit rozmów z Korepetytorem AI", tip: AI_TIP_PRO },
+      { icon: PencilLine, label: "Do 300 zadań dziennie", tip: "Do 40 zadań w jednym treningu. Powtórka własnych błędów się nie wlicza." },
+      { icon: Zap, label: "Więcej sesji nauki z Korepetytorem AI", tip: AI_TIP_PRO },
       {
         icon: Timer,
         label: "4 symulacje w miesiącu",
@@ -191,26 +190,15 @@ export const plans: Plan[] = [
         tip: "Korepetytor AI układa quiz z tematów, w których robisz najwięcej błędów.",
       },
       {
-        icon: PencilLine,
-        label: "AI ocenia wypracowania",
-        tip: "Korepetytor AI ocenia wypracowanie według kryteriów CKE i pokazuje, gdzie tracisz punkty.",
-      },
-      {
         icon: Gauge,
         label: "Wskaźnik gotowości",
         tip: "Jedna liczba, która mówi, ile brakuje Ci do wyniku, który sobie założysz.",
-      },
-      {
-        icon: RefreshCcw,
-        label: "Automatyczne powtórki według Twoich błędów",
-        tip: "Materiał wraca dokładnie wtedy, kiedy zaczyna uciekać z pamięci.",
       },
       {
         icon: ScanSearch,
         label: "Analiza błędów",
         tip: "Każdy błąd przypisany do działu i typu zadania, żeby było widać, co go powoduje.",
       },
-      { icon: Mail, label: "Priorytetowa pomoc" },
     ],
   },
   {
@@ -221,16 +209,12 @@ export const plans: Plan[] = [
     cta: { label: "Wybierz Max", href: "/signup" },
     featuresHeading: "Wszystko z Pro, plus:",
     features: [
-      { icon: Zap, label: "Najwyższy limit AI", tip: AI_TIP_MAX },
+      { icon: PencilLine, label: "Do 600 zadań dziennie", tip: "Do 60 zadań w jednym treningu. Powtórka własnych błędów się nie wlicza." },
+      { icon: Zap, label: "Najwyższy limit sesji nauki", tip: AI_TIP_MAX },
       {
         icon: Brain,
         label: "Pamięć Twoich błędów i postępów",
         tip: "Korepetytor AI pamięta wcześniejsze rozmowy, błędy i Twoją roadmapę, więc nie zaczynasz od zera.",
-      },
-      {
-        icon: Sparkles,
-        label: "Najmocniejszy model AI",
-        tip: "Dokładniejsze wyjaśnienia trudnych zadań i dłuższe, bardziej szczegółowe odpowiedzi.",
       },
       {
         icon: Timer,
@@ -238,26 +222,10 @@ export const plans: Plan[] = [
         tip: "Tyle pełnych arkuszy, ile potrzebujesz, z raportem po każdym.",
       },
       {
-        icon: BookOpenCheck,
-        label: "Sesje nauki z AI",
-        tip: "Codzienna sesja ułożona przez Korepetytora AI: powtórki, nowe tematy i zadania na słabe punkty.",
-      },
-      {
-        icon: CalendarDays,
-        label: "Indywidualny plan nauki aż do egzaminu",
-        tip: "Roadmapa rozpisana na tygodnie wstecz od terminu CKE.",
-      },
-      {
         icon: FileText,
-        label: "Tygodniowe podsumowania nauki",
-        tip: "Podsumowanie tygodnia na e-mail: co poszło do przodu i co przećwiczyć dalej.",
+        label: "Tygodniowe podsumowanie i temat do powtórki",
+        tip: "W poniedziałek rano e-mail z wynikiem tygodnia i tematem, który warto powtórzyć. Włączasz w Ustawieniach › Powiadomienia.",
       },
-      {
-        icon: Users,
-        label: "Podgląd dla rodzica",
-        tip: "Rodzic widzi postępy i gotowość, ale nie Twoje rozmowy z Korepetytorem AI.",
-      },
-      { icon: MessagesSquare, label: "Pomoc na czacie" },
     ],
   },
   {
@@ -358,11 +326,6 @@ export const compareGroups: CompareGroup[] = [
         tip: "Arkusze z poprzednich lat, punktowane według kluczy CKE.",
         values: [true, true, true, true],
       },
-      {
-        label: "AI ocenia wypracowania",
-        tip: "Korepetytor AI ocenia wypracowanie według kryteriów CKE i pokazuje, gdzie tracisz punkty.",
-        values: [false, true, true, true],
-      },
     ],
   },
   {
@@ -370,9 +333,9 @@ export const compareGroups: CompareGroup[] = [
     mark: { kind: "chip", icon: PencilLine, accent: "green" },
     rows: [
       {
-        label: "Zadania bez limitu",
-        tip: "Nie ograniczamy nauki: w każdym planie rozwiązujesz tyle zadań, ile chcesz.",
-        values: [true, true, true, true],
+        label: "Zadania dziennie",
+        tip: "Ile nowych zadań rozwiążesz w ciągu dnia. W jednym treningu do 20 (Free), 40 (Pro) lub 60 (Max). Powtórka własnych błędów się nie wlicza.",
+        values: ["**100** zadań dziennie", "**300** zadań dziennie", "**600** zadań dziennie", "Ustalane ze szkołą"],
       },
       {
         label: "Quiz diagnostyczny",
@@ -380,19 +343,9 @@ export const compareGroups: CompareGroup[] = [
         values: [true, true, true, true],
       },
       {
-        label: "Automatyczne powtórki według Twoich błędów",
-        tip: "Materiał wraca dokładnie wtedy, kiedy zaczyna uciekać z pamięci.",
-        values: [false, true, true, true],
-      },
-      {
         label: "Quizy od Korepetytora AI",
         tip: "Korepetytor AI układa quiz z tematów, w których robisz najwięcej błędów.",
         values: [false, "**20** quizów miesięcznie", "Najwyższy limit quizów", "Limit dla całej szkoły"],
-      },
-      {
-        label: "Sesje nauki z AI",
-        tip: "Codzienna sesja ułożona przez Korepetytora AI: powtórki, nowe tematy i zadania na słabe punkty.",
-        values: [false, false, true, true],
       },
     ],
   },
@@ -411,7 +364,7 @@ export const compareGroups: CompareGroup[] = [
         tip: "Wynik, punkty w podziale na zadania i działy, które kosztowały najwięcej.",
         values: [true, true, true, true],
       },
-      { label: "Historia symulacji", values: [false, true, true, true] },
+      { label: "Historia symulacji", values: [true, true, true, true] },
     ],
   },
   {
@@ -419,14 +372,14 @@ export const compareGroups: CompareGroup[] = [
     mark: { kind: "chip", icon: Zap, accent: "yellow" },
     rows: [
       {
-        label: "Pytania do Korepetytora AI",
-        tip: "Limit odnawia się codziennie.",
-        values: ["**15** pytań dziennie", "**150** pytań dziennie", "Najwyższy limit pytań", "Limit dla całej szkoły"],
+        label: "Sesje nauki z Korepetytorem AI",
+        tip: "Sesja to jedna rozmowa, w czacie albo przy zadaniu. Limit odnawia się codziennie.",
+        values: [`**${AI_DAILY_LIMIT.free}** sesje dziennie`, "Wyższy limit sesji", "Najwyższy limit sesji", "Limit dla całej szkoły"],
       },
       { label: "Wyjaśnienia krok po kroku", values: [true, true, true, true] },
       {
         label: "AI w każdym zadaniu",
-        tip: "Korepetytor AI jest pod ręką w quizie, w lekcji i na roadmapie, nie tylko w osobnym czacie.",
+        tip: "Korepetytor AI jest pod ręką w treningu i na roadmapie, nie tylko w osobnym czacie.",
         values: [true, true, true, true],
       },
       {
@@ -439,7 +392,6 @@ export const compareGroups: CompareGroup[] = [
         tip: "Korepetytor AI pamięta wcześniejsze rozmowy i błędy, więc nie zaczynasz od zera.",
         values: [false, false, true, true],
       },
-      { label: "Najmocniejszy model AI", values: [false, false, true, true] },
       {
         label: "AI dla nauczycieli",
         tip: "Sprawdziany i zestawy zadań układane pod postępy klasy.",
@@ -461,13 +413,7 @@ export const compareGroups: CompareGroup[] = [
         values: [false, true, true, true],
       },
       { label: "Analiza błędów", values: [false, true, true, true] },
-      {
-        label: "Indywidualny plan nauki aż do egzaminu",
-        tip: "Roadmapa rozpisana na tygodnie wstecz od terminu CKE.",
-        values: [false, false, true, true],
-      },
-      { label: "Tygodniowe podsumowania nauki", values: [false, false, true, true] },
-      { label: "Podgląd dla rodzica", values: [false, false, true, true] },
+      { label: "Tygodniowe podsumowanie i temat do powtórki", values: [false, false, true, true] },
       { label: "Raporty klasowe", values: [false, false, false, true] },
     ],
   },
@@ -477,7 +423,7 @@ export const compareGroups: CompareGroup[] = [
     rows: [
       {
         label: "Pomoc",
-        values: ["Pomoc e-mail", "Priorytetowa pomoc e-mail", "Pomoc na czacie", "Dedykowany opiekun"],
+        values: ["Pomoc e-mail", "Pomoc e-mail", "Pomoc e-mail", "Dedykowany opiekun"],
       },
       { label: "Konta dla klas i roczników", values: [false, false, false, true] },
       { label: "Panel nauczyciela", values: [false, false, false, true] },
@@ -523,8 +469,8 @@ export const tierCompareGroups: CompareGroup[] = compareGroups
  */
 export const enterpriseOffer = {
   subheading: "Indywidualna wycena dla całej placówki",
-  body: "Examax dla szkół — dostęp dla uczniów, narzędzia dla nauczycieli i raporty, które pokazują gotowość całych klas.",
-  listHeading: "Funkcje dla całej szkoły",
+  body: "Dostęp dla uczniów, a w przygotowaniu narzędzia dla nauczycieli i raporty klasowe.",
+  listHeading: "W przygotowaniu dla szkół",
   items: [
     { icon: Receipt, label: "Wycena pod liczbę uczniów i klas", tip: "Płacisz za tylu uczniów, ilu faktycznie korzysta — cena rośnie razem ze szkołą." },
     { icon: GraduationCap, label: "Konta dla klas i roczników", tip: "Uczniów dodajesz całymi klasami, bez osobnej rejestracji każdego z nich." },

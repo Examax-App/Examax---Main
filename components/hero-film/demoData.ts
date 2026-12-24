@@ -76,9 +76,9 @@ export const ROADMAP = {
     { label: "Odblokuj nowe tematy", count: 3 },
   ],
   shortcuts: [
-    { label: "Arkusze CKE", meta: "12 arkuszy z lat 2015–2024" },
-    { label: "Plan tygodnia", meta: "5 sesji · 3 h 20 min" },
-    { label: "Raport postępów", meta: "Wysyłany co niedzielę" },
+    { label: "Arkusze CKE", meta: "50 arkuszy z lat 2019–2026" },
+    { label: "Zaplanowane", meta: "2 treningi" },
+    { label: "Podsumowanie tygodnia", meta: "W poniedziałek, w planie Max" },
   ],
   review: {
     pending: ROADMAP_REVIEW_PENDING,

@@ -58,14 +58,14 @@ export const MATH: Subject = {
   icon: Sigma,
   accent: "blue",
   title: "Matematyka na egzamin ósmoklasisty i maturę",
-  sub: "Każdy dział, który sprawdza egzamin — z lekcją, przykładami krok po kroku i zadaniami z oryginalnych arkuszy CKE.",
+  sub: "Każdy dział, który sprawdza egzamin — z wyjaśnieniem, przykładami krok po kroku i zadaniami z oryginalnych arkuszy CKE.",
   featured: [
     {
       name: "Funkcja kwadratowa",
       icon: ChartSpline,
       diagram: "parabola",
       description: "Parabola, wierzchołek i miejsca zerowe — dział, który na maturze wraca w zadaniach zamkniętych i otwartych.",
-      inside: ["Lekcja: postać ogólna, kanoniczna i iloczynowa", "Zadania z arkuszy CKE: wierzchołek, miejsca zerowe, nierówności"],
+      inside: ["Teoria: postać ogólna, kanoniczna i iloczynowa", "Zadania z arkuszy CKE: wierzchołek, miejsca zerowe, nierówności"],
       exams: ["mp", "mr"],
     },
     {
@@ -73,7 +73,7 @@ export const MATH: Subject = {
       icon: Percent,
       diagram: "percent",
       description: "Obniżki, podwyżki, lokaty i stężenia — procenty w zadaniach z życia, od ósmej klasy aż po maturę.",
-      inside: ["Lekcja: procent z liczby, punkty procentowe, procent składany", "Zadania z treścią z arkuszy CKE, rozpisane na kroki"],
+      inside: ["Teoria: procent z liczby, punkty procentowe, procent składany", "Zadania z treścią z arkuszy CKE, rozpisane na kroki"],
       exams: ["e8", "mp"],
     },
     {
@@ -81,7 +81,7 @@ export const MATH: Subject = {
       icon: Triangle,
       diagram: "trig",
       description: "Sinus, cosinus i tangens w trójkącie prostokątnym, wartości dla kątów 30°, 45° i 60° oraz podstawowe tożsamości.",
-      inside: ["Lekcja z tablicą wartości i tożsamościami", "Zadania z arkuszy CKE: kąty, boki i pola figur"],
+      inside: ["Wyjaśnienie z tablicą wartości i tożsamościami", "Zadania z arkuszy CKE: kąty, boki i pola figur"],
       exams: ["mp", "mr"],
     },
     {
@@ -89,7 +89,7 @@ export const MATH: Subject = {
       icon: Ruler,
       diagram: "pythagoras",
       description: "Najczęstsze narzędzie w geometrii: długości boków, przekątne i wysokości w figurach i bryłach.",
-      inside: ["Lekcja: twierdzenie i twierdzenie odwrotne", "Zadania z arkuszy CKE: figury płaskie i bryły"],
+      inside: ["Teoria: twierdzenie i twierdzenie odwrotne", "Zadania z arkuszy CKE: figury płaskie i bryły"],
       exams: ["e8", "mp"],
     },
     {
@@ -97,7 +97,7 @@ export const MATH: Subject = {
       icon: ListOrdered,
       diagram: "sequence",
       description: "Ciąg arytmetyczny i geometryczny: wzór na n-ty wyraz, suma wyrazów i zadania z treścią.",
-      inside: ["Lekcja: wzory z karty CKE i kiedy ich używać", "Zadania z arkuszy CKE: wyrazy, sumy i procent składany"],
+      inside: ["Teoria: wzory z karty CKE i kiedy ich używać", "Zadania z arkuszy CKE: wyrazy, sumy i procent składany"],
       exams: ["mp", "mr"],
     },
   ],

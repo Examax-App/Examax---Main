@@ -1,19 +1,16 @@
-import type { LegalSection } from "@/components/legal/LegalDocument";
+import Link from "@/components/ui/Link";
+import { LegalTable, type LegalSection } from "@/components/legal/LegalDocument";
+import { Mail, OWNER, Owner } from "@/components/legal/owner";
 
 /*
- * The terms of service (Regulamin) at /legal/terms, in the owner's own words
- * (supplied 2026-10-08), on the same LegalDocument as the privacy policy.
- * LegalDocument numbers the sections, so titles carry no numbers. Every
+ * The terms of service (Regulamin) at /legal/terms, in the owner's own words (supplied
+ * 2026-12-22, `Claude outputs/`), on the same LegalDocument as the other legal
+ * pages. LegalDocument numbers the sections, so titles carry no numbers. Every
  * section's `id` is its anchor: keep ids stable once the page is public.
  */
 
-/** Where every question about the terms goes. */
-const TERMS_EMAIL = "pomoc@examax.app";
-
-/** The date the terms last changed — bump it with every edit below. */
-export const TERMS_UPDATED = "2026-10-08";
-
-const Mail = () => <a href={`mailto:${TERMS_EMAIL}`}>{TERMS_EMAIL}</a>;
+/** The date the document last changed — bump it with every edit below. */
+export const TERMS_UPDATED = "2026-12-22";
 
 export const TERMS_SECTIONS: LegalSection[] = [
   {
@@ -25,6 +22,10 @@ export const TERMS_SECTIONS: LegalSection[] = [
         <p>Examax jest internetową platformą edukacyjną wspierającą naukę poprzez interaktywne materiały, ćwiczenia, narzędzia edukacyjne oraz funkcje wykorzystujące sztuczną inteligencję.</p>
         <p>Celem platformy jest umożliwienie użytkownikom skuteczniejszej nauki, organizacji postępów oraz przygotowania do egzaminów.</p>
         <p>Korzystając z Examax, użytkownik akceptuje postanowienia niniejszego Regulaminu.</p>
+        <p>Usługodawcą jest:</p>
+        <Owner />
+        <p>Kontakt: <Mail /></p>
+        <p>Platforma działa pod adresem examax.app. Do korzystania z niej potrzebne są: dostęp do internetu, aktualna przeglądarka z włączoną obsługą JavaScript i cookies oraz adres e-mail.</p>
       </>
     ),
   },
@@ -34,21 +35,11 @@ export const TERMS_SECTIONS: LegalSection[] = [
     body: (
       <>
         <p>Na potrzeby niniejszego Regulaminu:</p>
-        <p>
-          <strong>Examax</strong> – platforma edukacyjna dostępna online.
-        </p>
-        <p>
-          <strong>Użytkownik</strong> – osoba korzystająca z platformy Examax.
-        </p>
-        <p>
-          <strong>Konto</strong> – indywidualny profil użytkownika umożliwiający dostęp do określonych funkcji platformy.
-        </p>
-        <p>
-          <strong>Usługi</strong> – funkcje dostępne w ramach Examax, w tym materiały edukacyjne, narzędzia nauki oraz funkcje dodatkowe.
-        </p>
-        <p>
-          <strong>Plan płatny</strong> – dostęp rozszerzony do wybranych funkcji platformy dostępny za opłatą.
-        </p>
+        <p><strong>Examax</strong> – platforma edukacyjna dostępna online.</p>
+        <p><strong>Użytkownik</strong> – osoba korzystająca z platformy Examax.</p>
+        <p><strong>Konto</strong> – indywidualny profil użytkownika umożliwiający dostęp do określonych funkcji platformy.</p>
+        <p><strong>Usługi</strong> – funkcje dostępne w ramach Examax, w tym materiały edukacyjne, narzędzia nauki oraz funkcje dodatkowe.</p>
+        <p><strong>Plan płatny</strong> – dostęp rozszerzony do wybranych funkcji platformy dostępny za opłatą.</p>
       </>
     ),
   },
@@ -87,6 +78,8 @@ export const TERMS_SECTIONS: LegalSection[] = [
           <li>nieudostępnianie dostępu do konta osobom trzecim.</li>
         </ul>
         <p>Jeżeli użytkownik zauważy podejrzaną aktywność dotyczącą swojego konta, powinien skontaktować się z Examax.</p>
+        <p>Umowa o prowadzenie konta zostaje zawarta na czas nieokreślony w chwili rejestracji. Konto mogą założyć osoby, które ukończyły 13 lat. Osoby niepełnoletnie korzystają z Examax za wiedzą i zgodą rodzica lub opiekuna.</p>
+        <p>Konto można w każdej chwili usunąć w ustawieniach. Subskrypcję, która miałaby się odnowić, należy wcześniej anulować.</p>
       </>
     ),
   },
@@ -110,6 +103,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
         </ul>
         <p>Zakres funkcji, limity oraz ceny poszczególnych planów są przedstawiane użytkownikowi przed dokonaniem zakupu.</p>
         <p>Zakup planu nie oznacza gwarancji nieograniczonego dostępu do wszystkich funkcji platformy.</p>
+        <p>Ceny są podane w złotych i zawierają wszystkie należne podatki. Korzystanie z funkcji AI podlega limitom planu oraz wspólnemu limitowi dla wszystkich użytkowników, który chroni usługę.</p>
       </>
     ),
   },
@@ -126,8 +120,42 @@ export const TERMS_SECTIONS: LegalSection[] = [
           <li>lub według innych dostępnych wariantów przedstawionych podczas zakupu.</li>
         </ul>
         <p>W przypadku subskrypcji automatycznie odnawialnej płatność jest pobierana zgodnie z wybranym okresem rozliczeniowym.</p>
-        <p>Użytkownik może anulować subskrypcję, aby zapobiec kolejnemu odnowieniu.</p>
-        <p>Anulowanie subskrypcji nie powoduje automatycznego zwrotu wcześniej dokonanej płatności. Użytkownik zachowuje dostęp do zakupionych funkcji do końca opłaconego okresu.</p>
+        <p>Użytkownik może anulować subskrypcję, aby zapobiec kolejnemu odnowieniu. Anulowanie nie powoduje automatycznego zwrotu wcześniej dokonanej płatności.</p>
+        <p>
+          <strong>Zasady płatności</strong>
+        </p>
+        <ul>
+          <li>Płatności obsługuje zewnętrzny operator.</li>
+          <li>Przed zakupem pokazujemy plan, cenę, okres rozliczeniowy i informację o automatycznym odnawianiu.</li>
+          <li>Umowa o plan płatny zostaje zawarta po skutecznej płatności.</li>
+          <li>Plan płatny może kupić osoba pełnoletnia albo niepełnoletni za zgodą rodzica lub opiekuna.</li>
+        </ul>
+        <p>
+          <strong>Zmiana i zakończenie planu</strong>
+        </p>
+        <LegalTable
+          head={["Sytuacja", "Co się dzieje"]}
+          rows={[
+            ["Przejście na wyższy plan", "Działa od razu, a niewykorzystaną część poprzedniego planu odliczamy od ceny."],
+            ["Przejście na niższy plan", "Następuje z końcem opłaconego okresu."],
+            ["Anulowanie", "Plan działa do końca opłaconego okresu, a potem konto przechodzi na plan bezpłatny. Wyniki pozostają."],
+            ["Nieudane odnowienie", "Operator ponawia próbę. Po nieudanych próbach konto przechodzi na plan bezpłatny."],
+          ]}
+        />
+      </>
+    ),
+  },
+  {
+    id: "odstapienie-od-umowy",
+    title: "Prawo odstąpienia od umowy",
+    body: (
+      <>
+        <p>Konsument może odstąpić od umowy o plan płatny w ciągu 14 dni od jej zawarcia, bez podania przyczyny. Wystarczy przed upływem terminu wysłać oświadczenie na <Mail />{OWNER.address ? ` lub na adres ${OWNER.address}` : ""}. Otrzymanie potwierdzimy e-mailem.</p>
+        <p>Zapłaconą kwotę zwrócimy w ciągu 14 dni od otrzymania oświadczenia, tą samą metodą płatności, chyba że uzgodnimy inną.</p>
+        <p>
+          <strong>Wzór oświadczenia (nieobowiązkowy)</strong>
+        </p>
+        <p>Do: {[OWNER.name, OWNER.address].filter(Boolean).join(", ")}, <Mail />. Odstępuję od umowy o plan Examax [nazwa planu] zawartej dnia [data zawarcia]. Imię i nazwisko: ____. E-mail konta: ____. Data: ____.</p>
       </>
     ),
   },
@@ -144,11 +172,21 @@ export const TERMS_SECTIONS: LegalSection[] = [
           <li>nieprawidłowego rozliczenia,</li>
           <li>sytuacji, w której Examax nie zapewnił dostępu do opłaconych funkcji.</li>
         </ul>
-        <p>Sam fakt zmiany decyzji przez użytkownika po prawidłowym rozpoczęciu korzystania z usługi nie oznacza automatycznego prawa do zwrotu płatności.</p>
+        <p>Po upływie terminu na odstąpienie od umowy sama zmiana decyzji nie daje prawa do zwrotu płatności.</p>
         <p>W przypadku problemów użytkownik powinien skontaktować się:</p>
         <p>
           <Mail />
         </p>
+      </>
+    ),
+  },
+  {
+    id: "reklamacje",
+    title: "Reklamacje i spory",
+    body: (
+      <>
+        <p>Reklamacje można wysyłać na <Mail />. Warto podać adres e-mail konta, opis problemu i oczekiwane rozwiązanie. Odpowiadamy w ciągu 14 dni.</p>
+        <p>Za zgodność usługi z umową odpowiadamy na zasadach ustawy o prawach konsumenta. Konsument może skorzystać z pomocy rzecznika konsumentów oraz z pozasądowego rozwiązywania sporów.</p>
       </>
     ),
   },
@@ -166,6 +204,8 @@ export const TERMS_SECTIONS: LegalSection[] = [
         </ul>
         <p>Funkcje AI są przeznaczone przede wszystkim do wspierania nauki, wyjaśniania zagadnień oraz pomocy edukacyjnej.</p>
         <p>Zabronione jest wykorzystywanie funkcji AI do działań niezgodnych z prawem lub przeznaczeniem platformy.</p>
+        <p>Oceny, szacunki gotowości i certyfikaty z symulacji mają charakter pomocniczy. Nie są oceną egzaminatora, dokumentem urzędowym ani gwarancją wyniku egzaminu.</p>
+        <p>Funkcje AI nie są pomocą kryzysową. W trudnej chwili można zadzwonić pod 116 111, a w zagrożeniu życia pod 112.</p>
       </>
     ),
   },
@@ -176,6 +216,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
       <>
         <p>Materiały dostępne w Examax mogą pochodzić z różnych źródeł edukacyjnych.</p>
         <p>W szczególności materiały egzaminacyjne związane z Centralną Komisją Egzaminacyjną (CKE) pozostają własnością odpowiednich podmiotów.</p>
+        <p>Zadania egzaminacyjne udostępniane w Examax pochodzą z arkuszy Centralnej Komisji Egzaminacyjnej, opublikowanych na stronie cke.gov.pl. Polecenia, dane liczbowe i odpowiedzi nie są zmieniane; część rysunków odtwarzamy w stylu aplikacji z zachowaniem wszystkich wartości, a pozostałe obrazy pochodzą bezpośrednio z arkuszy. Przy każdym zadaniu podajemy źródło.</p>
         <p>Examax:</p>
         <ul>
           <li>nie jest oficjalnie powiązany z CKE,</li>
@@ -184,6 +225,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
         </ul>
         <p>Informacje dotyczące źródeł oraz praw do materiałów pozostają zgodne z obowiązującymi zasadami ich wykorzystania.</p>
         <p>Materiały, funkcje oraz elementy stworzone przez Examax nie mogą być kopiowane, odsprzedawane ani rozpowszechniane bez odpowiedniej zgody.</p>
+        <p>Teksty, zdjęcia, ilustracje i nagrania zawarte w arkuszach mogą należeć do osób trzecich. Kto uważa, że materiał narusza jego prawa, może napisać na <Mail />. Rozpatrzymy zgłoszenie i w razie potrzeby usuniemy materiał.</p>
       </>
     ),
   },
@@ -222,6 +264,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
         <p>
           <Mail />
         </p>
+        <p>O ograniczeniu lub zablokowaniu konta informujemy wraz z powodem, chyba że prawo na to nie pozwala. Od decyzji można się odwołać, pisząc na <Mail />.</p>
       </>
     ),
   },
@@ -239,6 +282,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
           <li>nieprzewidzianymi problemami.</li>
         </ul>
         <p>Examax nie gwarantuje nieprzerwanej dostępności platformy w każdym momencie.</p>
+        <p>Postanowienia te nie ograniczają praw, które przysługują konsumentom.</p>
       </>
     ),
   },
@@ -271,6 +315,16 @@ export const TERMS_SECTIONS: LegalSection[] = [
         </ul>
         <p>Aktualna wersja Regulaminu będzie zawsze dostępna na stronie Examax.</p>
         <p>W przypadku istotnych zmian użytkownicy mogą zostać poinformowani za pomocą dostępnych kanałów komunikacji.</p>
+        <p>O istotnej zmianie informujemy co najmniej 14 dni wcześniej. Użytkownik, który jej nie akceptuje, może wypowiedzieć umowę, a za niewykorzystany opłacony okres otrzyma proporcjonalny zwrot.</p>
+      </>
+    ),
+  },
+  {
+    id: "postanowienia-koncowe",
+    title: "Postanowienia końcowe",
+    body: (
+      <>
+        <p>Stosuje się prawo polskie. Nie pozbawia to konsumenta ochrony, której nie można wyłączyć umową. Zasady przetwarzania danych opisuje <Link href="/legal/privacy">Polityka Prywatności</Link>.</p>
       </>
     ),
   },

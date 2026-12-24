@@ -14,8 +14,6 @@ import {
   Backpack,
   BadgePercent,
   BookMarked,
-  BookOpen,
-  BriefcaseBusiness,
   ArrowRight,
   ChevronDown,
   GraduationCap,
@@ -24,8 +22,6 @@ import {
   Mail,
   Newspaper,
   PencilLine,
-  Presentation,
-  Quote,
   Route,
   School,
   Sigma,
@@ -36,6 +32,7 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
+import { EnterButton } from "@/components/layout/EnterButton";
 import { cn } from "@/lib/cn";
 import { prefetchFor } from "@/lib/routes";
 import { useSignedIn } from "@/lib/auth/useSignedIn";
@@ -179,8 +176,7 @@ const menus: Record<MenuKey, Menu> = {
     label: "Materiały",
     layout: "columns",
     // The reference's Solutions menu: use case → the exam, stage → who it
-    // is for, SDKs → the subjects. School and tutor pages land later; the
-    // links are already their final paths.
+    // is for, SDKs → the subjects. The tutors' page comes back here once it exists.
     columns: [
       {
         heading: "Egzamin",
@@ -214,12 +210,6 @@ const menus: Record<MenuKey, Menu> = {
             description: "Licencje i panel dla całych klas",
             href: "/enterprise",
           },
-          {
-            icon: Presentation,
-            title: "Dla korepetytorów",
-            description: "Uczniowie i postępy w jednym miejscu",
-            href: "/tutors",
-          },
         ],
       },
       {
@@ -239,19 +229,12 @@ const menus: Record<MenuKey, Menu> = {
     even: true,
     // The reference's Resources menu, column for column — Company leads here,
     // as he asked, then Help and Support, then Updates. Pages that are not
-    // built yet keep their final paths and land on the 404 until they are.
+    // built yet have no entry.
     columns: [
       {
         heading: "Firma",
         items: [
           { icon: Users, title: "O Examax", description: "Misja, wartości i zespół", href: "/about" },
-          { icon: BookOpen, title: "Dokumentacja", description: "Przewodniki po platformie", href: "/docs" },
-          {
-            icon: BriefcaseBusiness,
-            title: "Kariera",
-            description: "Dołącz do zespołu Examax",
-            href: "/careers",
-          },
         ],
       },
       {
@@ -265,7 +248,6 @@ const menus: Record<MenuKey, Menu> = {
         heading: "Na bieżąco",
         items: [
           { icon: Newspaper, title: "Aktualności", description: "Nowe funkcje i zmiany w produkcie", href: "/updates" },
-          { icon: Quote, title: "Opinie", description: "Historie uczniów i nauczycieli", href: "/reviews" },
         ],
       },
     ],
@@ -817,9 +799,7 @@ export function Navbar() {
 
         <div className="hidden items-center gap-2 lg:flex">
           {signedIn ? (
-            <Button href="/welcome" variant="primary" size="nav">
-              Przejdź do panelu
-            </Button>
+            <EnterButton size="nav" />
           ) : (
             <>
               <Button href="/login" variant="outline" size="nav">
@@ -1003,9 +983,7 @@ function MobileMenu({ open, built, onClose }: { open: boolean; built: boolean; o
 
           <div className="mt-auto grid grid-cols-2 gap-2 border-t border-ash pt-5">
             {signedIn ? (
-              <Button href="/welcome" variant="primary" className="col-span-2 h-10">
-                Przejdź do panelu
-              </Button>
+              <EnterButton className="col-span-2 h-10" />
             ) : (
               <>
                 <Button href="/login" variant="outline" className="h-10">

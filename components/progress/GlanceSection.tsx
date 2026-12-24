@@ -1,7 +1,7 @@
 import { CalendarRange, Download, Flame, LineChart, Zap } from "lucide-react";
-import { FeatureGrid, GridSection, MiniFeatures, SectionHeader } from "@/components/roadmap/sections";
+import { FeatureCell, GridSection, MiniFeatures, SectionHeader } from "@/components/roadmap/sections";
 import { ProgressChart } from "@/components/progress/ProgressChart";
-import { ShareProgress, SubjectStack } from "@/components/progress/GlanceVisuals";
+import { SubjectStack } from "@/components/progress/GlanceVisuals";
 
 /**
  * dub.co/analytics' "Success at a glance" band — header with two actions,
@@ -25,22 +25,19 @@ export function GlanceSection() {
         <ProgressChart />
       </div>
       <div className="mt-8">
-        <FeatureGrid
-          cells={[
-            {
-              title: "Postępy, które możesz pokazać",
-              description: "Udostępnij swoje wyniki rodzicowi, korepetytorowi lub nauczycielowi przez bezpieczny link. Ty decydujesz, komu pokazujesz swoje postępy.",
-              cta: { label: "Załóż konto", href: "/signup" },
-              visual: <ShareProgress />,
-            },
-            {
-              title: "Każdy przedmiot i każdy temat",
-              description: "Widzisz, które przedmioty opanowałeś, gdzie potrzebujesz więcej pracy i na jakich typach zadań tracisz punkty.",
-              cta: { label: "Zobacz trening", href: "/training" },
-              visual: <SubjectStack />,
-            },
-          ]}
-        />
+        {/* Sharing results by link (ShareProgress) comes back beside this cell once the app has it */}
+        <div className="border-t border-ash">
+          <div className="mx-auto max-w-[540px]">
+            <FeatureCell
+              cell={{
+                title: "Każdy przedmiot i każdy temat",
+                description: "Widzisz, które przedmioty opanowałeś, gdzie potrzebujesz więcej pracy i na jakich typach zadań tracisz punkty.",
+                cta: { label: "Zobacz trening", href: "/training" },
+                visual: <SubjectStack />,
+              }}
+            />
+          </div>
+        </div>
       </div>
       <MiniFeatures
         iconClassName="text-tangerine"
@@ -54,8 +51,8 @@ export function GlanceSection() {
           },
           {
             icon: Download,
-            title: "Raport postępów",
-            description: "Pobierz podsumowanie nauki i pokaż je nauczycielowi, rodzicowi lub korepetytorowi.",
+            title: "Podsumowanie tygodnia",
+            description: "W planie Max w poniedziałek dostajesz e-mail z wynikiem tygodnia i tematem do powtórki.",
           },
           {
             icon: Flame,

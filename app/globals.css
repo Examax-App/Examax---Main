@@ -4,6 +4,22 @@
 @source not "../DesignRules";
 
 /*
+ * Arrow-key navigation in the dashboard (2d, 2 Dec 2026; useArrowNavigation in components/dashboard/kit.tsx): an item
+ * the arrows moved focus to carries data-arrow-focus, and looks exactly as it does under the pointer — every `hover:`
+ * utility applies to it too — plus a visible ring. Tab focus and the pointer are unchanged.
+ */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &[data-arrow-focus]:focus-visible {
+    @slot;
+  }
+}
+
+/*
  * Inter, self-hosted: Google Fonts' own v20 files and unicode ranges (the
  * files next/font used to download, byte for byte), with one change. Polish
  * letters sit in Google's latin-ext file, an 85 KB file of rarely used
@@ -78,6 +94,17 @@
   font-display: swap;
   src: url("/fonts/inter-v20/latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* The maths answer field's signs (M1, 14 Dec 2026): Inter's own √ ≤ ≥ ≠ π ⁄ and raised digits, which the subsets
+   above don't carry, so they never come from another font. A separate family, used only by MathField: nothing else
+   loads it. Inter has no ∕ or ∛; the field writes a plain / instead of ∕. */
+@font-face {
+  font-family: "Inter Math";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-v20/math.woff2") format("woff2");
+  unicode-range: U+3D, U+B0-B3, U+B7, U+B9, U+D7, U+2E3, U+338, U+3C0, U+2044, U+2070-2071, U+2074-207F, U+2208-2209, U+2212, U+221A, U+221E, U+2260, U+2264-2265, U+2270-2271;
 }
 /* Arial sized to Inter's metrics while Inter loads (the values next/font generated). */
 @font-face {
@@ -185,6 +212,11 @@
   --animate-band-grow: band-grow 0.5s linear both;
   /* dub.co/links' endpoint marquee: each run travels its own width. */
   --animate-infinite-scroll: infinite-scroll var(--scroll-duration, 60s) linear infinite;
+  /* dub's onboarding aurora: two copies of one band drifting against each other. */
+  --animate-aurora: aurora-drift 20s ease-in-out infinite alternate, aurora-breathe 9s ease-in-out infinite alternate;
+  --animate-aurora-reverse: aurora-drift 26s ease-in-out infinite alternate-reverse, aurora-breathe 12s ease-in-out infinite alternate-reverse;
+  /* dub's fade-in: the training builder's draft status and topic chips. */
+  --animate-fade-in: fade-in 0.2s ease-out both;
 }
 
 :root {
@@ -199,6 +231,43 @@
   );
   /* Reference grid: full-bleed bands, 1080px content column */
   --page-max-width: 1080px;
+  /* The dashboard's canvas around its white sheet (components/dashboard). */
+  --dash-canvas: var(--color-ash);
+}
+
+/* Settings › Wygląd — the dashboard's dark theme. DashboardShell sets the
+   attribute on <html> while the dashboard is open (so dialogs, menus and
+   toasts portalled to <body> follow it) and removes it on leaving, so the
+   public site is never affected. Every surface and text token flips; the
+   accent chips keep their own tints. */
+html[data-dashboard-theme="dark"] {
+  color-scheme: dark;
+  --dash-canvas: #000000;
+  --color-white: #111111;
+  --color-black: #ffffff;
+  --color-canvas-white: #111111;
+  --color-canvas-muted: #161616;
+  --color-paper-mist: #1c1c1c;
+  --color-ash: #2a2a2a;
+  --color-smoke: #3a3a3a;
+  --color-pebble: #474747;
+  --color-midnight-ink: #f5f5f5;
+  --color-charcoal: #ededed;
+  --color-graphite: #d4d4d4;
+  --color-slate: #bdbdbd;
+  --color-steel: #a3a3a3;
+  --color-fog: #8c8c8c;
+  --color-silver: #5e5e5e;
+  --color-electric-blue: #60a5fa;
+  --color-deep-sapphire: #93c5fd;
+  --color-lavender: #a78bfa;
+  --color-vivid-green: #4ade80;
+  --color-sidebar-active: rgba(59, 130, 246, 0.18);
+  --color-soft-blue: rgba(59, 130, 246, 0.18);
+  --color-soft-mint: rgba(34, 197, 94, 0.16);
+  --color-soft-violet: rgba(139, 92, 246, 0.2);
+  --color-soft-amber: rgba(245, 158, 11, 0.18);
+  --color-soft-peach: rgba(249, 115, 22, 0.18);
 }
 
 body {
@@ -211,6 +280,36 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Everything that acts on a click shows the hand. Tailwind's preflight leaves
+   buttons on the arrow; in the base layer, so a utility such as
+   cursor-not-allowed or cursor-grab still wins where one is set. */
+@layer base {
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label:has(input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled)),
+  input:is([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"]):not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]),
+  [role="checkbox"]:not([aria-disabled="true"]),
+  [role="radio"]:not([aria-disabled="true"]),
+  [role="option"]:not([aria-disabled="true"]),
+  [role^="menuitem"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* The arrow-key focus ring (see the hover variant above): an outline, so it never fights an item's own shadow. */
+[data-arrow-focus]:focus-visible {
+  outline: 2px solid rgb(0 0 0 / 0.5);
+  outline-offset: 1px;
+}
+html[data-dashboard-theme="dark"] [data-arrow-focus]:focus-visible {
+  outline-color: rgb(255 255 255 / 0.6);
+}
+
 /* Shared focus treatment — ring-2 black/10 with a white offset */
 .focus-ring:focus-visible {
   outline: none;
@@ -219,11 +318,51 @@ body {
     0 0 0 4px rgb(0 0 0 / 0.12);
 }
 
+/* A sheet of the arkusz (the simulation's paper) is an official document: it stays light in the dark theme, its
+   option pickers, fields, tables and figures with it. The tokens the dark theme turns are turned back inside it;
+   the chrome around it follows the theme. */
+html[data-dashboard-theme="dark"] .paper-light {
+  color-scheme: light;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-canvas-white: #ffffff;
+  --color-canvas-muted: #fafafa;
+  --color-paper-mist: #f5f5f5;
+  --color-ash: #e5e5e5;
+  --color-smoke: #d4d4d4;
+  --color-pebble: #c8c8c8;
+  --color-midnight-ink: #0a0a0a;
+  --color-charcoal: #171717;
+  --color-graphite: #262626;
+  --color-slate: #404040;
+  --color-steel: #525252;
+  --color-fog: #737373;
+  --color-silver: #a3a3a3;
+  --color-electric-blue: #2563eb;
+  --color-deep-sapphire: #1e40af;
+  --color-lavender: #7c3aed;
+  --color-vivid-green: #16a34a;
+  --color-soft-blue: #dbeaff;
+  --color-soft-mint: #dcfce7;
+  --color-soft-violet: #ede9fe;
+  --color-soft-amber: #fef3c7;
+  --color-soft-peach: #ffedd5;
+}
+html[data-dashboard-theme="dark"] .paper-light ::selection {
+  background: #b4d5fe;
+}
+
 /* Text selection: the soft sky blue the reference shows (it sets no colour of
    its own, so visitors get the browser's standard highlight). Pinned here so
    it looks the same on every OS, and the text keeps its own colour. */
 ::selection {
   background: #b4d5fe;
+}
+
+/* On the dashboard's dark theme the text is light, so the pale highlight would
+   swallow it; a deeper blue keeps selected words readable. */
+html[data-dashboard-theme="dark"] ::selection {
+  background: rgb(37 99 235 / 0.55);
 }
 
 /* Column rules — the reference's two hairlines marking the 1080px content
@@ -369,6 +508,69 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/*
+ * The dashboard's arrival screen (components/dashboard/EntryScreen.tsx): the page's colour from the first frame, the
+ * mark unseen for 200 ms, then its three slabs drop into a stack (bottom first, 90 ms apart, a spring that overshoots and settles); while it
+ * still waits, a soft wave lifts them bottom to top every 1.8 s. Transform and opacity only. --entry-speed stretches
+ * every duration (the dev panel's "Zwolnij ×4").
+ */
+@keyframes entry-slab-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scaleY(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes entry-slab-wave {
+  0% {
+    transform: translateY(0);
+  }
+  8.9% {
+    transform: translateY(-3px);
+  }
+  17.8%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* The screen itself is there from the first frame, so the page's colour never shifts; only the mark waits its 200 ms. */
+.entry-screen {
+  --entry-speed: 1;
+  --entry-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.entry-slab {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation:
+    entry-slab-in calc(460ms * var(--entry-speed)) var(--entry-spring) calc((200ms + var(--i) * 90ms) * var(--entry-speed)) both,
+    entry-slab-wave calc(1800ms * var(--entry-speed)) var(--entry-spring) calc((840ms + var(--i) * 70ms) * var(--entry-speed)) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry-slab {
+    animation: fade-in 150ms ease-out calc(200ms * var(--entry-speed)) both;
+  }
+}
+
+/* "Automatyczny" before hydration: the arrival screen follows the device. */
+@media (prefers-color-scheme: dark) {
+  .entry-system {
+    background-color: #111111;
+    color: #ededed;
+  }
+}
+
+/* The content an arrival lands on, faded in over the arrival screen's place. */
+.entry-arrive {
+  animation: fade-in 150ms ease-out both;
 }
 
 @keyframes fade-in {
@@ -536,6 +738,71 @@ body {
   }
 }
 
+/* A scroller with no visible bar — the dashboard sidebar, which fades its
+   overflow out at the bottom instead. */
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Dashboard popovers, menus and tooltips (dub's slide-*-fade, read off its
+   Tailwind config): a 2px nudge away from the trigger with the fade, over
+   0.4s. --nudge-x / --nudge-y set the direction per side. */
+@keyframes nudge-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--nudge-x, 0px), var(--nudge-y, 2px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-nudge-in {
+  animation: nudge-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-nudge-in {
+    animation: none;
+  }
+}
+
+/* The dashboard onboarding's aurora band (dub's tailwind config): a slow
+   sideways drift, and a breath that stretches it a quarter taller. */
+@keyframes aurora-drift {
+  from {
+    translate: -6% 0;
+  }
+  to {
+    translate: 6% 0;
+  }
+}
+
+@keyframes aurora-breathe {
+  from {
+    scale: 1 1;
+  }
+  to {
+    scale: 1 1.25;
+  }
+}
+
+/* The onboarding's confidence meter: each bar grows up from its foot in
+   turn when its row is pointed at or chosen. */
+@keyframes bar-rise {
+  from {
+    transform: scaleY(0.15);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
 /* Synthetic click ripple used by the scripted hero demo */
 @keyframes demo-ripple {
   from {
@@ -678,6 +945,25 @@ body {
   animation-delay: var(--delay, 0ms);
 }
 
+/* A chat's "is typing" dots: each rises a step and brightens in turn. */
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.animate-typing-dot {
+  animation: typing-dot 1.2s ease-in-out infinite;
+  animation-delay: var(--delay, 0ms);
+}
+
 /* One confetti piece: out along its own vector, turning, then gone. */
 @keyframes confetti-burst {
   0% {
@@ -788,3 +1074,25 @@ body {
   background-size: 100% 1px;
 }
 
+
+/* iOS zooms the page into a field whose text is under 16px. The dashboard only: the public site and sign-in stay. */
+@media (pointer: coarse) {
+  html[data-dashboard] :is(input, textarea, select) {
+    font-size: 16px;
+  }
+}
+
+/* Dashboard › Ustawienia › Wygląd › Dostępność. A larger text size scales
+   every rem in the panel; "Ogranicz animacje" stills motion the way the
+   system's reduced-motion setting does. */
+html[data-dashboard-text="large"] {
+  font-size: 106.25%;
+}
+html[data-dashboard-motion="reduce"] *,
+html[data-dashboard-motion="reduce"] *::before,
+html[data-dashboard-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

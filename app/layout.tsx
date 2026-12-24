@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 },
   },
   /* The icon set lives in public/, rendered from public/brand/examax-logo-source.svg
-     (see public/brand/README.md), and is declared here once for every page.
+     (see README.md, "Brand assets"), and is declared here once for every page.
      Only the vector and the 192px PNG are offered as rel="icon": Google Search
      scales whichever it picks up to its own sizes, and a small file (it was
      using the 96px one) comes out soft. /favicon.ico (16–48px) stays at the
@@ -82,13 +82,13 @@ export const metadata: Metadata = {
      their cached copies. In-app imagery lives in public/brand/. */
   icons: {
     icon: [
-      { url: "/favicon.svg?v=20261008", type: "image/svg+xml" },
-      { url: "/web-app-manifest-192x192.png?v=20261008", type: "image/png", sizes: "192x192" },
+      { url: "/favicon.svg?v=20261206", type: "image/svg+xml" },
+      { url: "/web-app-manifest-192x192.png?v=20261206", type: "image/png", sizes: "192x192" },
     ],
-    apple: { url: "/apple-touch-icon.png?v=20261008", sizes: "180x180" },
+    apple: { url: "/apple-touch-icon.png?v=20261206", sizes: "180x180" },
   },
   appleWebApp: { title: "Examax" },
-  manifest: "/site.webmanifest?v=20261008",
+  manifest: "/site.webmanifest?v=20261206",
 };
 
 /* theme-color lives on the viewport export, not on metadata. */

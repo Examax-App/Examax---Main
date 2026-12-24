@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import { AccountPanel, type AccountSummary, type SignInMethod } from "@/components/account/AccountPanel";
 import { createClient } from "@/lib/supabase/server";
+import { AFTER_SIGN_IN } from "@/lib/auth/redirect";
+import { DASHBOARD_ENABLED } from "@/lib/dashboard/enabled";
 
 export const metadata: Metadata = {
   title: "Witaj w Examax",
@@ -17,6 +19,10 @@ export const metadata: Metadata = {
  * not just its signature), so a revoked session cannot see the page.
  */
 export default async function WelcomePage({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {
+  // Where the dashboard is on, a sign-in lands there (E4); a /welcome link (an older e-mail) forwards to its entry, which
+  // sends a pending account straight to the onboarding instead of through Start (A1).
+  // Temporary (307), never 308: browsers keep a 308, and /welcome must work again if the dashboard is switched off.
+  if (DASHBOARD_ENABLED) redirect(AFTER_SIGN_IN);
   const supabase = await createClient();
   const [
     {

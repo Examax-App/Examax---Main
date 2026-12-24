@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import {
   ChartColumn,
   Check,
-  Copy,
   Divide,
   FileText,
   Flame,
@@ -365,8 +364,7 @@ export function ReadinessDashboard() {
                   </div>
                 </div>
                 <span className="absolute bottom-1.5 right-1.5 flex items-center gap-1 rounded-[4px] bg-white px-1 py-0.5 text-[6px] text-steel">
-                  <Copy className="size-1.5" strokeWidth={2.5} />
-                  Udostępnij Postępy
+                  Twoje postępy
                 </span>
               </div>
             </div>

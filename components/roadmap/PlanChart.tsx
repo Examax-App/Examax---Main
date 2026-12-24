@@ -35,7 +35,7 @@ const TASKS = Array.from({ length: WEEKS }, (_, week) => {
 /** Widest first, as dub's clicks → leads → sales: every task, the lessons, the new topics. */
 const SERIES = [
   { key: "tasks", label: "Zadania CKE", values: TASKS, color: "#3b82f6", swatch: "text-blue-500/50" },
-  { key: "lessons", label: "Lekcje", values: LESSONS, color: "#7c3aed", swatch: "text-violet-600/50" },
+  { key: "lessons", label: "Teoria", values: LESSONS, color: "#7c3aed", swatch: "text-violet-600/50" },
   { key: "topics", label: "Tematy", values: TOPICS, color: "#16a34a", swatch: "text-green-500/50" },
 ] as const;
 

@@ -48,7 +48,7 @@ const TABS: Array<{ key: TabKey; label: string; value: number; spark: number[] }
   },
   {
     key: "lessons",
-    label: "Lekcje",
+    label: "Teoria",
     value: 38,
     // A week's running average, so a day without a lesson is a dip, not a cliff.
     spark: [1.1, 1.3, 1.2, 1.4, 1.3, 1.1, 1.4, 1.6, 1.5, 1.7, 1.6, 1.4, 1.7, 1.9, 1.8, 2, 1.9, 1.7, 2, 2.2, 2.1, 2.3, 2.2, 2.4],
@@ -221,7 +221,7 @@ function Rows({
       const key = `l${i}`;
       return (
         <tr key={i} className={rowClass(key)}>
-          <td className={CELL}>Lekcja</td>
+          <td className={CELL}>Teoria</td>
           <td className={CELL} style={{ minWidth: 180 }}>
             <SourceCell source={row.source} />
           </td>
@@ -320,12 +320,12 @@ function TopicDetails({ topic, now }: { topic: Topic; now: number }) {
 
         <div className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2">
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-ash bg-ash">
-            <Figure label="Quiz" hint="Od pierwszej lekcji do pierwszego quizu" value={topic.toQuiz}>
+            <Figure label="Quiz" hint="Od pierwszego wyjaśnienia do pierwszego quizu" value={topic.toQuiz}>
               <span aria-hidden className="absolute inset-y-0 right-0 z-10 my-auto -mr-2.5 flex size-5 items-center justify-center rounded-full border border-ash bg-canvas-muted text-charcoal">
                 <ArrowRight className="size-3" strokeWidth={2} />
               </span>
             </Figure>
-            <Figure label="Opanowanie" hint="Od pierwszej lekcji do opanowania tematu" value={topic.toMastery} className="pl-6" />
+            <Figure label="Opanowanie" hint="Od pierwszego wyjaśnienia do opanowania tematu" value={topic.toMastery} className="pl-6" />
           </div>
           <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-ash bg-ash">
             <Figure label="Wynik w temacie" hint="Ile tematu masz już opanowane" value={`${topic.mastery}%`} />

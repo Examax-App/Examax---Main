@@ -66,7 +66,6 @@ const EXAMS: FooterLink[] = [
 ];
 
 const RESOURCES: FooterLink[] = [
-  { label: "Dokumentacja", href: "/docs" },
   { label: "Centrum pomocy", href: "/contact" },
   { label: "Aktualności", href: "/updates" },
   { label: "Cennik", href: "/pricing" },
@@ -80,15 +79,11 @@ const TOOLS: FooterLink[] = [
   { label: "Symulacja egzaminu", href: "/simulation" },
 ];
 
-/* NOT BUILT YET — /reviews, /tutors and /careers have no page behind them, so their links land on the 404
-   until each one is written. */
+/* /docs, /reviews, /tutors and /careers have no page yet: their links come back with them (23 Dec 2026). */
 const COMPANY: FooterLink[] = [
   { label: "O nas", href: "/about" },
   { label: "Kontakt", href: "/contact" },
-  { label: "Opinie", href: "/reviews" },
   { label: "Dla szkół", href: "/enterprise" },
-  { label: "Dla korepetytorów", href: "/tutors" },
-  { label: "Kariera", href: "/careers" },
   { label: "Prywatność", href: "/legal/privacy" },
 ];
 
@@ -317,7 +312,7 @@ export function Footer() {
               <span className="absolute inset-0 m-auto size-2 animate-ping rounded-full bg-vivid-green/40 group-hover:animate-none motion-reduce:animate-none" />
               <span className="absolute inset-0 z-10 m-auto size-2 rounded-full bg-vivid-green" />
             </span>
-            <span className="text-[12px] font-medium leading-none text-steel">Wszystkie systemy działają</span>
+            <span className="text-[12px] font-medium leading-none text-steel">Napisz do nas</span>
           </Link>
 
           <p className="text-[12px] text-fog sm:text-right">© 2026 Examax</p>

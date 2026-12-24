@@ -15,7 +15,7 @@ export function FilmSection() {
         icon={PlayCircle}
         eyebrow="Zobacz w akcji"
         title="Od pierwszej wiadomości do arkusza"
-        sub="Tworzysz agenta, ustalasz rutynę, uczysz się krok po kroku i sprawdzasz się na pełnej maturze."
+        sub="Tworzysz agenta, uczysz się krok po kroku i sprawdzasz się na pełnej maturze."
       />
       <div className="mt-12 px-4 sm:mt-14 sm:px-10">
         <AgentFilm />

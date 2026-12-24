@@ -1,20 +1,16 @@
 import Link from "@/components/ui/Link";
-import type { LegalSection } from "@/components/legal/LegalDocument";
+import { LegalTable, type LegalSection } from "@/components/legal/LegalDocument";
+import { Mail, Owner } from "@/components/legal/owner";
 
 /*
  * The privacy policy at /legal/privacy, in the owner's own words (supplied
- * 2026-10-07, replaced in full 2026-10-08). LegalDocument numbers the
- * sections, so titles carry no numbers. Every section's `id` is its anchor:
- * keep ids stable once the page is public.
+ * 2026-12-22, `Claude outputs/`), on the same LegalDocument as the other legal
+ * pages. LegalDocument numbers the sections, so titles carry no numbers. Every
+ * section's `id` is its anchor: keep ids stable once the page is public.
  */
 
-/** Where every privacy question goes. */
-const PRIVACY_EMAIL = "pomoc@examax.app";
-
-/** The date the policy last changed — bump it with every edit below. */
-export const PRIVACY_UPDATED = "2026-10-08";
-
-const Mail = () => <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>;
+/** The date the document last changed — bump it with every edit below. */
+export const PRIVACY_UPDATED = "2026-12-22";
 
 export const PRIVACY_SECTIONS: LegalSection[] = [
   {
@@ -30,21 +26,51 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ),
   },
   {
+    id: "dlaczego-zbieramy",
+    title: "Dlaczego zbieramy dane",
+    body: (
+      <>
+        <p>Zbieramy dane tylko po to, aby Examax mógł działać i pomagać w nauce. Potrzebujemy ich, aby:</p>
+        <ul>
+          <li>założyć konto i pozwolić bezpiecznie się na nie zalogować,</li>
+          <li>zapisywać postępy, dzięki czemu można wrócić do nauki w dowolnym momencie i na innym urządzeniu,</li>
+          <li>dopasować naukę do wybranego egzaminu, poziomu, przedmiotów i terminu,</li>
+          <li>pokazywać wyniki, przypominać zadania sprawiające trudność i planować dalszą naukę,</li>
+          <li>zapewnić działanie funkcji sztucznej inteligencji,</li>
+          <li>obsłużyć płatne plany i wymagane prawem rozliczenia,</li>
+          <li>odpowiadać na wiadomości oraz chronić platformę przed nadużyciami.</li>
+        </ul>
+        <p>Nie sprzedajemy danych i nie wykorzystujemy ich do reklam.</p>
+      </>
+    ),
+  },
+  {
     id: "administrator-danych",
     title: "Administrator danych",
     body: (
       <>
         <p>Administratorem danych osobowych użytkowników jest:</p>
-        <p>
-          Examax
-          <br />
-          Polska
-        </p>
+        <Owner />
         <p>Kontakt w sprawach dotyczących prywatności oraz danych osobowych:</p>
         <p>
           <Mail />
         </p>
         <p>Użytkownik może skontaktować się z nami w sprawach dotyczących korzystania z platformy, swoich danych oraz realizacji praw wynikających z obowiązujących przepisów.</p>
+      </>
+    ),
+  },
+  {
+    id: "wiek-uzytkownikow",
+    title: "Wiek użytkowników i zgoda rodzica",
+    body: (
+      <>
+        <p>Z Examax korzystają głównie uczniowie, dlatego szczególnie dbamy o dane osób niepełnoletnich.</p>
+        <ul>
+          <li>Konto mogą założyć osoby, które ukończyły 13 lat.</li>
+          <li>Osoba niepełnoletnia korzysta z Examax za wiedzą i zgodą rodzica lub opiekuna.</li>
+          <li>Jeżeli użytkownik nie ukończył 16 lat, zgodę na funkcje opcjonalne (np. powiadomienia push, udostępnienie wyników nauki funkcjom AI) wyraża lub zatwierdza rodzic albo opiekun.</li>
+          <li>Rodzic lub opiekun może w imieniu dziecka poprosić o dostęp do danych, ich poprawienie lub usunięcie konta.</li>
+        </ul>
       </>
     ),
   },
@@ -65,7 +91,27 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
           <li>informacje dotyczące bezpieczeństwa konta.</li>
         </ul>
         <p>Jeżeli użytkownik korzysta z logowania za pomocą zewnętrznej metody uwierzytelniania, możemy otrzymać podstawowe informacje wymagane do utworzenia i zabezpieczenia konta.</p>
-        <p>Nie pobieramy informacji, które nie są potrzebne do działania konta.</p>
+        <p>Nie prosimy o datę urodzenia, nazwę szkoły, numer telefonu ani adres domowy.</p>
+        <p>
+          <strong>Dane profilu i nauki</strong>
+        </p>
+        <ul>
+          <li>imię, a jeśli użytkownik je doda, także nazwisko i zdjęcie,</li>
+          <li>wiek podany przy konfiguracji, który służy do zaproponowania egzaminu,</li>
+          <li>wybrany egzamin, poziom, przedmioty, termin, tempo nauki i samoocena,</li>
+          <li>informacja, czy użytkownik jest uczniem czy absolwentem, oraz skąd dowiedział się o Examax,</li>
+          <li>rozwiązane zadania, odpowiedzi, teksty, punkty, czas nauki, notatki i zapisane zadania.</li>
+        </ul>
+        <p>
+          <strong>Pozostałe dane</strong>
+        </p>
+        <ul>
+          <li>rozmowy z funkcjami AI i zapamiętane przez nie informacje o sposobie nauki,</li>
+          <li>ustawienia, wybory dotyczące powiadomień i udzielone zgody,</li>
+          <li>treść wiadomości z formularza kontaktowego wraz z załącznikiem,</li>
+          <li>podstawowe dane techniczne, takie jak adres IP i rodzaj przeglądarki.</li>
+        </ul>
+        <p>Podanie danych jest dobrowolne, ale bez adresu e-mail nie można założyć konta, a bez części danych niektóre funkcje nie zadziałają. Prosimy nie wpisywać w czacie, notatkach ani wypracowaniach informacji o zdrowiu i innych wrażliwych danych.</p>
       </>
     ),
   },
@@ -86,6 +132,18 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
           <li>ulepszania działania oraz jakości usług.</li>
         </ul>
         <p>Examax nie wykorzystuje danych użytkowników w celu sprzedaży ich innym podmiotom.</p>
+        <p>
+          <strong>Podstawy prawne</strong>
+        </p>
+        <LegalTable
+          head={["Cel", "Podstawa prawna"]}
+          rows={[
+            ["Prowadzenie konta, nauka, zapisywanie postępów i funkcje AI", "Wykonanie umowy"],
+            ["Płatności i księgowość", "Wykonanie umowy i obowiązki prawne"],
+            ["Bezpieczeństwo, zapobieganie nadużyciom, odpowiadanie na wiadomości, informowanie o nowościach w Examax, ulepszanie usług i obrona przed roszczeniami", "Nasz prawnie uzasadniony interes"],
+            ["Funkcje opcjonalne (powiadomienia push, udostępnienie wyników nauki funkcjom AI)", "Zgoda, którą można w każdej chwili cofnąć"],
+          ]}
+        />
       </>
     ),
   },
@@ -141,8 +199,15 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
           <li>historia rozmów związana z korzystaniem z funkcji AI.</li>
         </ul>
         <p>Dane te są wykorzystywane w celu zapewnienia działania funkcji AI oraz umożliwienia użytkownikowi dostępu do swojej historii.</p>
-        <p>Rozmowy użytkownika nie są publiczne i są dostępne wyłącznie dla użytkownika posiadającego dostęp do swojego konta.</p>
+        <p>Rozmowy użytkownika nie są publiczne. Widzi je użytkownik na swoim koncie, a upoważniona osoba po naszej stronie może uzyskać do nich dostęp tylko wtedy, gdy wymaga tego pomoc, bezpieczeństwo lub prawo.</p>
         <p>Examax nie wykorzystuje prywatnych rozmów użytkowników do celów reklamowych.</p>
+        <p>
+          <strong>Jak to działa</strong>
+        </p>
+        <p>Aby przygotować odpowiedź, przekazujemy zewnętrznym dostawcom modelu AI wiadomość użytkownika, wcześniejszy fragment rozmowy oraz potrzebny kontekst nauki, np. wybrany egzamin lub treść zadania. Nie dołączamy imienia, nazwiska, adresu e-mail ani zdjęcia. To, co użytkownik sam napisze, jest przekazywane w tej formie.</p>
+        <p>Wymagamy od dostawców, aby nie przechowywali treści rozmów i nie trenowali na nich modeli.</p>
+        <p>Wyniki nauki przekazujemy funkcjom AI dopiero po zgodzie użytkownika. W wybranych planach asystent może zapamiętywać krótkie informacje o sposobie nauki. Można je przejrzeć, usunąć lub wyłączyć, podobnie jak historię rozmów.</p>
+        <p>Sztuczna inteligencja może się mylić. Nie podejmuje decyzji, które wywołują skutki prawne.</p>
       </>
     ),
   },
@@ -162,6 +227,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
           <li>informacje potrzebne do obsługi konta oraz płatności.</li>
         </ul>
         <p>Informacje dotyczące płatności są wykorzystywane wyłącznie w celu zapewnienia prawidłowego działania zakupionych usług.</p>
+        <p>Płatności obsługuje zewnętrzny operator. Dane karty podaje się bezpośrednio u niego. Operator może poprosić o adres rozliczeniowy i przechowuje dokumentację płatności zgodnie z własnymi zasadami.</p>
       </>
     ),
   },
@@ -185,6 +251,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
           <li>ważnych ogłoszeń.</li>
         </ul>
         <p>Użytkownik może zarządzać preferencjami dotyczącymi komunikacji w ustawieniach konta.</p>
+        <p>Wiadomości o nowościach są domyślnie włączone. Można z nich zrezygnować w każdej chwili w ustawieniach lub przez link w wiadomości. Przypomnienia o nauce użytkownik włącza i ustawia sam.</p>
       </>
     ),
   },
@@ -201,9 +268,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
           <li>analizowania ogólnego sposobu korzystania z usług.</li>
         </ul>
         <p>Examax nie wykorzystuje obecnie narzędzi reklamowych służących do tworzenia profili użytkowników na potrzeby reklam.</p>
-        <p>
-          Więcej informacji znajduje się w <Link href="/legal/cookies">Polityce Cookies</Link>.
-        </p>
+        <p>Więcej informacji znajduje się w <Link href="/legal/cookies">Polityce Cookies</Link>.</p>
       </>
     ),
   },
@@ -222,6 +287,19 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
           <li>obsługi użytkowników.</li>
         </ul>
         <p>Dane mogą zostać przekazane również wtedy, gdy wymagają tego obowiązujące przepisy prawa.</p>
+        <p>
+          <strong>Komu przekazujemy dane</strong>
+        </p>
+        <ul>
+          <li>dostawcom hostingu, bazy danych i analityki,</li>
+          <li>operatorowi płatności,</li>
+          <li>dostawcom wysyłki e-maili i powiadomień,</li>
+          <li>dostawcom ochrony przed botami,</li>
+          <li>dostawcom sztucznej inteligencji,</li>
+          <li>dostawcom logowania, jeżeli użytkownik z nich korzysta,</li>
+          <li>doradcom (np. księgowym i prawnikom), gdy jest to potrzebne.</li>
+        </ul>
+        <p>Część tych firm działa poza Europejskim Obszarem Gospodarczym, między innymi w USA. Dane są wtedy chronione na podstawie mechanizmów przewidzianych w RODO. Szczegółowe informacje udostępniamy na życzenie.</p>
       </>
     ),
   },
@@ -249,6 +327,17 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       <>
         <p>Dane użytkownika są przechowywane tak długo, jak długo konto pozostaje aktywne lub do momentu zgłoszenia żądania usunięcia danych.</p>
         <p>Niektóre informacje mogą być przechowywane dłużej, jeżeli wymagają tego przepisy prawa lub uzasadnione cele, takie jak bezpieczeństwo, zapobieganie nadużyciom lub prowadzenie wymaganej dokumentacji.</p>
+        <LegalTable
+          head={["Dane", "Jak długo"]}
+          rows={[
+            ["Dane konta, profilu i nauki", "Do usunięcia konta"],
+            ["Rozmowy z AI i zapamiętane informacje", "Do ich usunięcia lub usunięcia konta"],
+            ["Historia aktywności i powiadomień", "180 dni"],
+            ["Wiadomości kontaktowe", "Do 12 miesięcy po zakończeniu sprawy"],
+            ["Dokumenty rozliczeniowe", "Przez czas wymagany przepisami, co do zasady 5 lat"],
+            ["Dane techniczne i kopie zapasowe", "Tak długo, jak wymaga tego bezpieczeństwo platformy"],
+          ]}
+        />
       </>
     ),
   },
@@ -266,6 +355,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
           <li>zapisane dane użytkownika.</li>
         </ul>
         <p>Niektóre informacje mogą zostać zachowane wyłącznie w formie wymaganej przez prawo lub jako anonimowe dane statystyczne, które nie pozwalają na identyfikację użytkownika.</p>
+        <p>Konto można usunąć samodzielnie w ustawieniach, potwierdzając adres e-mail. Usunięcia nie można cofnąć. Jeżeli działa subskrypcja, która miałaby się odnowić, należy ją najpierw anulować.</p>
       </>
     ),
   },
@@ -287,6 +377,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
         <p>
           <Mail />
         </p>
+        <p>Użytkownik ma również prawo do ograniczenia przetwarzania, przenoszenia danych i cofnięcia zgody. Odpowiadamy w ciągu miesiąca; w złożonych sprawach termin może się wydłużyć o dwa miesiące, o czym poinformujemy. Można też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych, ul. Stanisława Moniuszki 1A, 00-014 Warszawa.</p>
       </>
     ),
   },

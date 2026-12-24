@@ -43,7 +43,10 @@ export function Tooltip({
     const width = bubble.offsetWidth;
     const centre = anchor.left + anchor.width / 2;
     const left = Math.min(Math.max(centre - width / 2, EDGE), window.innerWidth - width - EDGE);
-    setPosition({ left, top: anchor.top - SIDE_OFFSET - bubble.offsetHeight });
+    // Above by default; a trigger near the top of the viewport (a dashboard
+    // page title) has no room there, so the bubble flips below it instead.
+    const above = anchor.top - SIDE_OFFSET - bubble.offsetHeight;
+    setPosition({ left, top: above >= EDGE ? above : anchor.bottom + SIDE_OFFSET });
   }, []);
 
   // Measure once the bubble exists, then follow the trigger while open. A

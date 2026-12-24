@@ -329,14 +329,14 @@ function StepBuilderMini({ className }: { className: string }) {
               Funkcja liniowa: od wykresu do zadań maturalnych
             </p>
             <p className="mt-1 text-[13px] leading-snug text-fog">
-              Lekcja, quiz i powtórka — około 45 minut.
+              Teoria, quiz i powtórka — około 45 minut.
             </p>
           </div>
         </div>
 
         <div className="mt-4 flex gap-2 border-t border-ash px-[18px] py-4 font-medium">
           {[
-            { icon: BookOpen, label: "Lekcja" },
+            { icon: BookOpen, label: "Teoria" },
             { icon: PencilLine, label: "Quiz" },
             { icon: RefreshCcw, label: "Powtórka" },
             { icon: CalendarCheck, label: "Termin" },

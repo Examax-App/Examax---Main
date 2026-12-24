@@ -13,12 +13,10 @@ import {
   ListChecks,
   RefreshCcw,
   ScanSearch,
-  Share2,
   Sparkles,
   Target,
   TrendingUp,
   Trophy,
-  Users,
   Zap,
 } from "lucide-react";
 import { TopicBand, type BandSet } from "@/components/roadmap/TopicBand";
@@ -57,9 +55,9 @@ const SETS: BandSet[] = [
       { name: "Sesje", subject: { icon: CalendarDays, accent: "lavender" } },
       { name: "Przypomnienia", subject: { icon: Bell, accent: "yellow" } },
       { name: "Raport tygodnia", subject: { icon: FileText, accent: "sapphire" } },
-      { name: "Udostępnianie", subject: { icon: Share2, accent: "green" } },
       { name: "Postęp dnia", subject: { icon: Sparkles, accent: "tangerine" } },
-      { name: "Dla rodzica", subject: { icon: Users, accent: "lavender" } },
+      { name: "Zadania", subject: { icon: ListChecks, accent: "green" } },
+      { name: "Historia", subject: { icon: Layers, accent: "lavender" } },
     ],
   },
 ];

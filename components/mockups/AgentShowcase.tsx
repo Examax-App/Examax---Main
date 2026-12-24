@@ -191,7 +191,7 @@ const AGENTS: Agent[] = [
     prompt: "Przejrzyjcie razem mój ostatni arkusz.",
     reply: [
       { kind: "text", text: "Trzy błędy rachunkowe, wszystkie przy nawiasach. Zaznaczyłem je.", from: "checker" },
-      { kind: "text", text: "Dołożę krótką lekcję o mnożeniu nawiasów — 10 minut.", from: "tutor" },
+      { kind: "text", text: "Dołożę krótkie wyjaśnienie o mnożeniu nawiasów — 10 minut.", from: "tutor" },
       { kind: "text", text: "Wstawiłem ją do planu na jutro, przed nowym arkuszem.", from: "planner" },
     ],
     replyPreview: "Wstawiłem ją do planu na jutro.",

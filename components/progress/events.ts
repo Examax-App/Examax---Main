@@ -72,7 +72,7 @@ export const TOPICS: Record<string, Topic> = {
     activity: [
       { icon: Target, label: "Temat opanowany", detail: "92%", ago: 3 },
       { icon: ListChecks, label: "Quiz tematyczny", detail: "9/10 pkt", ago: 4 },
-      { icon: BookOpen, label: "Lekcja ukończona", detail: "Postać kanoniczna", ago: 3 * DAY + 95 },
+      { icon: BookOpen, label: "Temat przerobiony", detail: "Postać kanoniczna", ago: 3 * DAY + 95 },
       { icon: PencilLine, label: "Pierwsze zadanie", detail: "Matura 2023 · zad. 12", ago: 12 * DAY + 210 },
     ],
   },
@@ -86,7 +86,7 @@ export const TOPICS: Record<string, Topic> = {
     mastery: 88,
     activity: [
       { icon: FileCheck, label: "Zadanie otwarte", detail: "3/4 pkt", ago: 8 },
-      { icon: BookOpen, label: "Lekcja ukończona", detail: "Ciąg geometryczny", ago: 2 * DAY + 40 },
+      { icon: BookOpen, label: "Temat przerobiony", detail: "Ciąg geometryczny", ago: 2 * DAY + 40 },
       { icon: ListChecks, label: "Quiz tematyczny", detail: "7/10 pkt", ago: 6 * DAY + 130 },
       { icon: PencilLine, label: "Pierwsze zadanie", detail: "Matura 2022 · zad. 9", ago: 9 * DAY + 75 },
     ],
@@ -101,7 +101,7 @@ export const TOPICS: Record<string, Topic> = {
     mastery: 81,
     activity: [
       { icon: ListChecks, label: "Quiz tematyczny", detail: "8/10 pkt", ago: 12 },
-      { icon: BookOpen, label: "Lekcja ukończona", detail: "Dziady cz. III", ago: 4 * DAY + 60 },
+      { icon: BookOpen, label: "Temat przerobiony", detail: "Dziady cz. III", ago: 4 * DAY + 60 },
       { icon: PencilLine, label: "Pierwsze zadanie", detail: "Matura 2024 · zad. 3", ago: 16 * DAY + 20 },
     ],
   },
@@ -116,7 +116,7 @@ export const TOPICS: Record<string, Topic> = {
     activity: [
       { icon: FileCheck, label: "Zadanie zamknięte", detail: "1/1 pkt", ago: 15 },
       { icon: Target, label: "Temat opanowany", detail: "95%", ago: DAY + 300 },
-      { icon: BookOpen, label: "Lekcja ukończona", detail: "Past Perfect", ago: 3 * DAY + 15 },
+      { icon: BookOpen, label: "Temat przerobiony", detail: "Past Perfect", ago: 3 * DAY + 15 },
       { icon: PencilLine, label: "Pierwsze zadanie", detail: "Matura 2023 · zad. 6", ago: 6 * DAY + 180 },
     ],
   },
@@ -131,7 +131,7 @@ export const TOPICS: Record<string, Topic> = {
     activity: [
       { icon: Zap, label: "Wyjaśnienie błędu", detail: "Korepetytor AI", ago: 18 },
       { icon: FileCheck, label: "Zadanie otwarte", detail: "2/4 pkt", ago: 19 },
-      { icon: BookOpen, label: "Lekcja ukończona", detail: "Wzory redukcyjne", ago: DAY + 85 },
+      { icon: BookOpen, label: "Temat przerobiony", detail: "Wzory redukcyjne", ago: DAY + 85 },
       { icon: PencilLine, label: "Pierwsze zadanie", detail: "Matura 2024 · zad. 14", ago: 5 * DAY + 50 },
     ],
   },
@@ -159,7 +159,7 @@ export const TOPICS: Record<string, Topic> = {
     mastery: 90,
     activity: [
       { icon: FileCheck, label: "Zadanie zamknięte", detail: "4/5 pkt", ago: 27 },
-      { icon: BookOpen, label: "Lekcja ukończona", detail: "True / False / No info", ago: 3 * DAY + 70 },
+      { icon: BookOpen, label: "Temat przerobiony", detail: "True / False / No info", ago: 3 * DAY + 70 },
       { icon: PencilLine, label: "Pierwsze zadanie", detail: "Matura 2024 · zad. 4", ago: 10 * DAY + 45 },
     ],
   },
@@ -173,7 +173,7 @@ export const TOPICS: Record<string, Topic> = {
     mastery: 58,
     activity: [
       { icon: FileCheck, label: "Zadanie otwarte", detail: "1/3 pkt", ago: 31 },
-      { icon: BookOpen, label: "Lekcja ukończona", detail: "Twierdzenie Talesa", ago: 2 * DAY + 110 },
+      { icon: BookOpen, label: "Temat przerobiony", detail: "Twierdzenie Talesa", ago: 2 * DAY + 110 },
       { icon: PencilLine, label: "Pierwsze zadanie", detail: "Matura 2023 · zad. 15", ago: 4 * DAY + 30 },
     ],
   },
@@ -187,7 +187,7 @@ export const TOPICS: Record<string, Topic> = {
     mastery: 71,
     activity: [
       { icon: Zap, label: "Ocena wypracowania", detail: "28/35 pkt", ago: 36 },
-      { icon: BookOpen, label: "Lekcja ukończona", detail: "Teza i argumenty", ago: 3 * DAY + 25 },
+      { icon: BookOpen, label: "Temat przerobiony", detail: "Teza i argumenty", ago: 3 * DAY + 25 },
       { icon: PencilLine, label: "Pierwsze zadanie", detail: "Matura 2022 · wypracowanie", ago: 14 * DAY + 60 },
     ],
   },

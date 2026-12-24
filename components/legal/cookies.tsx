@@ -1,19 +1,15 @@
-import type { LegalSection } from "@/components/legal/LegalDocument";
+import { LegalTable, type LegalSection } from "@/components/legal/LegalDocument";
+import { Mail } from "@/components/legal/owner";
 
 /*
- * The cookie policy (Polityka Cookies) at /legal/cookies, in the owner's own
- * words (supplied 2026-10-08), on the same LegalDocument as the privacy
- * policy. LegalDocument numbers the sections, so titles carry no numbers.
- * Every section's `id` is its anchor: keep ids stable once the page is public.
+ * The cookie policy (Polityka Cookies) at /legal/cookies, in the owner's own words (supplied
+ * 2026-12-22, `Claude outputs/`), on the same LegalDocument as the other legal
+ * pages. LegalDocument numbers the sections, so titles carry no numbers. Every
+ * section's `id` is its anchor: keep ids stable once the page is public.
  */
 
-/** Where every question about cookies goes. */
-const COOKIES_EMAIL = "pomoc@examax.app";
-
-/** The date the policy last changed — bump it with every edit below. */
-export const COOKIES_UPDATED = "2026-10-08";
-
-const Mail = () => <a href={`mailto:${COOKIES_EMAIL}`}>{COOKIES_EMAIL}</a>;
+/** The date the document last changed — bump it with every edit below. */
+export const COOKIES_UPDATED = "2026-12-22";
 
 export const COOKIES_SECTIONS: LegalSection[] = [
   {
@@ -24,6 +20,21 @@ export const COOKIES_SECTIONS: LegalSection[] = [
         <p>Niniejsza Polityka Cookies opisuje zasady wykorzystywania plików cookies oraz podobnych technologii podczas korzystania z platformy Examax.</p>
         <p>Celem stosowania tych technologii jest zapewnienie prawidłowego działania platformy, poprawa jakości usług oraz analiza sposobu korzystania z serwisu.</p>
         <p>Korzystając z Examax, użytkownik może korzystać z technologii wspierających działanie platformy zgodnie z zasadami opisanymi w niniejszym dokumencie.</p>
+      </>
+    ),
+  },
+  {
+    id: "dlaczego-cookies",
+    title: "Dlaczego zapisujemy informacje w przeglądarce",
+    body: (
+      <>
+        <p>Robimy to po to, aby:</p>
+        <ul>
+          <li>użytkownik pozostał bezpiecznie zalogowany,</li>
+          <li>platforma pamiętała wybrane ustawienia,</li>
+          <li>nauka działała sprawnie i nie ginęły rozpoczęte zadania,</li>
+          <li>chronić konta przed botami i nadużyciami.</li>
+        </ul>
       </>
     ),
   },
@@ -40,6 +51,7 @@ export const COOKIES_SECTIONS: LegalSection[] = [
           <li>poprawę wydajności usług,</li>
           <li>analizowanie sposobu korzystania z platformy.</li>
         </ul>
+        <p>Podobnie działa pamięć przeglądarki, w której można zapisać większą ilość informacji. W tym dokumencie obie technologie opisujemy łącznie.</p>
       </>
     ),
   },
@@ -56,6 +68,20 @@ export const COOKIES_SECTIONS: LegalSection[] = [
           <li>analizowania ogólnej wydajności serwisu,</li>
           <li>wykrywania problemów technicznych.</li>
         </ul>
+        <LegalTable
+          head={["Rodzaj", "Do czego służą i jak długo działają"]}
+          rows={[
+            ["Logowanie i bezpieczeństwo", "Utrzymują zalogowanie i zabezpieczają logowanie oraz rejestrację. Działają najdłużej do 400 dni i są usuwane po wylogowaniu."],
+            ["Ustawienia", "Zapamiętują np. jasny lub ciemny wygląd, przez okres do roku lub do wyczyszczenia przeglądarki."],
+            ["Działanie aplikacji", "Kopia postępów, szkice, pobrane zadania i podobne informacje przyspieszają naukę. Pozostają do zamknięcia karty, wylogowania lub wyczyszczenia przeglądarki."],
+          ]}
+        />
+        <p>Na wspólnym urządzeniu warto się wylogować.</p>
+        <p>
+          <strong>Usługi innych firm</strong>
+        </p>
+        <p>Przy logowaniu i rejestracji działa ochrona przed botami firmy Cloudflare. Strony operatora płatności oraz logowania Google i Microsoft stosują własne zasady dotyczące cookies.</p>
+        <p>Technologie potrzebne do świadczenia usługi nie wymagają osobnej zgody.</p>
       </>
     ),
   },
@@ -73,6 +99,7 @@ export const COOKIES_SECTIONS: LegalSection[] = [
           <li>zapewniać lepsze doświadczenie użytkowników.</li>
         </ul>
         <p>Dane analityczne są wykorzystywane w celu poprawy działania usługi, a nie do tworzenia profili reklamowych użytkowników.</p>
+        <p>Nasze narzędzie analityczne nie używa plików cookies.</p>
       </>
     ),
   },

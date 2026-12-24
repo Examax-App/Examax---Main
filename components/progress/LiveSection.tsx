@@ -16,7 +16,7 @@ export function LiveSection() {
         icon={Flag}
         eyebrow="Historia nauki"
         title="Widzisz to na bieżąco"
-        sub="Każda odpowiedź, lekcja i quiz z wynikiem i godziną. Kliknij temat, żeby zobaczyć całą jego historię."
+        sub="Każda odpowiedź, quiz i arkusz z wynikiem i godziną. Kliknij temat, żeby zobaczyć całą jego historię."
       />
       <EventStream />
       <div className="grid grid-cols-1 divide-ash border-t border-ash max-md:divide-y md:grid-cols-2 md:divide-x">

@@ -6,7 +6,14 @@
  */
 const UNBUILT_ROUTES = new Set(["/docs", "/help", "/reviews", "/tutors", "/careers"]);
 
-/** `prefetch` for a Link: off for an unbuilt page, Next's default otherwise. */
+/**
+ * Route handlers a link may point at (A1, 7 Dec 2026): /dashboard/enter decides where a signed-in visitor goes and counts
+ * each visit against a loop, so a prefetch must never call it. A click is a plain full request.
+ */
+const HANDLER_ROUTES = new Set(["/dashboard/enter"]);
+
+/** `prefetch` for a Link: off for an unbuilt page or a route handler, Next's default otherwise. */
 export function prefetchFor(href: string): false | undefined {
-  return UNBUILT_ROUTES.has(href.split(/[?#]/)[0]) ? false : undefined;
+  const path = href.split(/[?#]/)[0];
+  return UNBUILT_ROUTES.has(path) || HANDLER_ROUTES.has(path) ? false : undefined;
 }

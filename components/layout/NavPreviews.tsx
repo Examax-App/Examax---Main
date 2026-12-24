@@ -105,9 +105,9 @@ export function TrainingPreview() {
 /* ------------------------------------------------------------------------ */
 
 const CHAPTERS: Array<{ title: string; state: string; status: IconComponent; badge: string; done: boolean }> = [
-  { title: "Liczby rzeczywiste", state: "Rozdział ukończony", status: Check, badge: "8/8 lekcji", done: true },
-  { title: "Potęgi i pierwiastki", state: "Rozdział ukończony", status: Check, badge: "6/6 lekcji", done: true },
-  { title: "Równania", state: "W trakcie", status: CircleDashed, badge: "3/7 lekcji", done: false },
+  { title: "Liczby rzeczywiste", state: "Rozdział ukończony", status: Check, badge: "8/8 tematów", done: true },
+  { title: "Potęgi i pierwiastki", state: "Rozdział ukończony", status: Check, badge: "6/6 tematów", done: true },
+  { title: "Równania", state: "W trakcie", status: CircleDashed, badge: "3/7 tematów", done: false },
 ];
 
 export function RoadmapPreview() {

@@ -178,7 +178,7 @@ export function PlanWizard() {
             !result && "scale-125 opacity-0",
           )}
         >
-          Plan gotowy · 31 tygodni
+          Roadmapa gotowa
           <CircleCheck className="size-4 shrink-0 fill-green-500 text-white" strokeWidth={2.25} />
         </div>
         <div className={cn("px-2.5 py-2 text-fog transition-[transform,opacity]", result && "scale-50 opacity-0")}>

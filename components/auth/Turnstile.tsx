@@ -168,9 +168,11 @@ export function Turnstile({
       const id = window.turnstile.render(container.current, {
         sitekey: SITE_KEY,
         action,
-        theme: "light",
-        // Visible: the normal 300 × 65 widget, which keeps its size at any zoom.
-        size: visible ? "normal" : "flexible",
+        // Dark inside the dashboard's dark theme (DashboardShell sets the attribute on <html>); the auth pages stay
+        // light. Read once, when the widget is drawn: a theme switched while it is mounted keeps the widget as drawn.
+        theme: document.documentElement.dataset.dashboardTheme === "dark" ? "dark" : "light",
+        // Cloudflare's normal 300 × 65 widget in both forms, which keeps its size at any zoom.
+        size: "normal",
         language: "pl",
         appearance: visible ? "always" : "interaction-only",
         execution: visible ? "render" : "execute",
@@ -285,12 +287,15 @@ export function Turnstile({
   }
 
   // Out of the form's flow (so its gap stays even) until Cloudflare asks for a
-  // click; then its checkbox takes its place in the form, and leaves once passed.
+  // click; then its checkbox takes its place in the form, in the visible
+  // widget's frame, and leaves once passed. The container itself never
+  // remounts, so the rendered widget stays attached.
   return (
     <div
-      ref={container}
       aria-hidden={interactive ? undefined : true}
-      className={cn("w-full", !interactive && "pointer-events-none absolute left-0 top-0 h-0 overflow-hidden opacity-0")}
-    />
+      className={cn(interactive ? "relative mx-auto h-[65px] w-[300px] max-w-full overflow-hidden rounded-md border border-ash bg-canvas-muted" : "pointer-events-none absolute left-0 top-0 h-0 w-[300px] overflow-hidden opacity-0")}
+    >
+      <div ref={container} className="relative -m-px" />
+    </div>
   );
 }

@@ -63,7 +63,7 @@ export function ProgressHero() {
             className="animate-slide-up-fade mt-5 text-pretty text-base text-steel sm:text-xl"
             style={{ "--offset": "10px", "--delay": "200ms" } as React.CSSProperties}
           >
-            Zadania, quizy, lekcje i&nbsp;arkusze tworzą historię Twojej nauki. Widzisz swoje mocne strony, tematy do poprawy i&nbsp;kolejny krok przygotowań.
+            Zadania, quizy i&nbsp;arkusze tworzą historię Twojej nauki. Widzisz swoje mocne strony, tematy do poprawy i&nbsp;kolejny krok przygotowań.
           </p>
         </div>
         <div

@@ -16,7 +16,7 @@ import { breadcrumbStructuredData, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Postępy w nauce i słabe tematy do egzaminu",
   description:
-    "Raport postępów temat po temacie: opanowanie, skuteczność i najsłabsze działy przed maturą lub egzaminem ósmoklasisty. Rodzic widzi postępy w planie Max.",
+    "Każde zadanie, quiz i arkusz trafia do statystyk od razu — opanowanie tematów, skuteczność, seria nauki i gotowość do egzaminu CKE w jednym miejscu.",
   keywords: [
     "postępy w nauce",
     "słabe tematy z matematyki",

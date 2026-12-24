@@ -111,7 +111,7 @@ const FEED: Activity[] = [
   { city: "wroclaw", icon: ListChecks, accent: "green", action: "Quiz diagnostyczny", stat: { label: "Tematy", value: "24" } },
   { city: "lublin", icon: RefreshCcw, accent: "blue", action: "Powtórka zrobiona", stat: { label: "Seria", value: "12 dni" } },
   { city: "poznan", icon: CalendarClock, accent: "lavender", action: "Plan przeliczony", stat: { label: "Do egzaminu", value: "30 tyg." } },
-  { city: "bialystok", icon: BookOpen, accent: "blue", action: "Lekcja ukończona", stat: { label: "Temat", value: "Lektury" } },
+  { city: "bialystok", icon: BookOpen, accent: "blue", action: "Temat przerobiony", stat: { label: "Temat", value: "Lektury" } },
   { city: "katowice", icon: PencilLine, accent: "green", action: "Nowy zestaw zadań", stat: { label: "Temat", value: "Logarytmy" } },
   { city: "szczecin", icon: Route, accent: "blue", action: "Nowa roadmapa", stat: { label: "Plan", value: "26 tygodni" } },
   { city: "lodz", icon: Zap, accent: "yellow", action: "Pytanie do Korepetytora", stat: { label: "Temat", value: "Parabola" } },
@@ -205,10 +205,11 @@ function CoverageMap() {
   );
 }
 
+/** The published bank, counted on 23 Dec 2026 (tasks, papers, exam years). Count again when papers are added. */
 const FIGURES = [
-  { value: 18420, label: "zadań z arkuszy w bazie" },
-  { value: 41, label: "arkuszy CKE w treningu" },
-  { value: 11, label: "roczników egzaminów, od 2015" },
+  { value: 1076, label: "zadań z arkuszy w bazie" },
+  { value: 50, label: "arkuszy CKE w treningu" },
+  { value: 8, label: "roczników egzaminów, od 2019" },
 ];
 
 function Figures() {
@@ -230,6 +231,9 @@ function Figures() {
   );
 }
 
+/** The map of Poland: off until it can show real activity, not invented (23 Dec 2026). */
+const SHOW_MAP: boolean = false;
+
 export function CoverageBand() {
   return (
     <section
@@ -239,11 +243,13 @@ export function CoverageBand() {
     >
       <div className="relative z-0 mx-auto max-w-[var(--page-max-width)] border-x border-ash pb-24">
         <div className="relative mx-auto flex w-full max-w-[900px] flex-col px-4">
-          <div className="-mt-8 hidden h-[400px] w-full grow overflow-hidden [mask-image:linear-gradient(black_90%,transparent)] sm:block">
-            <CoverageMap />
-          </div>
+          {SHOW_MAP ? (
+            <div className="-mt-8 hidden h-[400px] w-full grow overflow-hidden [mask-image:linear-gradient(black_90%,transparent)] sm:block">
+              <CoverageMap />
+            </div>
+          ) : null}
           <div className="relative z-10 flex flex-col items-center justify-between gap-16 text-center">
-            <Reveal className="mx-auto mt-24 w-full max-w-[580px] sm:mt-8">
+            <Reveal className="mx-auto mt-24 w-full max-w-[580px]">
               <h2
                 id="coverage-heading"
                 className="text-balance font-satoshi text-3xl font-medium text-charcoal sm:text-4xl"
@@ -251,7 +257,7 @@ export function CoverageBand() {
                 Zadania CKE. Wynik od razu.
               </h2>
               <p className="mt-3 text-pretty text-lg text-fog">
-                Zadania z arkuszy od 2015 roku, każde z zasadami oceniania —
+                Zadania z arkuszy od 2019 roku, każde z zasadami oceniania —
                 dostępne{" "}
                 <span className="font-medium italic">o każdej porze</span>.
               </p>

@@ -5,7 +5,6 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { RoadmapHero } from "@/components/roadmap/RoadmapHero";
 import { TopicBand } from "@/components/roadmap/TopicBand";
 import { PlanSection } from "@/components/roadmap/PlanSection";
-import { ScheduleSection } from "@/components/roadmap/ScheduleSection";
 import { ConnectedBand } from "@/components/roadmap/ConnectedBand";
 import { FlexiblePath } from "@/components/roadmap/FlexiblePath";
 import { GridSection } from "@/components/roadmap/sections";
@@ -15,12 +14,11 @@ import { breadcrumbStructuredData, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Roadmapa nauki do matury i egzaminu ósmoklasisty",
   description:
-    "Plan nauki krok po kroku: cały materiał CKE temat po temacie, rozłożony do dnia egzaminu. Słabe tematy idą na początek, a roadmapa jest w planie Free.",
+    "Cały materiał egzaminu CKE rozpisany na działy i tematy — osobisty plan nauki do matury i egzaminu ósmoklasisty, który podpowiada, co robić dalej.",
   keywords: [
     "plan nauki do matury",
     "plan nauki do egzaminu ósmoklasisty",
     "nauka krok po kroku",
-    "harmonogram nauki do matury",
     "nadrabianie zaległości z matematyki",
     "roadmapa nauki",
   ],
@@ -40,7 +38,7 @@ export const metadata: Metadata = pageMetadata({
  *   hero + "Shorten any link"  → RoadmapHero       (add a topic to the plan)
  *   customer logo band         → TopicBand         (roadmap topics, E8 ⇄ Matura)
  *   Branded short links        → PlanSection #plan (builder, 2×2, 4-up)
- *   Success at a glance        → ScheduleSection #schedule (weekly plan chart, 2×2, 3-up)
+ *   Success at a glance        → ScheduleSection, off the page since 23 Dec 2026: the app has no week-by-week plan yet
  *   Connect your favorite tools→ ConnectedBand     (the rest of Examax)
  *   Programmatic link mgmt     → FlexiblePath #flexible (three tabs)
  *   CTA band + footer          → CtaBand, Footer
@@ -64,7 +62,6 @@ export default function RoadmapPage() {
         <RoadmapHero />
         <TopicBand />
         <PlanSection />
-        <ScheduleSection />
         <ConnectedBand />
         <FlexiblePath />
         {/* The reference's empty ruled strip between the last band and the CTA notch */}

@@ -4,7 +4,7 @@ import { prefetchFor } from "@/lib/routes";
 import { FileText, MessagesSquare, ShieldUser } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { ContactHero, SystemsPill, WarningIcon } from "@/components/contact/pieces";
+import { ContactHero, WarningIcon } from "@/components/contact/pieces";
 import type { IconComponent } from "@/lib/icon";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { breadcrumbStructuredData, pageMetadata } from "@/lib/seo";
@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
 
 type Option = { icon: IconComponent; title: string; description: string; cta: string; href: string };
 
-/** dub's four, in its order: Sales, Support, Questions (to the documentation, as dub's goes to its help articles), and — in Developer Docs' place — reporting a problem. */
+/** dub's four, in its order: Sales, Support, Questions (to the landing page's FAQ until there is documentation), and — in Developer Docs' place — reporting a problem. */
 const OPTIONS: Option[] = [
   {
     icon: ShieldUser,
@@ -38,9 +38,9 @@ const OPTIONS: Option[] = [
   {
     icon: FileText,
     title: "Centrum pomocy",
-    description: "Znajdź odpowiedzi na najczęstsze pytania i przewodniki dotyczące korzystania z Examax.",
-    cta: "Przejdź do centrum pomocy",
-    href: "/docs",
+    description: "Znajdź odpowiedzi na najczęstsze pytania o Examax.",
+    cta: "Zobacz odpowiedzi",
+    href: "/#faq",
   },
   {
     icon: WarningIcon,
@@ -60,8 +60,8 @@ const CTA =
  * — the question, a line, the status pill — then a two-by-two of cells on
  * 1px rules, each with a 40px stroke-1 icon, a 20px title, a muted line and
  * a black button. Sales and Support open their forms, which send through
- * /api/contact; Questions points to the documentation (/docs, not built yet,
- * so the 404 for now); the problem report opens the support form with
+ * /api/contact; Questions points to the landing page's FAQ until there is
+ * documentation; the problem report opens the support form with
  * "Problem techniczny" picked.
  */
 export default function ContactPage() {
@@ -76,9 +76,7 @@ export default function ContactPage() {
       </a>
       <Navbar />
       <main id="main" className="flex-1 bg-white">
-        <ContactHero title="W czym możemy pomóc?" sub="Skontaktuj się z nami w sprawie szkoły, konta, płatności lub działania platformy Examax.">
-          <SystemsPill />
-        </ContactHero>
+        <ContactHero title="W czym możemy pomóc?" sub="Skontaktuj się z nami w sprawie szkoły, konta, płatności lub działania platformy Examax." />
 
         <section aria-label="Sposoby kontaktu" className="relative overflow-clip border-b border-ash bg-white px-4">
           <div className="relative z-0 mx-auto max-w-[var(--page-max-width)] border-x border-ash">

@@ -58,7 +58,7 @@ export const ENGLISH: Subject = {
       icon: CalendarCheck,
       diagram: "tenses",
       description: "Kiedy Present Perfect, a kiedy Past Simple — najczęstszy problem z czasami, rozpisany na przykładach.",
-      inside: ["Lekcja: forma, użycie i określenia czasu", "Zadania z arkuszy CKE: luki, transformacje i tłumaczenia"],
+      inside: ["Teoria: forma, użycie i określenia czasu", "Zadania z arkuszy CKE: luki, transformacje i tłumaczenia"],
       exams: ["e8", "mp", "mr"],
     },
     {
@@ -74,7 +74,7 @@ export const ENGLISH: Subject = {
       icon: Mail,
       diagram: "email",
       description: "Wiadomość, która realizuje wszystkie punkty polecenia — tak, jak oceniają ją egzaminatorzy.",
-      inside: ["Lekcja: struktura i zwroty", "Korepetytor AI sprawdza, czy każdy punkt polecenia został rozwinięty"],
+      inside: ["Teoria: struktura i zwroty", "Korepetytor AI sprawdza, czy każdy punkt polecenia został rozwinięty"],
       exams: ["e8", "mp"],
     },
     {
@@ -82,7 +82,7 @@ export const ENGLISH: Subject = {
       icon: Split,
       diagram: "conditionals",
       description: "Zero, first i second conditional, a na maturze także third — w zdaniach i transformacjach.",
-      inside: ["Lekcja z tabelą form i przykładami", "Zadania z arkuszy CKE na środki językowe"],
+      inside: ["Wyjaśnienie z tabelą form i przykładami", "Zadania z arkuszy CKE na środki językowe"],
       exams: ["e8", "mp", "mr"],
     },
     {
@@ -90,7 +90,7 @@ export const ENGLISH: Subject = {
       icon: Replace,
       diagram: "transform",
       description: "Transformacje, słowotwórstwo i uzupełnianie luk — zadania, w których liczy się każda forma.",
-      inside: ["Lekcja: typy zadań i jak je rozwiązywać", "Zadania z arkuszy CKE z wyjaśnieniem każdej odpowiedzi"],
+      inside: ["Teoria: typy zadań i jak je rozwiązywać", "Zadania z arkuszy CKE z wyjaśnieniem każdej odpowiedzi"],
       exams: ["e8", "mp", "mr"],
     },
   ],

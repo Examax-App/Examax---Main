@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "@/components/ui/Link";
 import {
   AnimatedHeight,
@@ -125,7 +124,6 @@ function SignUpForm({
   notify: (message: string, tone: ToastTone) => void;
   dismissNotice: () => void;
 }) {
-  const router = useRouter();
   const [focusEmail, setFocusEmail] = useState(() => Boolean(email.value) || canAutoFocus());
   const [password, setPassword] = useState("");
   const [passwordError, setPasswordError] = useState<string>();
@@ -160,7 +158,8 @@ function SignUpForm({
       return;
     }
     const { data, error } = result;
-    setCreating(false);
+    // A live account keeps the button pending until the next page replaces this one.
+    if (!data.session) setCreating(false);
     // Anything but the inbox step spent the token for nothing: check again.
     if (error || data.user?.identities?.length === 0) turnstile.current?.reset();
 
@@ -177,8 +176,7 @@ function SignUpForm({
     void offerToSavePassword(email.value, password);
     // With "Confirm email" switched off in Supabase the account is live at once.
     if (data.session) {
-      router.replace(next);
-      router.refresh();
+      window.location.assign(next);
       return;
     }
     onSent();

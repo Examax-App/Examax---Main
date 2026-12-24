@@ -11,8 +11,7 @@ import type { ToastTone } from "@/components/ui/Toast";
  * The account's passkeys on /welcome: "+" adds one through the device's own
  * prompt (Touch ID, Face ID, Windows Hello…) — Supabase's registerPasskey()
  * runs the whole WebAuthn ceremony — and names it after the device; each
- * passkey has its row with when it was added and last used, and a red
- * "Usuń". Passkeys work on examax.app only (Supabase's relying party); on
+ * passkey has its row with when it was added and last used, and "Usuń". Passkeys work on examax.app only (Supabase's relying party); on
  * other hosts the prompt fails and the toast says why.
  */
 
@@ -96,7 +95,8 @@ export function PasskeysCard({ passkeys, notify }: { passkeys: PasskeyItem[]; no
             type="button"
             onClick={() => remove(passkey)}
             disabled={removing !== null}
-            className="shrink-0 cursor-pointer rounded-md px-2 py-1 text-xs font-medium text-alert-red transition-colors hover:bg-[#fef2f2] hover:text-[#b91c1c] disabled:cursor-wait disabled:opacity-60"
+            aria-label={`Usuń klucz ${passkey.name}`}
+            className="focus-ring h-8 shrink-0 cursor-pointer rounded-md border border-ash bg-white px-3 text-sm font-medium text-charcoal transition-colors hover:bg-canvas-muted disabled:cursor-wait disabled:text-silver"
           >
             {removing === passkey.id ? "Usuwanie…" : "Usuń"}
           </button>

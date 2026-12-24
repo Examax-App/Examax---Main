@@ -14,6 +14,6 @@ Report them privately to **pomoc@examax.app** with "Security" in the subject. In
 ## What the site does to stay safe
 
 - A strict Content Security Policy, HSTS, `X-Frame-Options: DENY`, `nosniff`, a strict referrer policy and a locked-down Permissions-Policy on every response.
-- No third-party scripts, trackers or runtime calls to external services.
-- No API routes or server-side secrets; every page is static apart from the RSS feed.
+- No ads or tracking cookies. The only outside services the browser reaches are Supabase (accounts), Cloudflare Turnstile (bot protection on the account forms) and Sanity (the changelog's images). Page views are counted with Vercel Web Analytics, served from our own domain.
+- The marketing pages are static. The few server routes (contact form, payments, notifications) accept same-origin requests only, are rate-limited and size-limited, and keep every secret on the server.
 - Dependencies are audited in CI (`pnpm audit --prod`) and kept current by Dependabot.

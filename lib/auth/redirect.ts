@@ -1,12 +1,17 @@
+import { DASHBOARD_ENABLED } from "@/lib/dashboard/enabled";
+
 /*
  * Where auth sends people. One place, so the proxy, the callbacks and the
  * forms can never disagree about which pages need a session.
  */
 
-/** Where a finished sign-in lands while the dashboard is being built. */
-export const AFTER_SIGN_IN = "/welcome";
+/** Where a finished sign-in lands: the dashboard's entry where the dashboard is on (app/dashboard/enter, which decides onboarding or Start on the server), else /welcome. */
+export const AFTER_SIGN_IN = DASHBOARD_ENABLED ? "/dashboard/enter" : "/welcome";
 
-/** Pages that need a session; without one the proxy sends the visitor to /login. */
+/**
+ * Pages that need a session; without one the proxy sends the visitor to /login. /dashboard checks its own session in
+ * development (app/dashboard/layout.tsx, which also knows the dev tool student); the proxy only keeps it fresh there.
+ */
 export const PROTECTED_ROUTES = ["/welcome", "/reset-password"];
 
 /** Pages a signed-in visitor has no use for; the proxy sends them on to AFTER_SIGN_IN. */
@@ -37,7 +42,7 @@ export function safeNext(value: string | null | undefined, fallback = AFTER_SIGN
   if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return fallback;
   try {
     const url = new URL(value, "https://examax.app");
-    return url.origin === "https://examax.app" ? `${url.pathname}${url.search}${url.hash}` : fallback;
+    return url.origin === "https://examax.app" && !url.pathname.startsWith("//") ? `${url.pathname}${url.search}${url.hash}` : fallback;
   } catch {
     return fallback;
   }

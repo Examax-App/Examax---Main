@@ -34,6 +34,8 @@ Config.overrideWebpackConfig((current) => {
         ...(config.resolve?.alias ?? {}),
         "@": path.resolve(process.cwd()),
         "next/image$": path.resolve(process.cwd(), "remotion/shims/next-image.tsx"),
+        // globals.css self-hosts Inter from the site's root (`url("/fonts/…")`); Next serves public/, webpack has to be told.
+        "/fonts": path.resolve(process.cwd(), "public/fonts"),
       },
     },
   };

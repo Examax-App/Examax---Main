@@ -1,19 +1,16 @@
+import Link from "@/components/ui/Link";
 import type { LegalSection } from "@/components/legal/LegalDocument";
+import { Mail, Owner } from "@/components/legal/owner";
 
 /*
  * The GDPR notice (RODO) at /legal/gdpr, in the owner's own words (supplied
- * 2026-10-08), on the same LegalDocument as the privacy policy.
- * LegalDocument numbers the sections, so titles carry no numbers. Every
+ * 2026-12-22, `Claude outputs/`), on the same LegalDocument as the other legal
+ * pages. LegalDocument numbers the sections, so titles carry no numbers. Every
  * section's `id` is its anchor: keep ids stable once the page is public.
  */
 
-/** Where every data-protection question goes. */
-const GDPR_EMAIL = "pomoc@examax.app";
-
-/** The date the notice last changed — bump it with every edit below. */
-export const GDPR_UPDATED = "2026-10-08";
-
-const Mail = () => <a href={`mailto:${GDPR_EMAIL}`}>{GDPR_EMAIL}</a>;
+/** The date the document last changed — bump it with every edit below. */
+export const GDPR_UPDATED = "2026-12-22";
 
 export const GDPR_SECTIONS: LegalSection[] = [
   {
@@ -27,11 +24,22 @@ export const GDPR_SECTIONS: LegalSection[] = [
     ),
   },
   {
+    id: "dlaczego-zbieramy",
+    title: "Dlaczego przetwarzamy dane i co z nimi robimy",
+    body: (
+      <>
+        <p>Dane są potrzebne, aby prowadzić konto, zapisywać postępy nauki, dopasować materiały do egzaminu, obsłużyć płatności i chronić platformę.</p>
+        <p>Przechowujemy je, wykorzystujemy do działania funkcji, z których korzysta użytkownik, i przekazujemy tylko firmom pomagającym nam prowadzić serwis oraz wtedy, gdy wymaga tego prawo. Nie sprzedajemy ich i nie używamy do reklam.</p>
+      </>
+    ),
+  },
+  {
     id: "administrator-danych",
     title: "Administrator danych osobowych",
     body: (
       <>
-        <p>Administratorem danych osobowych użytkowników jest podmiot odpowiedzialny za prowadzenie platformy Examax.</p>
+        <p>Administratorem danych osobowych użytkowników jest:</p>
+        <Owner />
         <p>Kontakt w sprawach dotyczących ochrony danych osobowych:</p>
         <p>
           <Mail />
@@ -56,6 +64,7 @@ export const GDPR_SECTIONS: LegalSection[] = [
           <li>informacje wymagane do obsługi płatności.</li>
         </ul>
         <p>Examax przetwarza wyłącznie dane niezbędne do realizacji określonych celów.</p>
+        <p>Są to między innymi: adres e-mail, imię (opcjonalnie nazwisko i zdjęcie), wiek, wybrany egzamin i przedmioty, odpowiedzi i wyniki, rozmowy z funkcjami AI, informacje o planie i płatnościach, wiadomości kontaktowe oraz podstawowe dane techniczne.</p>
       </>
     ),
   },
@@ -110,6 +119,7 @@ export const GDPR_SECTIONS: LegalSection[] = [
         <p>Examax nie sprzedaje danych osobowych użytkowników.</p>
         <p>Dane mogą być przekazywane wyłącznie wtedy, gdy jest to konieczne do działania platformy, realizacji usług lub wymagane przez prawo.</p>
         <p>Examax wymaga, aby podmioty przetwarzające dane przestrzegały zasad ochrony prywatności oraz bezpieczeństwa.</p>
+        <p>Są to dostawcy hostingu i bazy danych, płatności, wysyłki e-maili, ochrony przed botami, sztucznej inteligencji oraz logowania. Część z nich działa poza Europejskim Obszarem Gospodarczym, z zabezpieczeniami wymaganymi przez RODO.</p>
       </>
     ),
   },
@@ -120,6 +130,7 @@ export const GDPR_SECTIONS: LegalSection[] = [
       <>
         <p>Dane osobowe są przechowywane przez okres korzystania z konta użytkownika lub do momentu zgłoszenia żądania ich usunięcia.</p>
         <p>Niektóre informacje mogą być przechowywane dłużej, jeżeli jest to wymagane przez przepisy prawa lub konieczne do ochrony uzasadnionych interesów, takich jak bezpieczeństwo lub rozliczenia.</p>
+        <p>Szczegółowe okresy opisuje <Link href="/legal/privacy">Polityka Prywatności</Link>.</p>
       </>
     ),
   },
@@ -142,6 +153,16 @@ export const GDPR_SECTIONS: LegalSection[] = [
         <p>
           <Mail />
         </p>
+        <p>Zgodę można cofnąć w każdej chwili. Odpowiadamy w ciągu miesiąca; w złożonych sprawach termin może się wydłużyć o dwa miesiące, o czym poinformujemy. Skorzystanie z praw jest co do zasady bezpłatne.</p>
+      </>
+    ),
+  },
+  {
+    id: "dzieci-i-rodzice",
+    title: "Dzieci i rodzice",
+    body: (
+      <>
+        <p>Konto mogą założyć osoby, które ukończyły 13 lat, a osoby niepełnoletnie korzystają z Examax za zgodą rodzica lub opiekuna. Rodzic lub opiekun może w imieniu dziecka żądać dostępu do danych, ich poprawienia lub usunięcia.</p>
       </>
     ),
   },
@@ -186,6 +207,7 @@ export const GDPR_SECTIONS: LegalSection[] = [
         <p>
           <strong>Prezes Urzędu Ochrony Danych Osobowych (UODO)</strong>
         </p>
+        <p>Adres: ul. Stanisława Moniuszki 1A, 00-014 Warszawa.</p>
       </>
     ),
   },

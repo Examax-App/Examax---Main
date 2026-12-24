@@ -10,7 +10,7 @@ import type { ToastTone } from "@/components/ui/Toast";
 import { createClient } from "@/lib/supabase/client";
 import { emailRedirect, offerToSavePassword } from "@/lib/auth/client";
 import { authErrorMessage } from "@/lib/auth/errors";
-import { deleteAccount } from "@/lib/auth/actions";
+import { deleteAccount, keepPasswordSignIn } from "@/lib/auth/actions";
 import { AFTER_SIGN_IN } from "@/lib/auth/redirect";
 import { UI_PREVIEW_ERROR, isUiPreview } from "@/lib/dev/preview";
 
@@ -23,7 +23,7 @@ import { UI_PREVIEW_ERROR, isUiPreview } from "@/lib/dev/preview";
  * signs in only through Google or Microsoft has no password to prove: its
  * address change is confirmed by e-mail (Supabase's secure e-mail change),
  * and a password is set through a reset link. Deleting the account asks for
- * the address typed back, nothing more.
+ * the address typed back, then once more whether they are sure.
  */
 
 type Notify = (message: string, tone: ToastTone) => void;
@@ -59,11 +59,11 @@ function Dialog({
  * Dub's modal footer: a light-grey strip across the dialog's foot, "Anuluj"
  * and the action on the right. It sits inside the form, so Enter submits.
  */
-function DialogActions({ onCancel, children }: { onCancel: () => void; children: React.ReactNode }) {
+function DialogActions({ onCancel, cancelFirst = false, locked = false, children }: { onCancel: () => void; /** Focus starts on "Anuluj". */ cancelFirst?: boolean; /** "Anuluj" is off while the action runs. */ locked?: boolean; children: React.ReactNode }) {
   return (
     <div className="-mx-6 mt-1 flex items-center justify-end gap-2 border-t border-ash bg-canvas-muted px-6 py-4">
       <div className="w-24">
-        <AuthButton type="button" variant="secondary" onClick={onCancel}>
+        <AuthButton type="button" variant="secondary" onClick={onCancel} autoFocus={cancelFirst} disabled={locked}>
           Anuluj
         </AuthButton>
       </div>
@@ -175,6 +175,74 @@ function ChangeEmailForm({ email, hasPassword, notify, onClose }: { email: strin
           <AuthButton type="submit" loading={busy}>
             Zmień adres
           </AuthButton>
+      </DialogActions>
+    </form>
+  );
+}
+
+/* ─── Disconnect Google or Microsoft ─────────────────────────────────────── */
+
+/** For an account that has a password but, to Supabase, only this provider: the password is proved on the server, which makes it a way in of its own; then `onProved` unlinks. */
+export function DisconnectProviderDialog({ open, onClose, name, onProved, notify }: { open: boolean; onClose: () => void; name: string; onProved: () => Promise<void>; notify: Notify }) {
+  return (
+    <Dialog open={open} onClose={onClose} title={`Odłącz konto ${name}`} description="Potem zalogujesz się adresem e-mail i hasłem.">
+      {open && <DisconnectProviderForm onProved={onProved} notify={notify} onClose={onClose} />}
+    </Dialog>
+  );
+}
+
+function DisconnectProviderForm({ onProved, notify, onClose }: { onProved: () => Promise<void>; notify: Notify; onClose: () => void }) {
+  const [password, setPassword] = useState("");
+  const [passwordError, setPasswordError] = useState<string>();
+  const [busy, setBusy] = useState(false);
+  const turnstile = useRef<TurnstileHandle>(null);
+
+  return (
+    <form
+      noValidate
+      className="flex flex-col gap-5"
+      onSubmit={async (event) => {
+        event.preventDefault();
+        if (!password) return setPasswordError("Wpisz obecne hasło.");
+        // The dev panel's previews (development only) never change anything.
+        if (isUiPreview()) return notify(authErrorMessage(UI_PREVIEW_ERROR), "error");
+
+        setBusy(true);
+        try {
+          const captchaToken = await checkHuman(turnstile, (message) => notify(message, "error"));
+          if (!captchaToken) return;
+          const result = await keepPasswordSignIn({ password, captchaToken });
+          if (!result.ok) {
+            if (result.field) setPasswordError(result.message);
+            else notify(result.message, "error");
+            return;
+          }
+          await onProved();
+          onClose();
+        } catch {
+          notify(authErrorMessage(null), "error");
+        } finally {
+          setBusy(false);
+        }
+      }}
+    >
+      <PasswordField
+        label="Obecne hasło"
+        name="current-password"
+        autoComplete="current-password"
+        autoFocus
+        value={password}
+        error={passwordError}
+        onChange={(event) => {
+          setPassword(event.target.value);
+          setPasswordError(undefined);
+        }}
+      />
+      <Turnstile ref={turnstile} action="disconnect-provider" />
+      <DialogActions onCancel={onClose}>
+        <AuthButton type="submit" loading={busy}>
+          Odłącz
+        </AuthButton>
       </DialogActions>
     </form>
   );
@@ -320,60 +388,82 @@ function SetPasswordForm({ email, notify, onClose }: { email: string; notify: No
 
 /* ─── Delete account ────────────────────────────────────────────────────── */
 
-export function DeleteAccountDialog({ open, onClose, email, onDeleted }: { open: boolean; onClose: () => void; email: string; onDeleted: () => void }) {
-  return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      title="Usuń konto"
-      description="Konto i wszystkie jego dane zostaną trwale usunięte. Tej operacji nie można cofnąć."
-    >
-      {open && <DeleteAccountForm email={email} onClose={onClose} onDeleted={onDeleted} />}
-    </Dialog>
-  );
+type DeleteAccountProps = { onClose: () => void; email: string; onDeleted: () => void };
+
+export function DeleteAccountDialog({ open, ...props }: DeleteAccountProps & { open: boolean }) {
+  // Mounted only while open, so it always starts at the first step with an empty field.
+  return open ? <DeleteAccountSteps {...props} /> : null;
 }
 
-function DeleteAccountForm({ email, onClose, onDeleted }: { email: string; onClose: () => void; onDeleted: () => void }) {
+/** The address typed back, then "Na pewno usunąć konto?": only its red button deletes. */
+function DeleteAccountSteps({ onClose, email, onDeleted }: DeleteAccountProps) {
   const [confirmation, setConfirmation] = useState("");
+  const [sure, setSure] = useState(false);
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
   const matches = confirmation.trim().toLowerCase() === email.toLowerCase();
 
+  const remove = async () => {
+    // The dev panel's previews (development only) never delete anything.
+    if (isUiPreview()) return setError(authErrorMessage(UI_PREVIEW_ERROR));
+    setError(undefined);
+    setBusy(true);
+    try {
+      const result = await deleteAccount({ confirmation });
+      if (result.ok) return onDeleted();
+      setError(result.message);
+    } catch {
+      // No answer (offline): the dialog must not stay locked.
+      setError(authErrorMessage(null));
+    }
+    setBusy(false);
+  };
+
+  if (sure)
+    return (
+      <Dialog open onClose={busy ? () => undefined : onClose} title="Na pewno usunąć konto?">
+        <div className="flex flex-col gap-5">
+          <p className="text-sm leading-6 text-fog">Stracisz dostęp do konta i wszystkich postępów. Twoje dane zostaną trwale usunięte i nie da się ich odzyskać.</p>
+          {error && (
+            <p role="alert" className="text-sm leading-6 text-alert-red">
+              {error}
+            </p>
+          )}
+          <DialogActions key="sure" onCancel={onClose} cancelFirst locked={busy}>
+            <AuthButton type="button" variant="danger" loading={busy} onClick={() => void remove()}>
+              Usuń konto na zawsze
+            </AuthButton>
+          </DialogActions>
+        </div>
+      </Dialog>
+    );
+
   return (
-    <form
-      noValidate
-      className="flex flex-col gap-5"
-      onSubmit={async (event) => {
-        event.preventDefault();
-        if (!matches) return;
-        // The dev panel's previews (development only) never delete anything.
-        if (isUiPreview()) return setError(authErrorMessage(UI_PREVIEW_ERROR));
-        setBusy(true);
-        const result = await deleteAccount({ confirmation });
-        if (result.ok) return onDeleted();
-        setBusy(false);
-        setError(result.message);
-      }}
-    >
-      <AuthField
-        label="Potwierdź adresem e-mail"
-        name="confirm-email"
-        placeholder={email}
-        autoComplete="off"
-        spellCheck={false}
-        autoFocus
-        value={confirmation}
-        error={error}
-        onChange={(event) => {
-          setConfirmation(event.target.value);
-          setError(undefined);
+    <Dialog open onClose={onClose} title="Usuń konto" description="Wpisz swój adres e-mail, aby przejść dalej.">
+      <form
+        noValidate
+        className="flex flex-col gap-5"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (matches) setSure(true);
         }}
-      />
-      <DialogActions onCancel={onClose}>
-        <AuthButton type="submit" variant="danger" loading={busy} disabled={!busy && !matches}>
-          Usuń konto
-        </AuthButton>
-      </DialogActions>
-    </form>
+      >
+        <AuthField
+          label="Potwierdź adresem e-mail"
+          name="confirm-email"
+          placeholder={email}
+          autoComplete="off"
+          spellCheck={false}
+          autoFocus
+          value={confirmation}
+          onChange={(event) => setConfirmation(event.target.value)}
+        />
+        <DialogActions onCancel={onClose}>
+          <AuthButton type="submit" variant="danger" disabled={!matches}>
+            Dalej
+          </AuthButton>
+        </DialogActions>
+      </form>
+    </Dialog>
   );
 }

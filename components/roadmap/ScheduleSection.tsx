@@ -18,7 +18,7 @@ export function ScheduleSection() {
         icon={CalendarRange}
         eyebrow="Plan do egzaminu"
         title="Tydzień po tygodniu, aż do maja"
-        sub="Widzisz, ile tematów, lekcji i zadań czeka w każdym tygodniu — plan zwalnia na święta i ferie, a w kwietniu przechodzi na arkusze."
+        sub="Widzisz, ile tematów i zadań czeka w każdym tygodniu — plan zwalnia na święta i ferie, a w kwietniu przechodzi na arkusze."
         actions={[
           { label: "Ułóż swój plan", href: "/signup", variant: "primary" },
           { label: "Zobacz cennik", href: "/pricing", variant: "outline" },
@@ -77,7 +77,7 @@ export function ScheduleSection() {
           {
             icon: CalendarCheck,
             title: "Podsumowanie tygodnia",
-            description: "W niedzielę dostajesz krótkie podsumowanie: co zrobione i co przechodzi na kolejny tydzień.",
+            description: "W planie Max w poniedziałek dostajesz e-mail z wynikiem tygodnia i tematem do powtórki.",
           },
         ]}
       />
