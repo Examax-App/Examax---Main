@@ -74,7 +74,7 @@
     "@vercel/analytics": "^2.0.1",
     "ai": "^7.0.177",
     "border-beam": "^1.4.1",
-    "bot-avatars": "0.1.1",
+    "bot-avatars": "0.2.2",
     "cobe": "2.0.1",
     "katex": "0.19.1",
     "lucide-react": "^1.33.0",
