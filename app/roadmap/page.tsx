@@ -15,6 +15,13 @@ export const metadata: Metadata = pageMetadata({
   title: "Roadmapa nauki do matury i egzaminu ósmoklasisty",
   description:
     "Cały materiał egzaminu CKE rozpisany na działy i tematy — osobisty plan nauki do matury i egzaminu ósmoklasisty, który podpowiada, co robić dalej.",
+  keywords: [
+    "plan nauki do matury",
+    "plan nauki do egzaminu ósmoklasisty",
+    "nauka krok po kroku",
+    "nadrabianie zaległości z matematyki",
+    "roadmapa nauki",
+  ],
   path: "/roadmap",
   social: { description: "Plan nauki dopasowany do Twojego egzaminu, terminu i tempa — temat po temacie." },
 });
