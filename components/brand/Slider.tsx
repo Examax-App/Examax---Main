@@ -90,7 +90,7 @@ export function Slider({ label, slides, dark = false }: { label: string; slides:
         ))}
       </ul>
 
-      <div className="mx-auto mt-4 flex h-10 w-fit items-center gap-2 rounded-full border border-black/10 bg-white px-1 sm:absolute sm:bottom-4 sm:left-1/2 sm:mt-0 sm:h-[34px] sm:-translate-x-1/2 sm:gap-6 sm:px-0">
+      <div className="mx-auto mt-4 flex h-10 w-fit items-center gap-2 rounded-full border border-black/10 bg-white px-1 sm:absolute sm:bottom-4 sm:left-1/2 sm:mt-0 sm:h-[34px] sm:-translate-x-1/2 sm:gap-2 sm:px-0 md:gap-6">
         <button type="button" aria-label="Poprzedni slajd" disabled={current === 0} onClick={() => go(current - 1)} className={ARROW}>
           <ChevronLeft className="size-4" strokeWidth={2} aria-hidden />
         </button>

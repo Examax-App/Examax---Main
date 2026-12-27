@@ -5,7 +5,7 @@ import { ChevronRight, MessagesSquare } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ContactHero, FormBand } from "@/components/contact/pieces";
-import { SupportForm } from "@/components/contact/ContactForm";
+import { ContactForm } from "@/components/contact/ContactForm";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { breadcrumbStructuredData, pageMetadata } from "@/lib/seo";
 
@@ -41,7 +41,7 @@ export default function ContactSupportPage() {
       <main id="main" className="flex-1 bg-white">
         <ContactHero icon={MessagesSquare} title="Wsparcie" sub="Napisz do nas w sprawie konta lub płatności, zadaj pytanie albo zgłoś problem." />
         <FormBand>
-          <SupportForm />
+          <ContactForm kind="support" />
         </FormBand>
 
         {/* The way onward: dub's strip, down to its one help link */}

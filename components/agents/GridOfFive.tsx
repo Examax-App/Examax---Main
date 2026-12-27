@@ -83,7 +83,7 @@ function Quiet() {
           </span>
           {glue("Trwa symulacja. Korepetytor wróci, gdy oddasz arkusz.")}
         </p>
-        <p className="mt-3 flex h-10 items-center rounded-lg bg-paper-mist px-3 text-[13px] text-fog">Zapytaj o cokolwiek</p>
+        <p className="mt-3 flex h-10 items-center rounded-lg bg-paper-mist px-3 text-[13px] text-steel">Zapytaj o cokolwiek</p>
       </div>
     </Stage>
   );
