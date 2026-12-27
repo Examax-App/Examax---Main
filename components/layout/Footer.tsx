@@ -84,6 +84,7 @@ const COMPANY: FooterLink[] = [
   { label: "O nas", href: "/about" },
   { label: "Kontakt", href: "/contact" },
   { label: "Dla szkół", href: "/enterprise" },
+  { label: "Marka", href: "/brand" },
   { label: "Prywatność", href: "/legal/privacy" },
 ];
 

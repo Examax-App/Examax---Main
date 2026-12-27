@@ -1,6 +1,6 @@
 import { AbsoluteFill, interpolate, interpolateColors, useCurrentFrame } from "remotion";
 import { CalendarClock, CalendarDays, Check, ChevronRight, Clock3, FileText, Flame, Gauge, LockOpen, Route, ScanSearch, Timer } from "lucide-react";
-import { AreaChart, Chip, Cursor, Page, Roll, Shell, StatusPill, navPoint, RAIL_W, SIDEBAR_W } from "@/components/hero-film/kit";
+import { AreaChart, Chip, ClassicCursor, Page, Roll, Shell, StatusPill, navPoint, RAIL_W, SIDEBAR_W } from "@/components/hero-film/kit";
 import { FrameBridge } from "@/components/hero-film/frame-bridge";
 import { EASE, ramp } from "@/components/hero-film/motion";
 import { Card, Headline, Words, bob } from "@/components/launch-film/parts";
@@ -192,7 +192,7 @@ export function Dashboard() {
                 <StartPage frame={frame} />
               </Shell>
               <SkimTint frame={frame} />
-              <Cursor keys={skimKeys()} />
+              <ClassicCursor keys={skimKeys()} />
             </FrameBridge>
           </div>
         </div>

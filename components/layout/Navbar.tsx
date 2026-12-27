@@ -13,6 +13,7 @@ import Link from "@/components/ui/Link";
 import {
   Backpack,
   BadgePercent,
+  Blocks,
   BookMarked,
   ArrowRight,
   ChevronDown,
@@ -202,13 +203,19 @@ const menus: Record<MenuKey, Menu> = {
         ],
       },
       {
-        heading: "Dla kogo",
+        heading: "Firma",
         items: [
           {
             icon: School,
             title: "Dla szkół",
             description: "Examax dla całych klas",
             href: "/enterprise",
+          },
+          {
+            icon: Blocks,
+            title: "Marka",
+            description: "Logo, kolory i materiały",
+            href: "/brand",
           },
         ],
       },
@@ -422,7 +429,7 @@ function ColumnLink({
     <>
       <span
         className={cn(
-          "shrink-0 border border-ash bg-white/50",
+          "shrink-0 border border-ash bg-white/50 [.menu-dark_&]:border-[#ffffff33] [.menu-dark_&]:bg-[#ffffff1a]",
           compact ? "rounded-lg p-1" : "rounded-md p-2.5",
         )}
       >
@@ -489,7 +496,7 @@ function ColumnsPanel({
   return (
     <div
       className={cn(
-        "grid w-[58rem] shrink-0 divide-x divide-ash xl:w-[1020px]",
+        "grid w-[58rem] shrink-0 divide-x divide-ash xl:w-[1020px] [.menu-dark_&]:divide-[#ffffff33]",
         menu.even ? "grid-cols-3" : "grid-cols-[minmax(0,3fr)_minmax(0,3fr)_minmax(0,2fr)]",
       )}
     >
@@ -509,7 +516,11 @@ function ColumnsPanel({
   );
 }
 
-export function Navbar() {
+/** Whether a page's black opening (`data-dark-hero`) is still under the bar. */
+const overDarkHero = () => (document.querySelector("[data-dark-hero]")?.getBoundingClientRect().bottom ?? 0) > 56;
+
+/** `overDark`: the page opens on black (/brand), so the bar is white on black for as long as that is under it. */
+export function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
   const signedIn = useSignedIn();
   const [mobileOpen, setMobileOpen] = useState(false);
   // The dropdown pictures load the first time a visitor reaches for the menus.
@@ -523,7 +534,17 @@ export function Navbar() {
     () => window.scrollY > 120,
     () => false,
   );
+  const heroUnder = useSyncExternalStore(
+    subscribeScroll,
+    () => overDark && overDarkHero(),
+    () => overDark,
+  );
+  // The open menus and the phone's sheet follow the bar.
+  const dark = heroUnder;
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
+  // The panel takes the bar's tone as it opens and keeps it while it fades out: the scroll that turns the bar also closes the panel.
+  const [panel, setPanel] = useState({ open: false, dark: false });
+  if (panel.open !== (openMenu !== null)) setPanel({ open: openMenu !== null, dark: openMenu ? dark : panel.dark });
   const [panelSize, setPanelSize] = useState<{ width: number; height: number } | null>(null);
   const openTimer = useRef<number | null>(null);
   const closeTimer = useRef<number | null>(null);
@@ -625,9 +646,15 @@ export function Navbar() {
         aria-hidden
         className={cn(
           "absolute inset-0 block border-b transition-all duration-300",
-          scrolled
-            ? "border-ash bg-white/65 backdrop-blur-xl"
-            : "border-transparent bg-white",
+          dark
+            ? mobileOpen
+              ? "border-transparent bg-black"
+              : scrolled
+                ? "border-white/10 bg-black/65 backdrop-blur-xl"
+                : "border-transparent bg-transparent"
+            : scrolled
+              ? "border-ash bg-white/65 backdrop-blur-xl"
+              : "border-transparent bg-white",
         )}
       />
       {/* Inner container is max-w-screen-lg (1024px), narrower than the
@@ -639,7 +666,7 @@ export function Navbar() {
           aria-label="Examax — strona główna"
           className="focus-ring rounded-buttons"
         >
-          <Logo wordmark={false} />
+          <Logo wordmark={false} inverted={dark} />
         </Link>
 
         <nav ref={navListRef} aria-label="Główna nawigacja" className="relative hidden lg:block" onPointerEnter={wantPreviews}>
@@ -652,7 +679,7 @@ export function Navbar() {
                 by ~3% at 57% of the run and settles by 410ms. */}
             <li
               aria-hidden
-              className="pointer-events-none absolute top-0 h-8 rounded-buttons bg-paper-mist motion-reduce:transition-none"
+              className={cn("pointer-events-none absolute top-0 h-8 rounded-buttons motion-reduce:transition-none", dark ? "bg-white/10" : "bg-paper-mist")}
               style={{
                 left: pill.left,
                 width: pill.width,
@@ -684,13 +711,14 @@ export function Navbar() {
                   }
                   className={cn(
                     "focus-ring relative inline-flex h-8 cursor-pointer items-center gap-1 rounded-buttons px-3 text-body font-medium transition-colors duration-150",
-                    openMenu === key ? "text-charcoal" : "text-slate hover:text-charcoal",
+                    dark ? "text-white/90 hover:text-white" : openMenu === key ? "text-charcoal" : "text-slate hover:text-charcoal",
                   )}
                 >
                   {menus[key].label}
                   <ChevronDown
                     className={cn(
-                      "size-3.5 text-fog transition-transform duration-200",
+                      "size-3.5 transition-transform duration-200",
+                      dark ? "text-white/60" : "text-fog",
                       openMenu === key && "rotate-180",
                     )}
                     aria-hidden
@@ -711,7 +739,10 @@ export function Navbar() {
                   }}
                   onFocus={() => setHoveredItem(link.href)}
                   onBlur={() => setHoveredItem(null)}
-                  className="focus-ring relative inline-flex h-8 items-center rounded-buttons px-3 text-body font-medium text-slate transition-colors duration-150 hover:text-charcoal"
+                  className={cn(
+                    "focus-ring relative inline-flex h-8 items-center rounded-buttons px-3 text-body font-medium transition-colors duration-150",
+                    dark ? "text-white/90 hover:text-white" : "text-slate hover:text-charcoal",
+                  )}
                 >
                   {link.label}
                 </Link>
@@ -730,7 +761,10 @@ export function Navbar() {
             onMouseLeave={scheduleClose}
           >
             <div
-              className="relative overflow-hidden rounded-largecards border border-ash bg-white shadow-sm transition-[width,height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              className={cn(
+                "relative overflow-hidden rounded-largecards border border-ash bg-white shadow-sm transition-[width,height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                panel.dark && "menu-dark",
+              )}
               style={panelSize ?? undefined}
             >
               {menuKeys.map((key) => {
@@ -799,13 +833,13 @@ export function Navbar() {
 
         <div className="hidden items-center gap-2 lg:flex">
           {signedIn ? (
-            <EnterButton size="nav" />
+            <EnterButton size="nav" variant={dark ? "inverted" : "primary"} />
           ) : (
             <>
-              <Button href="/login" variant="outline" size="nav">
+              <Button href="/login" variant={dark ? "translucent" : "outline"} size="nav">
                 Zaloguj się
               </Button>
-              <Button href="/signup" variant="primary" size="nav">
+              <Button href="/signup" variant={dark ? "inverted" : "primary"} size="nav">
                 Zacznij teraz
               </Button>
             </>
@@ -816,6 +850,7 @@ export function Navbar() {
         <div className="-mr-2 flex items-center lg:hidden">
           <MenuToggle
             open={mobileOpen}
+            dark={dark}
             onWant={wantMobileMenu}
             onToggle={() => {
               wantMobileMenu();
@@ -826,7 +861,7 @@ export function Navbar() {
         </div>
       </div>
 
-      <MobileMenu open={mobileOpen} built={mobileMenuWanted} onClose={() => setMobileOpen(false)} />
+      <MobileMenu open={mobileOpen} dark={dark} built={mobileMenuWanted} onClose={() => setMobileOpen(false)} />
     </header>
     </NavPreviewsWanted>
   );
@@ -838,8 +873,11 @@ export function Navbar() {
  * The mobile menu button: dub's bare round button, its three lines set a
  * little further apart than lucide's, folding into an X when the menu opens.
  */
-function MenuToggle({ open, onWant, onToggle }: { open: boolean; onWant: () => void; onToggle: () => void }) {
-  const line = "absolute left-1/2 h-[1.75px] w-[18px] -translate-x-1/2 rounded-full bg-charcoal transition-[transform,opacity,top] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]";
+function MenuToggle({ open, dark, onWant, onToggle }: { open: boolean; dark: boolean; onWant: () => void; onToggle: () => void }) {
+  const line = cn(
+    "absolute left-1/2 h-[1.75px] w-[18px] -translate-x-1/2 rounded-full transition-[transform,opacity,top] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+    dark ? "bg-white" : "bg-charcoal",
+  );
   return (
     <button
       type="button"
@@ -850,7 +888,7 @@ function MenuToggle({ open, onWant, onToggle }: { open: boolean; onWant: () => v
       aria-expanded={open}
       aria-controls="mobile-menu"
       aria-label={open ? "Zamknij menu" : "Otwórz menu"}
-      className="focus-ring relative ml-0.5 size-10 shrink-0 rounded-full transition-colors duration-200 hover:bg-paper-mist active:bg-ash"
+      className={cn("focus-ring relative ml-0.5 size-10 shrink-0 rounded-full transition-colors duration-200", dark ? "hover:bg-white/10 active:bg-white/20" : "hover:bg-paper-mist active:bg-ash")}
     >
       <span aria-hidden className={cn(line, open ? "top-1/2 -translate-y-1/2 rotate-45" : "top-[13px]")} />
       <span aria-hidden className={cn(line, "top-1/2 -translate-y-1/2", open && "opacity-0")} />
@@ -863,7 +901,7 @@ function MenuToggle({ open, onWant, onToggle }: { open: boolean; onWant: () => v
 function MobileTile({ item }: { item: MobileEntry }) {
   return (
     <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-ash bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
-      {item.accent ? <AccentTile icon={item.icon} accent={item.accent} size="sm" /> : <item.icon className="size-[18px] text-charcoal" strokeWidth={1.75} aria-hidden />}
+      {item.accent ? <AccentTile icon={item.icon} accent={item.accent} size="sm" className={item.accent === "yellow" ? "[.menu-dark_&]:text-[#171717]" : undefined} /> : <item.icon className="size-[18px] text-charcoal" strokeWidth={1.75} aria-hidden />}
     </span>
   );
 }
@@ -882,7 +920,7 @@ function MobileTile({ item }: { item: MobileEntry }) {
  * a few hundred invisible nodes laid out on every phone's first paint, and
  * their links, sitting in the viewport at zero opacity, would be prefetched.
  */
-function MobileMenu({ open, built, onClose }: { open: boolean; built: boolean; onClose: () => void }) {
+function MobileMenu({ open, dark, built, onClose }: { open: boolean; dark: boolean; built: boolean; onClose: () => void }) {
   const signedIn = useSignedIn();
   const [expanded, setExpanded] = useState<MenuKey | null>(null);
 
@@ -910,6 +948,7 @@ function MobileMenu({ open, built, onClose }: { open: boolean; built: boolean; o
       className={cn(
         "fixed inset-x-0 bottom-0 top-14 z-20 overflow-y-auto overscroll-contain bg-white transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden",
         open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0",
+        dark && "menu-dark",
       )}
     >
       {built ? (

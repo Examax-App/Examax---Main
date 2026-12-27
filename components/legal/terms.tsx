@@ -1,6 +1,6 @@
 import Link from "@/components/ui/Link";
 import { LegalTable, type LegalSection } from "@/components/legal/LegalDocument";
-import { Mail, OWNER, Owner } from "@/components/legal/owner";
+import { Mail } from "@/components/legal/owner";
 
 /*
  * The terms of service (Regulamin) at /legal/terms, in the owner's own words (supplied
@@ -22,8 +22,6 @@ export const TERMS_SECTIONS: LegalSection[] = [
         <p>Examax jest internetową platformą edukacyjną wspierającą naukę poprzez interaktywne materiały, ćwiczenia, narzędzia edukacyjne oraz funkcje wykorzystujące sztuczną inteligencję.</p>
         <p>Celem platformy jest umożliwienie użytkownikom skuteczniejszej nauki, organizacji postępów oraz przygotowania do egzaminów.</p>
         <p>Korzystając z Examax, użytkownik akceptuje postanowienia niniejszego Regulaminu.</p>
-        <p>Usługodawcą jest:</p>
-        <Owner />
         <p>Kontakt: <Mail /></p>
         <p>Platforma działa pod adresem examax.app. Do korzystania z niej potrzebne są: dostęp do internetu, aktualna przeglądarka z włączoną obsługą JavaScript i cookies oraz adres e-mail.</p>
       </>
@@ -150,12 +148,12 @@ export const TERMS_SECTIONS: LegalSection[] = [
     title: "Prawo odstąpienia od umowy",
     body: (
       <>
-        <p>Konsument może odstąpić od umowy o plan płatny w ciągu 14 dni od jej zawarcia, bez podania przyczyny. Wystarczy przed upływem terminu wysłać oświadczenie na <Mail />{OWNER.address ? ` lub na adres ${OWNER.address}` : ""}. Otrzymanie potwierdzimy e-mailem.</p>
+        <p>Konsument może odstąpić od umowy o plan płatny w ciągu 14 dni od jej zawarcia, bez podania przyczyny. Wystarczy przed upływem terminu wysłać oświadczenie na <Mail />. Otrzymanie potwierdzimy e-mailem.</p>
         <p>Zapłaconą kwotę zwrócimy w ciągu 14 dni od otrzymania oświadczenia, tą samą metodą płatności, chyba że uzgodnimy inną.</p>
         <p>
           <strong>Wzór oświadczenia (nieobowiązkowy)</strong>
         </p>
-        <p>Do: {[OWNER.name, OWNER.address].filter(Boolean).join(", ")}, <Mail />. Odstępuję od umowy o plan Examax [nazwa planu] zawartej dnia [data zawarcia]. Imię i nazwisko: ____. E-mail konta: ____. Data: ____.</p>
+        <p>Do: Examax, <Mail />. Odstępuję od umowy o plan Examax [nazwa planu] zawartej dnia [data zawarcia]. Imię i nazwisko: ____. E-mail konta: ____. Data: ____.</p>
       </>
     ),
   },

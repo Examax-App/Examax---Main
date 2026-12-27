@@ -1151,7 +1151,7 @@ function Walkthrough() {
       <RulesModal frame={frame} />
       <Countdown frame={frame} />
       <HandInModal frame={frame} />
-      <Cursor keys={KEYS} />
+      <Cursor keys={KEYS} fps={FPS} />
       {/* The loop closes on white, and the library comes back up out of it */}
       <div className="pointer-events-none absolute inset-0 bg-white" style={{ opacity: out * 0.9 + interpolate(frame, [0, 10], [0.9, 0], { extrapolateRight: "clamp" }) }} />
     </AbsoluteFill>

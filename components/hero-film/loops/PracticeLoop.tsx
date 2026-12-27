@@ -1,6 +1,6 @@
 "use client";
 
-import { AbsoluteFill, interpolate } from "@/components/hero-film/anim";
+import { interpolate } from "@/components/hero-film/anim";
 import {
   BookOpen,
   ChevronRight,
@@ -18,22 +18,23 @@ import {
   Target,
   X,
 } from "lucide-react";
-import { useFrame } from "@/components/hero-film/frame";
-import { EASE, enter, pageOpacity, ramp } from "@/components/hero-film/motion";
+import type { FilmPart } from "@/components/hero-film/part";
+import { EASE, ramp, settle } from "@/components/hero-film/motion";
 import { s } from "@/components/hero-film/timeline";
-import { Chip, Cursor, Page, PrimaryButton, Shell } from "@/components/hero-film/kit";
-import { PRACTICE, appNav, type Session } from "@/components/hero-film/demoData";
+import { Chip, Page, PrimaryButton } from "@/components/hero-film/kit";
+import { PRACTICE, type Session } from "@/components/hero-film/demoData";
 import { cn } from "@/lib/cn";
 
 /**
  * Trening — the reference's Short Links loop, beat for beat.
  *
- *   0.0  the Trening list staggers in
- *   2.2  the cursor opens "Nowy trening"
+ *   0.0  the Trening list
+ *   3.0  the cursor opens "Nowy trening"
  *   3.2  the form fills: topic typed, level picked, tags added, the first
  *        question previewed, instant checking switched on
  *   8.4  "Utwórz trening" → the modal closes and the new session slides in
  *        at the top of the list
+ *  11.0  the cursor opens Roadmapa in the sidebar
  */
 const T = {
   open: s(3.0),
@@ -45,7 +46,6 @@ const T = {
   toggle: s(7.6),
   create: s(8.5),
   close: s(8.6),
-  end: s(11.0),
 };
 
 /**
@@ -64,73 +64,54 @@ function SubjectIcon({ source }: { source: string }) {
   return <Sigma {...props} />;
 }
 
-export function PracticeLoop() {
-  const frame = useFrame();
-  const modalIn = ramp(frame, T.modal, 12) * (1 - ramp(frame, T.close, 8));
-  const created = frame >= T.close + 4;
+function PracticePage({ frame }: { frame: number }) {
+  return <List frame={frame} created={frame >= T.close + 4 ? frame - (T.close + 4) : null} />;
+}
 
-  const newButton = { x: 1108, y: 30 };
-  const topicField = { x: FIELD_X + 120, y: M.y + 103 };
-  const levelOption = { x: FIELD_X + 402, y: M.y + 169 };
-  const tagsField = { x: FIELD_X + 250, y: M.y + 235 };
-  const toggle = { x: FIELD_X + 448, y: M.y + 341 };
-  const createButton = { x: M.x + M.w - 70, y: M.y + M.h - 25 };
-
+function NewTraining({ frame }: { frame: number }) {
   return (
-    <AbsoluteFill>
-      <Shell
-        nav={appNav()}
-        active="Trening"
-        title="Trening"
-        titleKey="Trening"
-        headerRight={
-          <PrimaryButton pressed={frame >= T.open && frame < T.open + 6}>
-            <Plus className="size-3" strokeWidth={2.2} />
-            Nowy trening
-          </PrimaryButton>
-        }
-      >
-        <List frame={frame} opacity={pageOpacity(frame, 0, T.end)} created={created ? frame - (T.close + 4) : null} />
-      </Shell>
-
-      {modalIn > 0 && (
-        <>
-          <div className="absolute inset-0 bg-white/55" style={{ opacity: modalIn }} />
-          <Modal frame={frame} opacity={modalIn} />
-        </>
-      )}
-
-      <Cursor
-        keys={[
-          { at: s(2.2), x: 980, y: 300 },
-          { at: s(2.8), x: newButton.x, y: newButton.y },
-          { at: T.open, x: newButton.x, y: newButton.y, click: true },
-          { at: s(3.8), x: topicField.x, y: topicField.y },
-          { at: s(4.0), x: topicField.x, y: topicField.y, click: true },
-          { at: s(5.4), x: levelOption.x, y: levelOption.y },
-          { at: T.level, x: levelOption.x, y: levelOption.y, click: true },
-          { at: s(6.1), x: tagsField.x, y: tagsField.y },
-          { at: T.tags, x: tagsField.x, y: tagsField.y, click: true },
-          { at: s(7.3), x: toggle.x, y: toggle.y },
-          { at: T.toggle, x: toggle.x, y: toggle.y, click: true },
-          { at: s(8.2), x: createButton.x, y: createButton.y },
-          { at: T.create, x: createButton.x, y: createButton.y, click: true },
-          { at: s(9.3), x: 900, y: 150 },
-        ]}
-      />
-    </AbsoluteFill>
+    <PrimaryButton pressed={frame >= T.open && frame < T.open + 6}>
+      <Plus className="size-3" strokeWidth={2.2} />
+      Nowy trening
+    </PrimaryButton>
   );
 }
 
+function Form({ frame, closing }: { frame: number; closing: number }) {
+  const shown = ramp(frame, T.modal, 12) * (1 - ramp(frame, T.close, 8)) * (1 - closing);
+  if (shown <= 0) return null;
+  return (
+    <>
+      <div className="absolute inset-0 bg-white/55" style={{ opacity: shown }} />
+      <Modal frame={frame} opacity={shown} />
+    </>
+  );
+}
+
+export const practicePart: FilmPart = {
+  row: "Trening",
+  active: () => "Trening",
+  Page: PracticePage,
+  Action: NewTraining,
+  Overlay: Form,
+  targets: [
+    { at: T.open, x: 1108, y: 30, click: true },
+    { at: s(4.0), x: FIELD_X + 120, y: M.y + 103, click: true },
+    { at: T.level, x: FIELD_X + 402, y: M.y + 169, click: true },
+    { at: T.tags, x: FIELD_X + 250, y: M.y + 235, click: true },
+    { at: T.toggle, x: FIELD_X + 448, y: M.y + 341, click: true },
+    { at: T.create, x: M.x + M.w - 70, y: M.y + M.h - 25, click: true },
+  ],
+};
+
 /* The list ---------------------------------------------------------------- */
 
-function List({ frame, opacity, created }: { frame: number; opacity: number; created: number | null }) {
-  const f = frame;
+function List({ frame: f, created }: { frame: number; created: number | null }) {
   // The new row takes the top slot; the others step down to make room.
   const slide = created === null ? 0 : interpolate(created, [0, 14], [0, 1], { easing: EASE, extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <Page opacity={opacity}>
-      <div className="flex items-center justify-between" style={enter(f, 3)}>
+    <Page>
+      <div className="flex items-center justify-between" style={settle(f)}>
         <div className="flex gap-2">
           <Chip icon={ListFilter} caret>
             Filtr
@@ -152,8 +133,8 @@ function List({ frame, opacity, created }: { frame: number; opacity: number; cre
           </div>
         )}
         <div style={{ transform: `translateY(${slide * 68}px)` }}>
-          {PRACTICE.sessions.map((session, i) => (
-            <div key={session.title} className="mb-[10px]" style={enter(f, 6 + i * 2, { offset: 5 })}>
+          {PRACTICE.sessions.map((session) => (
+            <div key={session.title} className="mb-[10px]" style={settle(f)}>
               <SessionRow session={session} />
             </div>
           ))}

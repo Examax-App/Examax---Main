@@ -1,5 +1,12 @@
 import Image from "next/image";
-import { Flag } from "lucide-react";
+import { Ban, Flag } from "lucide-react";
+import { DrawnButton, LATE, Panel, after, glue } from "@/components/enterprise/pieces";
+import { YearsPicture } from "@/components/enterprise/SchoolSection";
+import { Stage } from "@/components/enterprise/Stage";
+import { StageStack } from "@/components/roadmap/ScheduleVisuals";
+import { FiveCells, type FeatureCellData } from "@/components/roadmap/sections";
+import { TutorChat } from "@/components/training/AutopilotVisuals";
+import { CkeIcon } from "@/components/ui/CkeIcon";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
 
@@ -8,61 +15,47 @@ import clouds from "@/public/about/clouds.jpg";
 /*
  * dub.co/about's "Our values": a strip of sky drifting sideways behind the
  * heading (two copies of one tile on a 60s loop, half-transparent, a touch
- * more saturated, cut to a soft oval by a radial mask), a flag icon over the
- * title, then the values on a ruled two-column grid. The right column hangs
- * 64px lower than the left, so the rules step down across the page; each
- * value has its number in the accent, a Satoshi title and a muted paragraph.
+ * more saturated, cut to a soft oval by a radial mask) and a flag over the
+ * title. Under it the values stand on Dub's ruled grid, a picture over each.
  *
  * The sky is Examax's own tile (`public/about/clouds.jpg`, generated to wrap
  * seamlessly), not dub's, and a little stronger and wider than dub's (65%
  * rather than 50%, its fade starting a third of the way out) so it reads
- * on any screen. The numbers are in the brand blue where dub uses its orange.
+ * on any screen.
  */
 
-type Value = { title: string; body: string };
-
-const VALUES: Value[] = [
+const VALUES: FeatureCellData[] = [
   {
     title: "Indywidualna ścieżka nauki",
-    body: "Każdy zaczyna z innego miejsca. Examax pomaga skupić się na tematach, które wymagają największej pracy, zamiast powtarzać wszystko od początku.",
+    description: glue("Każdy zaczyna z innego miejsca. Examax pomaga skupić się na tematach, które wymagają największej pracy, zamiast powtarzać wszystko od początku."),
+    visual: <StageStack />,
   },
   {
     title: "Bez reklam",
-    body: "Nie chcemy przerywać nauki reklamami. Budujemy produkt, który rozwija się dzięki użytkownikom i jakości doświadczenia.",
+    description: glue("Nie chcemy przerywać nauki reklamami. Budujemy produkt, który rozwija się dzięki użytkownikom i jakości doświadczenia."),
+    visual: <NoAds />,
   },
   {
     title: "Rozumieć, nie kopiować",
-    body: "Najważniejsze jest zrozumienie rozwiązania. AI pomaga znaleźć drogę, ale to uczeń wykonuje pracę i buduje własne umiejętności.",
+    description: glue("Najważniejsze jest zrozumienie rozwiązania. AI pomaga znaleźć drogę, ale to uczeń wykonuje pracę i buduje własne umiejętności."),
+    visual: <TutorChat />,
   },
   {
     title: "Ciągle rozwijamy",
-    body: "Examax rozwija się razem z użytkownikami. Opinie uczniów i nauczycieli pomagają nam poprawiać platformę i budować kolejne funkcje.",
+    description: glue("Examax rozwija się razem z użytkownikami. Opinie uczniów i nauczycieli pomagają nam poprawiać platformę i budować kolejne funkcje."),
+    visual: <Opinion />,
   },
   {
     title: "Materiały zgodne z CKE",
-    body: "Korzystamy z oficjalnych materiałów egzaminacyjnych CKE. Naszą wartością są narzędzia wokół nich: plan nauki, analiza wyników i środowisko pomagające lepiej przygotować się do egzaminu.",
+    description: glue("Korzystamy z oficjalnych materiałów egzaminacyjnych CKE. Naszą wartością są narzędzia wokół nich: plan nauki, analiza wyników i środowisko pomagające lepiej przygotować się do egzaminu."),
+    visual: <Years />,
   },
 ];
-
-/** An odd count leaves one value over; it closes the grid as a full-width row. */
-const CLOSING = VALUES.length % 2 === 1 ? VALUES.length - 1 : -1;
-
-/**
- * Each cell's rules, as dub draws them: the right column overlaps the left by
- * a pixel and hangs 64px lower; the left column's last cell closes the grid.
- * A closing row starts where the right column ends, mirroring the step at the
- * top, and draws the grid's last rule itself.
- */
-function cellRules(index: number) {
-  if (index === CLOSING) return "sm:mt-16 sm:border-b";
-  if (index % 2 === 1) return "-mx-px border-l sm:translate-y-16";
-  return cn("sm:border-r", CLOSING === -1 && index === VALUES.length - 2 && "sm:border-b");
-}
 
 export function ValuesSection() {
   return (
     <section aria-labelledby="values-heading" className="relative overflow-clip border-b border-ash bg-white px-4">
-      <div className="relative z-0 mx-auto max-w-[var(--page-max-width)] border-x border-ash py-16">
+      <div className="relative z-0 mx-auto max-w-[var(--page-max-width)] border-x border-ash pt-16">
         <div className="relative pt-48">
           {/* The sky, drifting */}
           <div
@@ -94,33 +87,59 @@ export function ValuesSection() {
         </div>
 
         <div className="mt-24">
-          <ul className="grid w-full grid-cols-1 sm:grid-cols-2">
-            {VALUES.map((value, index) => (
-              <li key={value.title} className={cn(index === CLOSING && "sm:col-span-2")}>
-                <Reveal delay={index * 100} className="h-full">
-                  <div className={cn("relative h-full border-t border-ash", cellRules(index))}>
-                    {/* The closing row splits on the grid's columns: number and title left, body right, level with the title */}
-                    <div className={cn("relative text-base", index === CLOSING ? "sm:grid sm:grid-cols-2" : "p-8 lg:p-14")}>
-                      <div className={cn(index === CLOSING && "px-8 pt-8 sm:pb-8 lg:p-14")}>
-                        <span className="block font-medium tabular-nums leading-tight text-electric-blue">{String(index + 1).padStart(2, "0")}</span>
-                        <h3 className="mt-8 font-satoshi text-2xl font-medium leading-7 text-charcoal">{value.title}</h3>
-                      </div>
-                      <p
-                        className={cn(
-                          "mt-6 text-pretty leading-relaxed text-fog",
-                          index === CLOSING && "px-8 pb-8 sm:mt-0 sm:pt-[5.25rem] lg:p-14 lg:pt-[6.75rem]",
-                        )}
-                      >
-                        {value.body}
-                      </p>
-                    </div>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+          <FiveCells cells={VALUES} />
         </div>
       </div>
     </section>
+  );
+}
+
+const STAGE = "group/stage flex size-full select-none flex-col items-center justify-center";
+
+/** A task with nothing beside it: the place for an advert is crossed out. */
+function NoAds() {
+  return (
+    <Stage className={cn(STAGE, "gap-3")}>
+      <Panel className="max-w-[380px] p-5">
+        <p className="text-xs text-fog">Zadanie 6 z{"\u00a0"}15</p>
+        <p className="mt-2 text-body font-medium text-charcoal">Oblicz 15% z{"\u00a0"}liczby 240.</p>
+        <div className="mt-4 grid grid-cols-4 gap-2 text-center text-body text-charcoal">
+          {["24", "36", "40", "48"].map((answer) => (
+            <span key={answer} className={cn("rounded-lg border py-2 tabular-nums", answer === "36" ? "border-charcoal" : "border-ash")}>
+              {answer}
+            </span>
+          ))}
+        </div>
+      </Panel>
+      <p className={cn("flex h-16 w-full max-w-[380px] items-center justify-center gap-2 rounded-cards border border-dashed border-smoke text-body text-fog", LATE)} style={after(300)}>
+        <Ban className="size-4" strokeWidth={1.75} />
+        <span className="line-through">Reklama</span>
+      </p>
+    </Stage>
+  );
+}
+
+function Opinion() {
+  return (
+    <Stage className={STAGE}>
+      <Panel className="max-w-[290px] p-4">
+        <p className="text-xs font-medium text-charcoal">Co możemy poprawić?</p>
+        <p className="mt-2.5 h-[104px] rounded-lg border border-ash px-3 py-2.5 text-body text-steel">
+          <span className={LATE} style={after(250)}>
+            Więcej zadań z{"\u00a0"}geometrii
+          </span>
+        </p>
+        <DrawnButton className="mt-3">Wyślij opinię</DrawnButton>
+      </Panel>
+    </Stage>
+  );
+}
+
+function Years() {
+  return (
+    <Stage className={cn(STAGE, "gap-4")}>
+      <CkeIcon className="h-9 w-auto" />
+      <YearsPicture />
+    </Stage>
   );
 }

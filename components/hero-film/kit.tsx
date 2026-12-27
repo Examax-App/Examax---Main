@@ -5,7 +5,9 @@ import { interpolate } from "@/components/hero-film/anim";
 import { Brain, CircleHelp, Compass, Gift } from "lucide-react";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { EASE, GLIDE, ramp } from "@/components/hero-film/motion";
+import { useMemo } from "react";
 import { useFrame } from "@/components/hero-film/frame";
+import { Pointer, planMoves, pointAt, pressAt, type Target } from "@/components/hero-film/pointer";
 import { cn } from "@/lib/cn";
 import type { IconComponent } from "@/lib/icon";
 
@@ -220,7 +222,7 @@ function PageTitle({ children }: { children: React.ReactNode }) {
 }
 
 /** A page inside the main panel, positioned at the content origin. */
-export function Page({ opacity, children }: { opacity: number; children: React.ReactNode }) {
+export function Page({ opacity = 1, children }: { opacity?: number; children: React.ReactNode }) {
   if (opacity <= 0) return null;
   return (
     <div className="absolute inset-0 px-[30px] pt-[18px]" style={{ opacity }}>
@@ -518,16 +520,45 @@ export function Funnel({
 
 export type CursorKey = { at: number; x: number; y: number; click?: boolean };
 
+/**
+ * A film's cursor from a list of keys, moving and drawn as in pointer.tsx. A
+ * key that repeats the last place only holds it there until its click; a film
+ * that writes with the cursor gives one key per frame, which it follows as is
+ * (`traced`). It fades in before the first key and out after the last.
+ */
+export function Cursor({ keys, fps, traced = false }: { keys: CursorKey[]; fps: number; traced?: boolean }) {
+  const frame = useFrame();
+  const { moves, clicks } = useMemo(() => {
+    const targets: Target[] = [];
+    for (const key of keys.slice(1)) {
+      const last = targets[targets.length - 1];
+      if (last && !last.click && last.x === key.x && last.y === key.y) targets[targets.length - 1] = key;
+      else targets.push(key);
+    }
+    return { moves: traced ? [] : planMoves(keys[0], targets, fps), clicks: keys.filter((key) => key.click).map((key) => key.at) };
+  }, [keys, fps, traced]);
+
+  const first = keys[0];
+  const last = keys[keys.length - 1];
+  const fade = 0.27 * fps;
+  const opacity =
+    interpolate(frame, [first.at - fade, first.at], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) *
+    interpolate(frame, [last.at + fade, last.at + 2 * fade], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (opacity <= 0) return null;
+  const at = traced ? keys[Math.min(keys.length - 1, Math.max(0, Math.round(frame - first.at)))] : pointAt(first, moves, frame);
+  return <Pointer x={at.x} y={at.y} press={pressAt(frame, clicks, fps)} opacity={opacity} />;
+}
+
 /** Tip at (3, 3); wing, notch and heel in the reference's proportions. */
 const POINTER = "M3.4 3.3 15.8 7.6 10.9 9.5 8 15.6Z";
 
 /**
- * The reference's pointer: a black arrowhead with rounded corners and a white
+ * The published social film's pointer (components/short-film): a black arrowhead with rounded corners and a white
  * keyline, floating on a soft shadow. It glides
  * between targets and dips on each click. Keyframes are absolute composition
  * coordinates; before the first and after the last it fades away.
  */
-export function Cursor({ keys }: { keys: CursorKey[] }) {
+export function ClassicCursor({ keys }: { keys: CursorKey[] }) {
   const frame = useFrame();
   if (keys.length === 0) return null;
   const first = keys[0];

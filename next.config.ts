@@ -94,6 +94,8 @@ const nextConfig: NextConfig = {
   ...(process.env.NODE_ENV === "development" ? { pageExtensions: ["tsx", "ts", "jsx", "js", "dev.tsx", "dev.ts"] } : {}),
   /** Sanity's image CDN, for next/image (build the URL with urlFor in lib/sanity/image.ts). */
   images: {
+    /** 75 is Next's default; 90 is for /brand's screenshots, whose small text must stay sharp. */
+    qualities: [75, 90],
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: `/images/${sanityProjectId}/**` }],
   },
   /**

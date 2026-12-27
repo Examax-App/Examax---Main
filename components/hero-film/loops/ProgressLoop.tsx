@@ -1,6 +1,6 @@
 "use client";
 
-import { AbsoluteFill, interpolate } from "@/components/hero-film/anim";
+import { interpolate } from "@/components/hero-film/anim";
 import {
   BarChart3,
   CalendarDays,
@@ -13,33 +13,35 @@ import {
   MousePointerClick,
   Settings,
 } from "lucide-react";
-import { useFrame } from "@/components/hero-film/frame";
-import { EASE, enter, pageOpacity, ramp } from "@/components/hero-film/motion";
+import type { FilmPart } from "@/components/hero-film/part";
+import type { Point } from "@/components/hero-film/pointer";
+import { ramp, settle } from "@/components/hero-film/motion";
 import { s } from "@/components/hero-film/timeline";
-import { AreaChart, CONTENT_W, CONTENT_X, CONTENT_Y, Chip, Cursor, Funnel, Page, Shell, Sparkline } from "@/components/hero-film/kit";
-import { PROGRESS, appNav } from "@/components/hero-film/demoData";
+import { AreaChart, CONTENT_W, CONTENT_X, CONTENT_Y, Chip, Funnel, Page, Sparkline } from "@/components/hero-film/kit";
+import { PROGRESS } from "@/components/hero-film/demoData";
 import { cn } from "@/lib/cn";
 
 /**
  * Śledzenie postępów — the reference's Conversion Analytics loop, beat for
  * beat.
  *
- *   0.0  Postępy arrives and the tasks curve draws
- *   2.6  the cursor comes in and scrubs the chart; the tooltip follows it
+ *   0.0  Postępy, with the tasks curve
+ *   3.1  the cursor scrubs the chart; the tooltip follows it
  *   4.6  click "Opanowane" → the metric underline moves, the curve redraws teal
  *   6.4  click the funnel view → the three stages grow left to right
  *   8.4  click "Przełącz na aktywność" → Aktywność: sparkline cards and the
  *        event log
+ *  11.5  the cursor opens Trening in the sidebar
  */
 const T = {
   scrubFrom: s(3.1),
-  scrubTo: s(3.9),
+  scrubTo: s(3.8),
   metric: s(4.6),
   funnel: s(6.4),
   switch: s(8.4),
-  events: s(8.6),
-  back: s(11.5),
 };
+/** The page changes on the frames right after its click. */
+const OPENED = T.switch + 2;
 
 /* Geometry of the metrics card, in composition pixels. */
 const CARD_Y = CONTENT_Y + 44;
@@ -49,65 +51,47 @@ const PLOT_W = CARD_W - 36 - 34 - 12;
 const PLOT_H = 250;
 const PLOT_Y = CARD_Y + 84 + 34;
 
-export function ProgressLoop() {
-  const frame = useFrame();
-  const onEvents = frame >= T.events && frame < T.back;
-  const active = onEvents ? "Aktywność" : "Postępy";
+/** The stretch of the curve the cursor scrubs, as parts of the plot's width. */
+const SCRUB = [0.52, 0.66] as const;
+const SCRUB_Y = PLOT_Y + PLOT_H * 0.45;
 
-  const metricTarget = { x: CONTENT_X + 600 + 70, y: CARD_Y + 30 };
-  const funnelToggle = { x: CONTENT_X + CARD_W - 30, y: CARD_Y + 84 + 18 };
-  const switchChip = { x: CONTENT_X + CARD_W - 110, y: CONTENT_Y + 14 };
-  const scrubY = PLOT_Y + PLOT_H * 0.45;
-
-  return (
-    <AbsoluteFill>
-      <Shell nav={appNav()} active={active} title={active} titleKey={active}>
-        <Analytics frame={frame} opacity={pageOpacity(frame, 0, T.events)} />
-        <Events frame={frame - T.events} opacity={pageOpacity(frame, T.events, T.back)} />
-      </Shell>
-      <Cursor
-        keys={[
-          { at: s(2.6), x: 1060, y: 580 },
-          { at: T.scrubFrom, x: PLOT_X + PLOT_W * 0.52, y: scrubY },
-          { at: T.scrubTo, x: PLOT_X + PLOT_W * 0.66, y: scrubY - 10 },
-          { at: s(4.3), x: metricTarget.x, y: metricTarget.y },
-          { at: T.metric, x: metricTarget.x, y: metricTarget.y, click: true },
-          { at: s(6.0), x: funnelToggle.x, y: funnelToggle.y },
-          { at: T.funnel, x: funnelToggle.x, y: funnelToggle.y, click: true },
-          { at: s(8.0), x: switchChip.x, y: switchChip.y },
-          { at: T.switch, x: switchChip.x, y: switchChip.y, click: true },
-          { at: s(9.6), x: 760, y: 420 },
-        ]}
-      />
-    </AbsoluteFill>
-  );
+function ProgressPage({ frame, pointer }: { frame: number; pointer: Point }) {
+  return frame < OPENED ? <Analytics frame={frame} pointer={pointer} /> : <Events frame={frame - OPENED} />;
 }
+
+export const progressPart: FilmPart = {
+  row: "Postępy",
+  active: (frame) => (frame < OPENED ? "Postępy" : "Aktywność"),
+  Page: ProgressPage,
+  targets: [
+    { at: T.scrubFrom, x: PLOT_X + PLOT_W * SCRUB[0], y: SCRUB_Y },
+    { at: T.scrubTo, x: PLOT_X + PLOT_W * SCRUB[1], y: SCRUB_Y - 10, drag: T.scrubTo - T.scrubFrom },
+    { at: T.metric, x: CONTENT_X + 600 + 70, y: CARD_Y + 30, click: true },
+    { at: T.funnel, x: CONTENT_X + CARD_W - 30, y: CARD_Y + 84 + 18, click: true },
+    { at: T.switch, x: CONTENT_X + CARD_W - 110, y: CONTENT_Y + 14, click: true },
+  ],
+};
 
 /* Postępy ----------------------------------------------------------------- */
 
-function Analytics({ frame, opacity }: { frame: number; opacity: number }) {
-  const f = frame;
+function Analytics({ frame: f, pointer }: { frame: number; pointer: Point }) {
   const metric = ramp(f, T.metric, 12); // 0 = Zadania, 1 = Opanowane
   const funnel = ramp(f, T.funnel, 10);
-  const blueDraw = ramp(f, 14, 40);
+  const blueDraw = ramp(f, -2, 10);
   // The new curve starts drawing on the click itself, so it overlaps the old
   // one's fade and the chart never reads as empty.
   const tealDraw = ramp(f, T.metric, 26);
 
-  // The scrub: the cursor's x across the plot, and the point under it.
-  const scrub = interpolate(f, [T.scrubFrom - 22, T.scrubFrom, T.scrubTo, T.scrubTo + 8], [0.52, 0.52, 0.66, 0.66], {
-    easing: EASE,
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const showTip = interpolate(f, [T.scrubFrom - 6, T.scrubFrom, s(4.2), s(4.4)], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  // The tooltip sits under the cursor, on the stretch it scrubs.
+  const scrub = Math.min(SCRUB[1], Math.max(SCRUB[0], (pointer.x - PLOT_X) / PLOT_W));
+  const showTip = interpolate(f, [T.scrubFrom - 6, T.scrubFrom, T.scrubTo, T.scrubTo + 6], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const values = PROGRESS.tasksCurve;
   const idx = Math.round(scrub * (values.length - 1));
   const tipValue = Math.round(values[idx] * 400);
 
   return (
-    <Page opacity={opacity}>
-      <div className="flex items-center justify-between" style={enter(f, 3)}>
+    <Page>
+      <div className="flex items-center justify-between" style={settle(f)}>
         <div className="flex gap-2">
           <Chip icon={ListFilter} caret>
             Filtr
@@ -126,7 +110,7 @@ function Analytics({ frame, opacity }: { frame: number; opacity: number }) {
         </div>
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-[12px] border border-ash" style={{ width: CARD_W, ...enter(f, 6) }}>
+      <div className="mt-4 overflow-hidden rounded-[12px] border border-ash" style={{ width: CARD_W, ...settle(f) }}>
         {/* Metric tabs */}
         <div className="relative grid h-[84px] grid-cols-3 border-b border-ash">
           {PROGRESS.metrics.map((m, i) => (
@@ -223,11 +207,10 @@ function Analytics({ frame, opacity }: { frame: number; opacity: number }) {
 
 /* Aktywność --------------------------------------------------------------- */
 
-function Events({ frame, opacity }: { frame: number; opacity: number }) {
-  const f = frame;
+function Events({ frame: f }: { frame: number }) {
   return (
-    <Page opacity={opacity}>
-      <div className="flex items-center justify-between" style={enter(f, 2)}>
+    <Page>
+      <div className="flex items-center justify-between" style={settle(f)}>
         <div className="flex gap-2">
           <Chip icon={ListFilter} caret>
             Filtr
@@ -249,18 +232,18 @@ function Events({ frame, opacity }: { frame: number; opacity: number }) {
           <div
             key={m.label}
             className={cn("flex h-[76px] items-center justify-between rounded-[12px] px-4", i === 0 ? "border-2 border-charcoal" : "border border-ash")}
-            style={enter(f, 4 + i * 2)}
+            style={settle(f)}
           >
             <div>
               <p className="text-[11.5px] leading-none text-fog">{m.label}</p>
               <p className="mt-2.5 text-[20px] font-medium leading-none text-charcoal">{m.value}</p>
             </div>
-            <Sparkline id={`sp${i}`} values={[...PROGRESS.sparks[i]]} width={110} height={34} draw={ramp(f, 8 + i * 2, 30)} />
+            <Sparkline id={`sp${i}`} values={[...PROGRESS.sparks[i]]} width={110} height={34} draw={ramp(f, -2, 10)} />
           </div>
         ))}
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-[12px] border border-ash" style={enter(f, 8)}>
+      <div className="mt-4 overflow-hidden rounded-[12px] border border-ash" style={settle(f)}>
         <div className="grid h-[32px] grid-cols-[1.1fr_1.1fr_1fr_0.9fr_0.6fr_1fr_24px] items-center border-b border-ash px-3.5 text-[11px] font-medium leading-none text-charcoal">
           <span>Data</span>
           <span>Zdarzenie</span>
@@ -270,11 +253,10 @@ function Events({ frame, opacity }: { frame: number; opacity: number }) {
           <span>Źródło</span>
           <Settings className="size-[12px] text-slate" strokeWidth={1.75} />
         </div>
-        {PROGRESS.events.map((row, i) => (
+        {PROGRESS.events.map((row) => (
           <div
             key={row.date}
             className="grid h-[31px] grid-cols-[1.1fr_1.1fr_1fr_0.9fr_0.6fr_1fr_24px] items-center border-b border-ash/70 px-3.5 text-[11px] leading-none text-charcoal last:border-b-0"
-            style={enter(f, 10 + i * 1.2, { offset: 4 })}
           >
             <span className="text-steel">{row.date}</span>
             <span className="flex items-center gap-1.5">

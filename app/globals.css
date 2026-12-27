@@ -318,6 +318,34 @@ html[data-dashboard-theme="dark"] [data-arrow-focus]:focus-visible {
     0 0 0 4px rgb(0 0 0 / 0.12);
 }
 
+/*
+ * The navbar's open menus, and the phone's sheet, while the bar is over a page's black opening (`data-dark-hero`): the same
+ * markup on black, by turning its colour tokens. A tint that must not turn is written as a literal where it is used.
+ */
+.menu-dark {
+  --color-white: #000000;
+  --color-black: #ffffff;
+  --color-canvas-muted: #1a1a1a;
+  --color-paper-mist: #292929;
+  --color-ash: rgb(255 255 255 / 0.15);
+  --color-silver: #a3a3a3;
+  --color-fog: rgb(255 255 255 / 0.62);
+  --color-steel: #d4d4d4;
+  --color-slate: #ffffff;
+  --color-charcoal: #ffffff;
+  --color-electric-blue: #60a5fa;
+  --color-vivid-green: #4ade80;
+  --color-lavender: #a78bfa;
+  --color-tangerine: #fb923c;
+  --color-primary-action-fill: #ffffff;
+  color-scheme: dark;
+}
+.menu-dark .focus-ring:focus-visible {
+  box-shadow:
+    0 0 0 2px #000000,
+    0 0 0 4px rgb(255 255 255 / 0.55);
+}
+
 /* A sheet of the arkusz (the simulation's paper) is an official document: it stays light in the dark theme, its
    option pickers, fields, tables and figures with it. The tokens the dark theme turns are turned back inside it;
    the chrome around it follows the theme. */
@@ -900,26 +928,6 @@ html[data-dashboard-theme="dark"] ::selection {
   animation: infinite-scroll-y var(--scroll-duration, 30s) linear infinite;
 }
 
-/* /agents' floating faces: a slow bob with a little sway, never in step. */
-@keyframes agent-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  33% {
-    transform: translate3d(3px, -10px, 0) rotate(1.5deg);
-  }
-  66% {
-    transform: translate3d(-3px, -4px, 0) rotate(-1deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .agent-float {
-    animation: none !important;
-  }
-}
-
 @keyframes infinite-scroll {
   from {
     transform: translateX(0);
@@ -1096,3 +1104,124 @@ html[data-dashboard-motion="reduce"] *::after {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+
+/*
+ * The opening of /brand (components/brand/HeroArt.tsx): the logo rises out of the dark, its guide lines grow from the
+ * middle, a beam of light in the product's colours comes up behind it where it stands, the points come on, and the beam goes
+ * on swaying while its colours slide through it.
+ * What a rule leaves without its animation is the finished picture: that is reduced motion.
+ */
+@keyframes brand-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+@keyframes brand-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes brand-across {
+  from {
+    opacity: 0;
+    transform: scaleX(0.05);
+  }
+}
+@keyframes brand-down {
+  from {
+    opacity: 0;
+    transform: scaleY(0.05);
+  }
+}
+@keyframes brand-sway {
+  from {
+    transform: rotate(5deg);
+  }
+  to {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes brand-slide {
+  to {
+    transform: translateX(1120px);
+  }
+}
+.brand-glow {
+  opacity: 0.17;
+}
+@media (min-width: 640px) {
+  .brand-glow {
+    opacity: 0.38;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-rise {
+    animation: brand-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s backwards;
+  }
+  .brand-grid {
+    animation: brand-fade 0.9s ease-out 0.25s backwards;
+  }
+  .brand-across {
+    animation: brand-across 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s backwards;
+  }
+  .brand-down {
+    animation: brand-down 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s backwards;
+  }
+  .brand-glow {
+    animation: brand-fade 2.9s ease-in-out 0.6s backwards;
+  }
+  .brand-point {
+    animation: brand-fade 0.35s ease-out backwards;
+  }
+  .brand-sway {
+    animation: brand-sway 8s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .brand-slide {
+    animation: brand-slide 13s linear infinite;
+    will-change: transform;
+  }
+  [data-paused] :is(.brand-sway, .brand-slide) {
+    animation-play-state: paused;
+  }
+}
+
+/* A picture opened from /brand's sliders (components/brand/Viewer.tsx). */
+@keyframes brand-view {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-view[open] {
+    animation: brand-view 0.2s ease-out;
+  }
+  .brand-view[open]::backdrop {
+    animation: brand-fade 0.2s ease-out;
+  }
+}
+
+/* ══ /agents (27 Dec 2026) ═══════════════════════════════════════════════ */
+/* The light on its way along a dashed line: down on a phone, across from 1024px. */
+.ask-flow {
+  animation: ask-flow-y 0.55s ease-in-out infinite;
+}
+@keyframes ask-flow-y {
+  from { top: 0; opacity: 0; }
+  30%, 70% { opacity: 1; }
+  to { top: 100%; opacity: 0; }
+}
+@keyframes ask-flow-x {
+  from { left: 0; opacity: 0; }
+  30%, 70% { opacity: 1; }
+  to { left: 100%; opacity: 0; }
+}
+@media (min-width: 64rem) {
+  .ask-flow { animation-name: ask-flow-x; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask-flow { animation: none; opacity: 0; }
+}
+/* ══ end of /agents ══════════════════════════════════════════════════════ */

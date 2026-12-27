@@ -1,6 +1,5 @@
 "use client";
 
-import { AbsoluteFill } from "@/components/hero-film/anim";
 import {
   CalendarDays,
   ChevronDown,
@@ -12,94 +11,64 @@ import {
   TrendingUp,
   Unlock,
 } from "lucide-react";
-import { useFrame } from "@/components/hero-film/frame";
-import { enter, pageOpacity, ramp } from "@/components/hero-film/motion";
+import type { FilmPart } from "@/components/hero-film/part";
+import { ramp, settle } from "@/components/hero-film/motion";
 import { s } from "@/components/hero-film/timeline";
 import {
   AreaChart,
   CONTENT_X,
   CONTENT_Y,
   Chip,
-  Cursor,
   Page,
   PrimaryButton,
   Roll,
-  Shell,
   StatusFlip,
   StatusPill,
   hovering,
-  navPoint,
 } from "@/components/hero-film/kit";
-import { ROADMAP, appNav } from "@/components/hero-film/demoData";
+import { ROADMAP } from "@/components/hero-film/demoData";
 
 /**
  * Roadmapa — the reference's Partner Program loop, beat for beat.
  *
- *   0.0  Roadmapa arrives: date range, the mastery chart drawing, today's tasks
- *   2.4  the cursor comes in and settles on "Powtórz błędne zadania"
- *   3.4  click → Powtórki: the review queue and the topic table
+ *   0.0  Roadmapa: date range, the mastery chart, today's tasks
+ *   3.4  click "Powtórz błędne zadania" → Powtórki: the queue and the topics
  *   5.9  click "Powtórz wszystkie" → the four topics flip to Opanowane, the
- *        scores and counters roll, the sidebar badge counts down
- *   8.4  back to Roadmapa; the page clears and the loop begins again
+ *        scores and counters roll
+ *   9.3  the cursor opens Postępy in the sidebar
  */
 const T = {
-  click1: s(3.4),
-  powtorki: s(3.6),
-  click2: s(5.9),
+  review: s(3.4),
+  reviewAll: s(5.9),
   flip: s(6.1),
-  click3: s(8.6),
-  back: s(8.8),
 };
+/** The page changes on the frames right after its click. */
+const OPENED = T.review + 2;
 
 const TASK_ICONS = [RefreshCcw, NotebookText, Unlock];
 const SHORTCUT_ICONS = [FileText, CalendarDays, TrendingUp];
 
-export function RoadmapLoop() {
-  const frame = useFrame();
-  const onReview = frame >= T.powtorki && frame < T.back;
-  const reviewed = frame >= T.flip + 4 * 4 + 6;
-  const nav = appNav(reviewed ? 0 : ROADMAP.review.pending);
-  const active = onReview ? "Powtórki" : "Roadmapa";
-
-  const taskRow = { x: CONTENT_X + 596 + 90, y: CONTENT_Y + 44 + 58 };
-  const reviewButton = { x: CONTENT_X + 380, y: CONTENT_Y + 30 };
-  const overview = navPoint(nav, "Roadmapa");
-
-  return (
-    <AbsoluteFill>
-      <Shell
-        nav={nav}
-        active={active}
-        title={active}
-        titleKey={active}
-      >
-        <Overview frame={frame} opacity={pageOpacity(frame, 0, T.powtorki)} taskHover={hovering(frame, s(3.0), T.click1)} />
-        <Review frame={frame - T.powtorki} opacity={pageOpacity(frame, T.powtorki, T.back)} flip={T.flip - T.powtorki} pressed={frame >= T.click2 && frame < T.click2 + 6} />
-      </Shell>
-      <Cursor
-        keys={[
-          { at: s(2.4), x: 1040, y: 560 },
-          { at: s(3.1), x: taskRow.x, y: taskRow.y },
-          { at: T.click1, x: taskRow.x, y: taskRow.y, click: true },
-          { at: s(5.4), x: reviewButton.x, y: reviewButton.y },
-          { at: T.click2, x: reviewButton.x, y: reviewButton.y, click: true },
-          { at: s(8.1), x: overview.x, y: overview.y },
-          { at: T.click3, x: overview.x, y: overview.y, click: true },
-        ]}
-      />
-    </AbsoluteFill>
-  );
+function RoadmapPage({ frame }: { frame: number }) {
+  if (frame < OPENED) return <Overview frame={frame} taskHover={hovering(frame, T.review - 9, T.review)} />;
+  return <Review frame={frame - OPENED} flip={T.flip - OPENED} pressed={frame >= T.reviewAll && frame < T.reviewAll + 6} />;
 }
+
+export const roadmapPart: FilmPart = {
+  row: "Roadmapa",
+  active: (frame) => (frame < OPENED ? "Roadmapa" : "Powtórki"),
+  Page: RoadmapPage,
+  targets: [
+    { at: T.review, x: CONTENT_X + 596 + 90, y: CONTENT_Y + 44 + 58, click: true },
+    { at: T.reviewAll, x: CONTENT_X + 380, y: CONTENT_Y + 30, click: true },
+  ],
+};
 
 /* Roadmapa (overview) ----------------------------------------------------- */
 
-function Overview({ frame, opacity, taskHover }: { frame: number; opacity: number; taskHover: number }) {
-  // After the loop comes back, the overview restarts from empty — the
-  // frames here are loop-absolute, so the stagger replays each lap.
-  const f = frame;
+function Overview({ frame: f, taskHover }: { frame: number; taskHover: number }) {
   return (
-    <Page opacity={opacity}>
-      <div style={enter(f, 3)}>
+    <Page>
+      <div style={settle(f)}>
         <Chip icon={CalendarDays} caret>
           Ostatnie 30 dni
         </Chip>
@@ -107,7 +76,7 @@ function Overview({ frame, opacity, taskHover }: { frame: number; opacity: numbe
 
       <div className="mt-4 grid grid-cols-[580px_1fr] gap-4">
         {/* Mastery card */}
-        <div className="h-[296px] rounded-[12px] border border-ash p-[18px]" style={enter(f, 7)}>
+        <div className="h-[296px] rounded-[12px] border border-ash p-[18px]" style={settle(f)}>
           <div className="flex items-start justify-between">
             <div>
               <p className="flex items-center gap-1 text-[12px] leading-none text-fog">
@@ -131,7 +100,7 @@ function Overview({ frame, opacity, taskHover }: { frame: number; opacity: numbe
                 <div key={i} className="absolute inset-x-0 border-t border-dashed border-ash" style={{ top: `${i * 25}%` }} />
               ))}
               <div className="absolute inset-x-0 top-[6px]">
-                <AreaChart id="rm" values={[...ROADMAP.curve]} width={484} height={164} color="#2563eb" draw={ramp(f, 12, 42)} />
+                <AreaChart id="rm" values={[...ROADMAP.curve]} width={484} height={164} color="#2563eb" draw={ramp(f, -2, 10)} />
               </div>
             </div>
           </div>
@@ -143,7 +112,7 @@ function Overview({ frame, opacity, taskHover }: { frame: number; opacity: numbe
 
         <div className="space-y-4">
           {/* Today */}
-          <div className="rounded-[12px] border border-ash px-[14px] pb-[8px] pt-[14px]" style={enter(f, 10)}>
+          <div className="rounded-[12px] border border-ash px-[14px] pb-[8px] pt-[14px]" style={settle(f)}>
             <p className="text-[12px] font-medium leading-none text-charcoal">Na dziś</p>
             <ul className="mt-2">
               {ROADMAP.today.map((task, i) => {
@@ -166,7 +135,7 @@ function Overview({ frame, opacity, taskHover }: { frame: number; opacity: numbe
           </div>
 
           {/* Shortcuts */}
-          <div className="rounded-[12px] border border-ash px-[14px] pb-[10px] pt-[14px]" style={enter(f, 13)}>
+          <div className="rounded-[12px] border border-ash px-[14px] pb-[10px] pt-[14px]" style={settle(f)}>
             <div className="flex items-center justify-between">
               <p className="text-[12px] font-medium leading-none text-charcoal">Skróty</p>
               <Chip icon={Sparkles}>Dostosuj</Chip>
@@ -192,7 +161,7 @@ function Overview({ frame, opacity, taskHover }: { frame: number; opacity: numbe
       </div>
 
       {/* Lower cards, cut by the window's bottom edge as in the reference */}
-      <div className="mt-4 grid grid-cols-3 gap-4" style={enter(f, 16)}>
+      <div className="mt-4 grid grid-cols-3 gap-4" style={settle(f)}>
         {["Najmocniejsze tematy", "Źródła zadań", "Ostatnie sesje"].map((heading) => (
           <div key={heading} className="h-[140px] rounded-[12px] border border-ash px-[14px] pt-[14px]">
             <div className="flex items-center justify-between">
@@ -208,13 +177,12 @@ function Overview({ frame, opacity, taskHover }: { frame: number; opacity: numbe
 
 /* Powtórki ---------------------------------------------------------------- */
 
-function Review({ frame, opacity, flip, pressed }: { frame: number; opacity: number; flip: number; pressed: boolean }) {
-  const f = frame;
+function Review({ frame: f, flip, pressed }: { frame: number; flip: number; pressed: boolean }) {
   const pendingIndex = (i: number) => ROADMAP.topics.slice(0, i).filter((t) => t.status === "pending").length;
   return (
-    <Page opacity={opacity}>
+    <Page>
       {/* Queue summary, the reference's pending / paid pair */}
-      <div className="grid grid-cols-2 overflow-hidden rounded-[12px] border border-ash bg-canvas-muted" style={enter(f, 2)}>
+      <div className="grid grid-cols-2 overflow-hidden rounded-[12px] border border-ash bg-canvas-muted" style={settle(f)}>
         <div className="flex items-start justify-between border-r border-ash px-4 py-3.5">
           <div>
             <p className="text-[11px] leading-none text-fog">Do powtórki</p>
@@ -236,13 +204,13 @@ function Review({ frame, opacity, flip, pressed }: { frame: number; opacity: num
         </div>
       </div>
 
-      <div className="mt-4" style={enter(f, 4)}>
+      <div className="mt-4" style={settle(f)}>
         <Chip icon={ListFilter} caret>
           Filtr
         </Chip>
       </div>
 
-      <div className="mt-3.5 overflow-hidden rounded-[12px] border border-ash" style={enter(f, 6)}>
+      <div className="mt-3.5 overflow-hidden rounded-[12px] border border-ash" style={settle(f)}>
         <div className="grid h-[32px] grid-cols-[1.6fr_1fr_1fr_0.8fr_0.6fr] items-center border-b border-ash px-3.5 text-[11px] font-medium leading-none text-charcoal">
           <span>Temat</span>
           <span>Dział</span>
@@ -258,7 +226,6 @@ function Review({ frame, opacity, flip, pressed }: { frame: number; opacity: num
             <div
               key={row.topic}
               className="grid h-[34px] grid-cols-[1.6fr_1fr_1fr_0.8fr_0.6fr] items-center border-b border-ash/70 px-3.5 text-[11px] leading-none text-charcoal last:border-b-0"
-              style={enter(f, 7 + i * 1.5, { offset: 4 })}
             >
               <span className="font-medium">{row.topic}</span>
               <span className="text-steel">{row.unit}</span>

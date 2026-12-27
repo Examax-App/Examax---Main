@@ -73,11 +73,9 @@ const megabytes = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1).replace
 
 export function ContactForm({
   kind,
-  defaultCategory,
   dark = false,
 }: {
   kind: ContactKind;
-  defaultCategory?: SupportCategory;
   /** On a black band (the schools page) instead of white: only the two fields it needs, without a name. */
   dark?: boolean;
 }) {
@@ -85,15 +83,25 @@ export function ContactForm({
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
-  const [category, setCategory] = useState<SupportCategory | null>(defaultCategory ?? null);
+  const [category, setCategory] = useState<SupportCategory | null>(null);
   const [screenshot, setScreenshot] = useState<File | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<Field, string>>>({});
   /** When the form appeared, so the server can tell a person typing from a bot posting at once. */
   const shownAt = useRef(0);
+  const emailField = useRef<HTMLInputElement>(null);
+  const nameField = useRef<HTMLInputElement>(null);
+  const messageField = useRef<HTMLTextAreaElement>(null);
+  const categoryField = useRef<HTMLFieldSetElement>(null);
   useEffect(() => {
     shownAt.current = Date.now();
+    /* What was typed, autofilled or picked before the page's script ran fired no onChange: take it from the fields. */
+    if (emailField.current?.value) setEmail(emailField.current.value);
+    if (nameField.current?.value) setName(nameField.current.value);
+    if (messageField.current?.value) setMessage(messageField.current.value);
+    const picked = categoryField.current?.querySelector<HTMLInputElement>("input:checked")?.value;
+    if (isSupportCategory(picked)) setCategory(picked);
   }, []);
   const ready = isEmail(email) && message.trim().length > 0;
   const sending = status === "sending";
@@ -154,7 +162,11 @@ export function ContactForm({
   return (
     <form onSubmit={send} noValidate className={cn("grid grid-cols-1 p-6", dark ? null : "gap-6")}>
       {kind === "support" ? (
-        <fieldset>
+        <fieldset ref={categoryField}>
+          {/* Only this waits for the address: the form around it keeps what was typed before the script ran. */}
+          <Suspense fallback={null}>
+            <CategoryFromQuery onCategory={setCategory} />
+          </Suspense>
           <legend className={LABEL}>Kategoria</legend>
           <div className="flex flex-wrap gap-2">
             {SUPPORT_CATEGORIES.map((option) => (
@@ -189,6 +201,7 @@ export function ContactForm({
             {dark ? null : <Required />}
           </label>
           <input
+            ref={emailField}
             id={`${id}-email`}
             type="email"
             required
@@ -212,6 +225,7 @@ export function ContactForm({
               Imię
             </label>
             <input
+              ref={nameField}
               id={`${id}-name`}
               type="text"
               autoComplete="name"
@@ -237,6 +251,7 @@ export function ContactForm({
           {dark ? null : <Required />}
         </label>
         <textarea
+          ref={messageField}
           id={`${id}-message`}
           required
           rows={5}
@@ -452,17 +467,11 @@ function ScreenshotField({
   );
 }
 
-/** The support form with its category taken from `?temat=`, read in the browser so the page itself stays static. */
-function SupportFormFromQuery() {
+/** Hands the form the category in `?temat=`, read in the browser so the page itself stays static. Draws nothing. */
+function CategoryFromQuery({ onCategory }: { onCategory: (category: SupportCategory) => void }) {
   const temat = useSearchParams().get("temat");
-  const category = isSupportCategory(temat) ? temat : undefined;
-  return <ContactForm key={category ?? "none"} kind="support" defaultCategory={category} />;
-}
-
-export function SupportForm() {
-  return (
-    <Suspense fallback={<ContactForm kind="support" />}>
-      <SupportFormFromQuery />
-    </Suspense>
-  );
+  useEffect(() => {
+    if (isSupportCategory(temat)) onCategory(temat);
+  }, [temat, onCategory]);
+  return null;
 }

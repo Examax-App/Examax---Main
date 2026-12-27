@@ -1,29 +1,17 @@
 "use client";
 
-import { Suspense, lazy, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { FilmStage } from "@/components/hero-film/FilmStage";
 import { HeroPoster } from "@/components/hero-film/HeroPoster";
 import type { FilmTab } from "@/components/hero-film/timeline";
 import { useReducedMotion } from "@/lib/hooks";
 
 /**
- * Embeds the selected tab's loop.
- *
- * The poster — the loop's own first page, rendered on the server — is what
- * the hero shows first. The Remotion Player and the loops behind it load
- * once the visitor first moves, touches, scrolls or types (or after a few
- * seconds of stillness), so the first paint never waits on the film's code
- * and the page's opening seconds stay free for the visitor. The poster then
- * cross-fades into the playing loop, which looks the same at its first
- * frame.
- *
- * Playback is scroll-driven: the loop runs while the hero is on screen and
- * pauses once it scrolls out. Each loop plays through once and then reports
- * `onFinished`, which the tab strip uses to move on to the next tab; changing
- * tab mounts that tab's loop from its first frame. prefers-reduced-motion
- * keeps the poster.
+ * The hero's film. Its opening frame is on the page from the server; the film
+ * itself starts once the visitor first moves, touches, scrolls or types (or
+ * after a few seconds of stillness), so the page's first moments stay free.
+ * It then runs from that same frame. prefers-reduced-motion keeps the still.
  */
-const LoopPlayer = lazy(() => import("@/components/hero-film/LoopPlayer").then((m) => ({ default: m.LoopPlayer })));
-
 const ARM_EVENTS = ["pointermove", "pointerdown", "touchstart", "keydown", "scroll", "wheel"] as const;
 /** If the visitor does nothing at all, the film starts on its own after this. */
 const ARM_FALLBACK_MS = 8000;
@@ -44,23 +32,16 @@ function useArmed() {
   return armed;
 }
 
-function Poster({ tab }: { tab: FilmTab }) {
-  return (
-    <div inert className="pointer-events-none h-full w-full select-none overflow-hidden">
-      <HeroPoster tab={tab} />
-    </div>
-  );
-}
-
-export function HeroPlayer({ tab, onFinished }: { tab: FilmTab; onFinished?: () => void }) {
+export function HeroPlayer({ tab, onPart }: { tab: FilmTab; onPart: (part: FilmTab) => void }) {
   const reducedMotion = useReducedMotion();
   const armed = useArmed();
-  if (reducedMotion || !armed) return <Poster tab={tab} />;
-  // While the Player's code loads, the poster holds the frame; LoopPlayer
-  // then lays the Player over its own poster and cross-fades on its first frame.
+  // The film opens on the tab the page opened with, whichever is picked since.
+  const [opening] = useState(tab);
   return (
-    <Suspense fallback={<Poster tab={tab} />}>
-      <LoopPlayer key={tab} tab={tab} onFinished={onFinished} />
-    </Suspense>
+    // The film is a picture, not a page: nothing in it can be hovered, clicked
+    // or selected, so the pointer passes straight through it.
+    <div inert className="pointer-events-none h-full w-full select-none overflow-hidden">
+      {reducedMotion || !armed ? <HeroPoster tab={reducedMotion ? tab : opening} /> : <FilmStage opening={opening} tab={tab} onPart={onPart} />}
+    </div>
   );
 }
