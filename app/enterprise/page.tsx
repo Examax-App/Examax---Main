@@ -2,80 +2,70 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Faq } from "@/components/sections/Faq";
-import { EnterpriseHero } from "@/components/enterprise/EnterpriseHero";
-import { CoverageBand, OfferSection } from "@/components/enterprise/OfferSection";
-import { ScaleSection } from "@/components/enterprise/ScaleSection";
-import { ToolkitSection } from "@/components/enterprise/ToolkitSection";
-import { CommunitySection, EligibilitySection, PlatformCanvas, SecuritySection } from "@/components/enterprise/TrustSections";
-import { TrialBand } from "@/components/enterprise/TrialBand";
+import { StartBand } from "@/components/enterprise/StartBand";
+import { SchoolsHero } from "@/components/enterprise/SchoolsHero";
+import { ExamsBand } from "@/components/enterprise/ExamsBand";
+import { MaterialSection } from "@/components/enterprise/MaterialSection";
+import { PracticeSection } from "@/components/enterprise/PracticeSection";
+import { PolandSection } from "@/components/enterprise/PolandSection";
+import { PapersSection } from "@/components/enterprise/PapersSection";
+import { ResultSection } from "@/components/enterprise/ResultSection";
+import { SchoolSection } from "@/components/enterprise/SchoolSection";
+import { SchoolOffer } from "@/components/enterprise/SchoolOffer";
+import { AudienceSection } from "@/components/enterprise/AudienceSection";
+import { ContactBand } from "@/components/enterprise/ContactBand";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { breadcrumbStructuredData, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Dla szkół i placówek",
   description:
-    "Zadania CKE, roadmapa i Korepetytor AI dla uczniów. Panel nauczyciela i raporty klasowe są w przygotowaniu. Miesiąc pilotażu za darmo.",
+    "Zadania z arkuszy CKE, pełne arkusze na czas, roadmapa i Korepetytor AI dla uczniów. Indywidualna oferta dla szkoły.",
   path: "/enterprise",
   social: {
-    title: "Examax dla szkół — Enterprise",
+    title: "Examax dla szkół",
     description: "Przygotuj całą szkołę do egzaminu ósmoklasisty i matury.",
   },
 });
 
-/** PLACEHOLDER COPY — terms of the pilot and the licence are illustrative. */
+/** Every answer is about what exists today or what we offer by hand. Teacher accounts, class reports and school sign-in don't exist, so nothing here may promise them. */
 const FAQS = [
   {
-    question: "Co jest jeszcze w przygotowaniu?",
-    answer: "Konta dla klas, panel nauczyciela, raporty klasowe i logowanie kontem szkoły. Zakres i termin ustalamy podczas rozmowy.",
+    question: "Czy możemy zacząć od razu?",
+    answer: "Tak. Examax działa w przeglądarce, więc niczego nie trzeba instalować. Napisz, ilu uczniów przygotowujecie, a pomożemy zacząć.",
   },
   {
     question: "Kto może skorzystać z Examax dla szkół?",
-    answer: "Examax jest dla szkół podstawowych, liceów, techników oraz innych placówek przygotowujących uczniów do egzaminów CKE — od egzaminu ósmoklasisty po maturę.",
+    answer: "Szkoły podstawowe, licea, technika i inne placówki, które przygotowują uczniów do egzaminu ósmoklasisty lub matury.",
   },
   {
-    question: "Jak wygląda pilotaż?",
-    answer: "Pilotaż zaczynamy od wybranej klasy lub grupy uczniów. Przez 30 dni szkoła może sprawdzić platformę i pracę uczniów przed wdrożeniem na większą skalę.",
+    question: "Jak otrzymać ofertę?",
+    answer: "Napisz do nas przez formularz na tej stronie. Podaj liczbę uczniów i egzamin, a odpowiemy z indywidualną ofertą.",
   },
   {
-    question: "Jak liczona jest cena?",
-    answer: "Cena zależy od liczby uczniów, klas oraz zakresu wdrożenia. Przygotowujemy indywidualną ofertę na cały okres przygotowania do egzaminów.",
+    question: "Od czego zależy cena?",
+    answer: "Od liczby uczniów i klas oraz zakresu wdrożenia. Ofertę przygotowujemy indywidualnie, na cały okres przygotowań do egzaminu.",
   },
   {
     question: "Jak chronicie dane uczniów?",
-    answer: "Dane uczniów przetwarzamy zgodnie z RODO. Zakres danych ograniczamy do informacji potrzebnych do działania platformy, a szkoła zachowuje kontrolę nad dostępem do kont i wyników.",
+    answer: "Baza danych znajduje się w Irlandii, a każdy uczeń widzi tylko swoje dane. Od dostawców AI wymagamy, by nie używali ich do trenowania modeli. Szczegóły opisuje polityka prywatności.",
   },
   {
     question: "Czy uczniowie potrzebują osobnych kont?",
-    answer: "Tak, każdy uczeń ma własne konto Examax. Logowanie kontem szkoły jest w przygotowaniu.",
+    answer: "Tak. Dzięki temu każdy ma własny plan nauki, wyniki i historię treningów.",
   },
   {
     question: "Czy nauczyciel widzi rozmowy ucznia z Korepetytorem AI?",
-    answer: "Nie. Panel nauczyciela, który przygotowujemy, pokaże wyniki i postępy uczniów, ale rozmowy z Korepetytorem AI pozostaną prywatne.",
+    answer: "Nie. Nauczyciel nie ma dostępu do rozmów ucznia z Korepetytorem AI.",
   },
   {
-    question: "Co się dzieje po roku szkolnym?",
-    answer: "Po zakończeniu roku szkolnego szkoła może przedłużyć licencję na kolejny okres przygotowań. Historia nauki uczniów pozostaje dostępna zgodnie z zasadami korzystania z platformy.",
+    question: "Co dzieje się po zakończeniu roku szkolnego?",
+    answer: "Szkoła może przedłużyć dostęp na kolejny rok. Konto i historia nauki pozostają, dopóki uczeń ich nie usunie.",
   },
 ];
 
 /**
- * The enterprise route — "Dla Instytucji" in the navbar. dub.co/startups and
- * dub.co/enterprise merged into one page (`DesignRules/forInstitutions.png`,
- * both pages read off their live DOM on 2026-10-01):
- *
- *   startups   hero + "Acme" canvas        → EnterpriseHero
- *   startups   "Migrated off …" band       → CoverageBand
- *   startups   plan box + day-strip terms  → OfferSection #offer
- *   enterprise scalability, support, SSO   → ScaleSection #scale
- *   startups   partner program stack       → ToolkitSection #toolkit
- *   enterprise data security               → SecuritySection #security
- *   enterprise open source                 → CommunitySection #community
- *   startups   program eligibility         → EligibilitySection #eligibility
- *   startups   "Start where great …" canvas→ PlatformCanvas
- *   startups   FAQ                         → Faq
- *   enterprise trial band (form left out)  → TrialBand #trial
- *
- * The references' customer quotes are left out (no real testimonials yet).
+ * /enterprise, "Dla szkół" in the navbar: what students get, the offer and the sales form at the end.
  */
 export default function EnterprisePage() {
   return (
@@ -89,17 +79,19 @@ export default function EnterprisePage() {
       </a>
       <Navbar />
       <main id="main" className="flex-1 bg-white">
-        <EnterpriseHero />
-        <CoverageBand />
-        <OfferSection />
-        <ScaleSection />
-        <ToolkitSection />
-        <SecuritySection />
-        <CommunitySection />
-        <EligibilitySection />
-        <PlatformCanvas />
+        <SchoolsHero />
+        <ExamsBand />
+        <MaterialSection />
+        <PolandSection />
+        <PracticeSection />
+        <PapersSection />
+        <ResultSection />
+        <SchoolSection />
+        <SchoolOffer />
+        <AudienceSection />
+        <StartBand />
         <Faq items={FAQS} className="col-rules-fade" />
-        <TrialBand />
+        <ContactBand />
       </main>
       <Footer />
     </>

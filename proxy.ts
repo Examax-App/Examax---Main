@@ -1,9 +1,17 @@
 import { DASHBOARD_ENABLED } from "@/lib/dashboard/enabled";
+import { failedOnTheWay, hasSessionCookie, noConnection } from "@/lib/dashboard/noConnection";
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { updateSession } from "@/lib/supabase/proxy";
 import { hasSupabaseEnv, sessionCookieOptions, supabaseEnv } from "@/lib/supabase/env";
 import { providerErrorReason } from "@/lib/auth/redirect";
+
+/**
+ * How long /dashboard waits for the sign-in service in development, where Supabase's own client would try a refresh again
+ * for about 30 seconds. Never in production: an answer that left before a slow refresh ended would go without the new
+ * session, and the browser would keep a used refresh token.
+ */
+const ANSWER_WITHIN = 5000;
 
 /**
  * Runs before the account pages only (and /dashboard, an account page in
@@ -35,6 +43,26 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // A browser holding a session gets the calm "no connection" page when the check fails on its way (27 Dec 2026): that
+  // says nothing about the session, which stays as it is. Everything else goes as before.
+  if (DASHBOARD_ENABLED && pathname.startsWith("/dashboard") && hasSessionCookie(request)) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      if (process.env.NODE_ENV !== "development") return await check(request);
+      const tooLate = new Promise<NextResponse>((resolve) => (timer = setTimeout(() => resolve(noConnection(request)), ANSWER_WITHIN)));
+      return await Promise.race([check(request), tooLate]);
+    } catch (error) {
+      if (failedOnTheWay(error)) return noConnection(request);
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return check(request);
+}
+
+async function check(request: NextRequest) {
+  const { pathname } = request.nextUrl;
   const response = await updateSession(request);
   // Where the dashboard is on (E4): /dashboard without a session is the site's own 404, as an address that never existed. Nothing of
   // the dashboard streams (its loading screens render alongside its layout, so the layout alone can't hide them). The
@@ -42,18 +70,25 @@ export async function proxy(request: NextRequest) {
   if (DASHBOARD_ENABLED && pathname.startsWith("/dashboard") && !response.headers.has("location")) {
     const host = request.nextUrl.hostname;
     const devStudent = process.env.NODE_ENV === "development" && (host === "localhost" || host === "127.0.0.1") && request.cookies.get("examax-dev-student")?.value === "1";
-    if (!devStudent && !(await signedIn(request))) return NextResponse.rewrite(new URL("/_dashboard-not-found", request.url));
+    const session = devStudent ? "valid" : await signedIn(request);
+    if (session === "unknown" && hasSessionCookie(request)) {
+      const screen = noConnection(request);
+      // A session refreshed a moment ago must still reach the browser.
+      for (const cookie of response.cookies.getAll()) screen.cookies.set(cookie);
+      return screen;
+    }
+    if (session !== "valid") return NextResponse.rewrite(new URL("/_dashboard-not-found", request.url));
   }
   return response;
 }
 
-/** Whether the request carries a valid session, read after updateSession refreshed it onto the request's cookies. */
-async function signedIn(request: NextRequest) {
-  if (!hasSupabaseEnv) return false;
+/** The request's session, read after updateSession refreshed it onto the request's cookies; `unknown`: the question failed on its way. */
+async function signedIn(request: NextRequest): Promise<"valid" | "none" | "unknown"> {
+  if (!hasSupabaseEnv) return "none";
   const { url, publishableKey } = supabaseEnv();
   const supabase = createServerClient(url, publishableKey, { cookieOptions: sessionCookieOptions, cookies: { getAll: () => request.cookies.getAll(), setAll: () => {} } });
-  const { data } = await supabase.auth.getClaims();
-  return Boolean(data?.claims);
+  const { data, error } = await supabase.auth.getClaims();
+  return data?.claims ? "valid" : failedOnTheWay(error) ? "unknown" : "none";
 }
 
 export const config = {

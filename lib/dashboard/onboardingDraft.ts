@@ -6,8 +6,8 @@ import { z } from "zod";
  * its own column; the last name, the age and the photo are asked again: SCHEMA.md §1, L4 9 Dec 2026), at most 4 KB, cleared by the database once the onboarding
  * isn't pending (SCHEMA.md §4 profiles).
  *
- * The step a draft names is never trusted on its own: `resumeAt` opens the first step whose required answer is
- * missing, so a draft can't skip a question, and the finish still writes every answer through the usual checks.
+ * The step a draft names is never trusted on its own: `resumeAt` and, after the profile, `continueAt` open the first
+ * step whose required answer is missing, so a draft can't skip a question, and the finish still writes every answer through the usual checks.
  */
 
 /** The steps a draft can resume at, in the onboarding's order ("welcome" is the start; "preparing" and "ready" follow a finished plan step). */
@@ -49,18 +49,21 @@ export function readDraft(value: unknown): OnboardingDraft | null {
   return parsed.success ? parsed.data : null;
 }
 
-/**
- * Where a draft resumes: the step it names, or the first step before it whose required answer is missing. Required:
- * the first name and the age, which a draft never holds (profile), the exam, the matura's level, the extended subject, the date (unless still
- * choosing an exam) and the confidence; the rest may be skipped in the onboarding itself.
- */
+/** Where a draft opens: always the profile step, as the age it asks for is never in a draft. `continueAt` says what follows it. */
 export function resumeAt(draft: OnboardingDraft): DraftStep {
+  return DRAFT_STEPS.indexOf(draft.step) > DRAFT_STEPS.indexOf("profile") ? "profile" : draft.step;
+}
+
+/**
+ * Where a resumed onboarding goes once the profile is filled in: the step the draft names, or the first step before it
+ * whose required answer is missing. Required: the exam, the matura's level, the extended subject, the date (unless
+ * still choosing an exam) and the confidence; the rest may be skipped in the onboarding itself.
+ */
+export function continueAt(draft: OnboardingDraft): DraftStep {
   const target = DRAFT_STEPS.indexOf(draft.step);
   const a = draft.answers;
   const matura = a.exam === "matura";
   const missing: Array<[DraftStep, boolean]> = [
-    // The age is never kept, so the profile step asks it again.
-    ["profile", true],
     ["exam", !a.exam],
     ["level", matura && !a.level],
     ["subject", matura && a.level === "extended" && !a.extendedSubject],

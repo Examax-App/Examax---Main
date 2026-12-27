@@ -236,7 +236,7 @@ export function HomeView() {
           <PaperThumb paper={paper} />
           <span className="mt-3 truncate text-sm font-medium text-charcoal">{paperName(paper)}</span>
           <span className="truncate text-[13px] tabular-nums text-fog">
-            {paper.minutes} min · {paperTaskCount(paper)} zadań
+            {paper.minutes} min · {tasks(paperTaskCount(paper))}
           </span>
         </Link>
       ) : null}

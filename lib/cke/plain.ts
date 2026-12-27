@@ -95,9 +95,13 @@ export function plainTex(tex: string): string {
   return out.replace(/\s{2,}/g, " ");
 }
 
-/** A CKE Markdown snippet as one plain line: maths written out, images, emphasis and line breaks gone. */
+/** Maths first, so a "<" inside it is never read as a tag; then the only HTML tags the bank's texts use. */
+const MATHS_OR_TAG = /(\$\$[^$]+\$\$|\$[^$]+\$|\\\([^]*?\\\))|<br\s*\/?>|<\/?[iu]>/gi;
+
+/** A CKE Markdown snippet as one plain line: maths written out, images, emphasis, formatting tags and line breaks gone. */
 export function plainLine(text: string): string {
   return text
+    .replace(MATHS_OR_TAG, (match, maths?: string) => maths ?? (/^<br/i.test(match) ? " " : ""))
     .replace(/!\[[^\]]*\]\(asset:\d+\)/g, "")
     .replace(/\$\$([^$]+)\$\$/g, (_, tex: string) => plainTex(tex))
     .replace(/\$([^$]+)\$/g, (_, tex: string) => plainTex(tex))

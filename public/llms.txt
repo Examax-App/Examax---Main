@@ -8,7 +8,7 @@ Status: Examax 1.0. Konto założysz na https://examax.app/signup, a nowości op
 
 - Uczniowie przygotowujący się do egzaminu ósmoklasisty (E8) i matury (poziom podstawowy i rozszerzony).
 - Przedmioty: matematyka, język polski, język angielski (w tym matura ustna z polskiego i angielskiego). Biologia, chemia i historia pojawią się później.
-- Szkoły i placówki: licencja Enterprise z panelem nauczyciela.
+- Szkoły i placówki: dostęp dla uczniów, indywidualna oferta.
 
 ## Co robi Examax
 
