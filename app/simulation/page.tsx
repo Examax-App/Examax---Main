@@ -36,7 +36,7 @@ export const metadata: Metadata = pageMetadata({
  * layout reference only), section for section and in the same order, in the
  * simulation's lavender where dub runs blue and green:
  *
- *   hero + portrait card               → SimulationHero (the learner and the sheet she handed in)
+ *   hero + portrait card               → SimulationHero (its own design since 27 Dec 2026: a task solved by hand, its graph, pens to draw with)
  *   creator logo strip                 → ExamBand       (the exams, by their official marks)
  *   Short links are essential          → SheetSection   #sheet (clock, tools, sessions, log)
  *   Gain deeper audience insights      → ReportSection  #report (the report dashboard, 4-up)
