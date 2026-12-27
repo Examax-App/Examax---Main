@@ -9,8 +9,8 @@ import { FrameBridge } from "@/components/hero-film/frame-bridge";
  * bridge that feeds it frames. The films' markup itself is Remotion-free (it
  * draws with hero-film/anim.ts), so their posters render on the server and in
  * the first load without Remotion's runtime; this module — and Remotion with
- * it — is imported lazily, once the film is near the screen. LoopPlayer does
- * the same for the landing hero.
+ * it — is imported lazily, once the film is near the screen. The
+ * landing hero runs without Remotion (FilmStage).
  */
 
 function Composition({ film: Film }: { film: React.ComponentType }) {

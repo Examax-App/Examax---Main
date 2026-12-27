@@ -70,7 +70,8 @@ export function TrainingPreview() {
           return (
             <div key={question.topic} className="h-[60px] w-[180px] p-[3px]">
               <div className="flex size-full select-none overflow-hidden rounded border border-paper-mist bg-white">
-                <div className="grid aspect-square h-full place-items-center bg-white">
+                {/* The marks are never recoloured, so on the dark menu they stand on a light tile. */}
+                <div className="grid aspect-square h-full place-items-center bg-white [.menu-dark_&]:bg-[#fafafa]">
                   {question.exam === "matura" ? <MaturaIcon className="h-[20px] w-[28px]" /> : <E8Icon className="h-[18px] w-[26px]" />}
                 </div>
                 <div className="flex h-full flex-col justify-between border-l border-paper-mist px-2 py-1.5">
@@ -226,7 +227,7 @@ export function ProgressPreview({ color }: { color: string }) {
                     <span className="flex items-center gap-1.5 rounded-full border border-ash bg-white px-1.5 py-0.5 text-xs text-charcoal">
                       {/* Polish flag, drawn: white over red. */}
                       <span className="flex h-2.5 w-3 flex-col overflow-hidden rounded-sm border-[0.5px] border-black/15">
-                        <span className="flex-1 bg-white" />
+                        <span className="flex-1 bg-[#fff]" />
                         <span className="flex-1 bg-[#dc143c]" />
                       </span>
                       PL

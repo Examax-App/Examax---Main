@@ -27,7 +27,7 @@ function dashboardTheme() {
  * same frame, and the navigation runs under it: the router swaps the pages within one document, so the dashboard's own
  * screen carries on from this one (EntryScreen.tsx). A click with a modifier key opens a tab, as any link does.
  */
-export function EnterButton({ size, className }: { size?: "nav"; className?: string }) {
+export function EnterButton({ size, variant = "primary", className }: { size?: "nav"; variant?: "primary" | "inverted"; className?: string }) {
   const router = useRouter();
   const [theme, setTheme] = useState<"light" | "dark" | "system" | null>(null);
   const [navigating, startNavigation] = useTransition();
@@ -68,7 +68,7 @@ export function EnterButton({ size, className }: { size?: "nav"; className?: str
 
   return (
     <>
-      <Button href={AFTER_SIGN_IN} variant="primary" size={size} className={className} onClick={TO_DASHBOARD ? onClick : undefined}>
+      <Button href={AFTER_SIGN_IN} variant={variant} size={size} className={className} onClick={TO_DASHBOARD ? onClick : undefined}>
         Przejdź do panelu
       </Button>
       {covered || toast

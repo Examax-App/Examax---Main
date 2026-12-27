@@ -26,13 +26,12 @@ export function enter(frame: number, delay = 0, { duration = 18, offset = 6 } = 
 }
 
 /**
- * A page's life inside a loop: arrives at `from`, leaves at `to`. The exit is
- * a quick fade, as in the reference, where the old page clears before the new
- * one staggers in.
+ * A page's parts as it opens after a click: already there on the first frame,
+ * settled a quarter of a second later, so the panel is never empty.
  */
-export function pageOpacity(frame: number, from: number, to: number, out = 6): number {
-  if (frame < from || frame >= to) return 0;
-  return interpolate(frame, [to - out, to], [1, 0], clamp);
+export function settle(frame: number, delay = 0) {
+  const t = ramp(frame, delay, 7);
+  return { opacity: 0.7 + 0.3 * t, transform: `translateY(${(1 - t) * 4}px)` };
 }
 
 /** A value that eases from `a` to `b` between two frames. */

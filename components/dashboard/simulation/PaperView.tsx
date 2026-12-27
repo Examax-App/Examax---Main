@@ -298,7 +298,7 @@ function ExaminerBox({ number, max, given, ai = false }: { number: number; max: 
     <table className="ml-auto shrink-0 border-collapse text-center text-[10px] leading-tight">
       <tbody>
         <tr>
-          <td rowSpan={2} className="w-16 border border-[#9a9a9a] bg-[#e6e6e6] px-1 py-1 font-semibold">
+          <td rowSpan={2} className="w-16 whitespace-nowrap border border-[#9a9a9a] bg-[#e6e6e6] px-1 py-1 font-semibold">
             Wypełnia
             <br />
             egzaminator

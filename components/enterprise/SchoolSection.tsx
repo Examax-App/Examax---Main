@@ -115,7 +115,7 @@ const YEARS = [
   ...[2022, 2021, 2020, 2019].map((year) => ({ mark: E8Icon, year, tint: "from-[#dcfce7]" })),
 ];
 
-function YearsPicture() {
+export function YearsPicture() {
   return (
     <div className="grid w-full max-w-[290px] grid-cols-4 gap-1.5 [mask-image:linear-gradient(to_bottom,#000_55%,transparent_108%)]">
       {YEARS.map((paper, index) => (

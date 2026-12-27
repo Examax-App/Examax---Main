@@ -88,11 +88,11 @@ const PROSE_LINKS =
 export type FeatureCellData = {
   title: string;
   description: React.ReactNode;
-  cta: { label: string; href: string };
+  cta?: { label: string; href: string };
   visual: React.ReactNode;
 };
 
-/** One cell of the grid: the picture, then its title, a line and a quiet action. */
+/** One cell of the grid: the picture, then its title, a line and, if it leads somewhere, a quiet action. */
 export function FeatureCell({ cell, delay = 0 }: { cell: FeatureCellData; delay?: number }) {
   return (
     <Reveal delay={delay} className="relative flex flex-col gap-10 px-4 py-6 sm:px-10 sm:py-14">
@@ -102,11 +102,31 @@ export function FeatureCell({ cell, delay = 0 }: { cell: FeatureCellData; delay?
         <div className={cn("mt-1 text-fog", PROSE_LINKS)}>
           <p>{cell.description}</p>
         </div>
-        <Link href={cell.cta.href} className={cn(CTA_CLASS, "mt-3")}>
-          {cell.cta.label}
-        </Link>
+        {cell.cta ? (
+          <Link href={cell.cta.href} className={cn(CTA_CLASS, "mt-3")}>
+            {cell.cta.label}
+          </Link>
+        ) : null}
       </div>
     </Reveal>
+  );
+}
+
+/** Five cells: two large over three small, so no row is left half empty. */
+export function FiveCells({ cells }: { cells: FeatureCellData[] }) {
+  return (
+    <>
+      <div className="grid grid-cols-1 divide-ash border-t border-ash max-md:divide-y md:grid-cols-2 md:divide-x">
+        {cells.slice(0, 2).map((cell, index) => (
+          <FeatureCell key={cell.title} cell={cell} delay={index * 80} />
+        ))}
+      </div>
+      <div className="grid grid-cols-1 divide-ash border-t border-ash max-lg:divide-y lg:grid-cols-3 lg:divide-x">
+        {cells.slice(2).map((cell, index) => (
+          <FeatureCell key={cell.title} cell={cell} delay={index * 80} />
+        ))}
+      </div>
+    </>
   );
 }
 

@@ -680,7 +680,7 @@ function SimulationLoop() {
         <Sketch frame={frame} />
       </div>
 
-      <Cursor keys={KEYS} />
+      <Cursor keys={KEYS} fps={FPS} traced />
     </AbsoluteFill>
   );
 }

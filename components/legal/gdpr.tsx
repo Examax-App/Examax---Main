@@ -1,6 +1,6 @@
 import Link from "@/components/ui/Link";
 import type { LegalSection } from "@/components/legal/LegalDocument";
-import { Mail, Owner } from "@/components/legal/owner";
+import { Mail } from "@/components/legal/owner";
 
 /*
  * The GDPR notice (RODO) at /legal/gdpr, in the owner's own words (supplied
@@ -38,8 +38,6 @@ export const GDPR_SECTIONS: LegalSection[] = [
     title: "Administrator danych osobowych",
     body: (
       <>
-        <p>Administratorem danych osobowych użytkowników jest:</p>
-        <Owner />
         <p>Kontakt w sprawach dotyczących ochrony danych osobowych:</p>
         <p>
           <Mail />

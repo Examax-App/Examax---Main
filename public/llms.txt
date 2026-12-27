@@ -44,6 +44,7 @@ Szczegóły: https://examax.app/pricing. Te same ceny dla matury i egzaminu ósm
 - [O nas](https://examax.app/about)
 - [Dla szkół i placówek](https://examax.app/enterprise)
 - [Aktualności](https://examax.app/updates)
+- [Marka](https://examax.app/brand): logo, kolory, zrzuty ekranu i zasady pisania nazwy
 - [Kontakt](https://examax.app/contact)
 
 ## In English

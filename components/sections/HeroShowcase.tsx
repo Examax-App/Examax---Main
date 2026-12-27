@@ -22,8 +22,8 @@ type HeroTab = {
 };
 
 /**
- * Each tab plays its own loop of the dashboard (see `components/hero-film`),
- * and the strip opens on Roadmapa. The third tab mirrors the Product menu's
+ * The tabs are the parts of one film of the dashboard (see
+ * `components/hero-film`), and the strip opens on Roadmapa. The third tab mirrors the Product menu's
  * third card: Śledzenie postępów, with the same tangerine progress badge.
  */
 const tabs: HeroTab[] = [
@@ -90,18 +90,8 @@ function useBracketReveal() {
  */
 export function HeroShowcase() {
   const [active, setActive] = useState<FilmTab>("roadmap");
+  // A visitor's pick, or the film's own click on the next page in its sidebar.
   const goToScene = useCallback((key: FilmTab) => setActive(key), []);
-  // When a loop has played through once, hand over to the next tab in strip
-  // order, so the hero runs as one continuous preview. A click jumps to that
-  // tab's loop and the cycle carries on from there.
-  const advance = useCallback(
-    () =>
-      setActive((current) => {
-        const index = tabs.findIndex((tab) => tab.key === current);
-        return tabs[(index + 1) % tabs.length].key;
-      }),
-    [],
-  );
   const tabRefs = useRef<Partial<Record<FilmTab, HTMLButtonElement | null>>>({});
 
   const onKeyDown = (event: React.KeyboardEvent) => {
@@ -226,7 +216,7 @@ export function HeroShowcase() {
           so the window has not moved.
 
           The panel carries the film's own aspect ratio instead of a fixed
-          height, so the Player never letterboxes and the window fills the
+          height, so the film never letterboxes and the window fills the
           content column at every width. */}
       <Container className="relative pt-9 md:pt-[50px]">
         <div
@@ -235,7 +225,7 @@ export function HeroShowcase() {
           aria-labelledby={`hero-tab-${active}`}
           className="aspect-[1200/640] w-full overflow-hidden"
         >
-          <HeroPlayer tab={active} onFinished={advance} />
+          <HeroPlayer tab={active} onPart={goToScene} />
         </div>
       </Container>
 
@@ -244,17 +234,16 @@ export function HeroShowcase() {
           title, button) and leaves the film visible above it. */}
       <div className="pointer-events-none absolute inset-x-4 bottom-4 z-20 sm:inset-x-auto sm:bottom-6 sm:left-1/2 sm:w-full sm:max-w-2xl sm:-translate-x-1/2">
         <div
-          key={active}
           role="status"
           aria-live="polite"
-          className="animate-view-swap pointer-events-auto flex items-center gap-3 rounded-cards bg-charcoal p-2 pl-2.5 text-white shadow-md sm:gap-4 sm:rounded-largecards sm:p-3.5 sm:pl-5"
+          className="pointer-events-auto flex items-center gap-3 rounded-cards bg-charcoal p-2 pl-2.5 text-white shadow-md sm:gap-4 sm:rounded-largecards sm:p-3.5 sm:pl-5"
         >
           <span className="grid size-8 shrink-0 place-items-center rounded-buttons bg-white/10 sm:size-10 sm:rounded-cards">
             {/* One colour for every tab: the card is monochrome, the tab
                 strip above carries the accents. */}
-            <activeTab.icon className="size-4 text-white sm:size-5" aria-hidden />
+            <activeTab.icon key={active} className="animate-view-swap size-4 text-white sm:size-5" aria-hidden />
           </span>
-          <div className="min-w-0 flex-1">
+          <div key={active} className="animate-view-swap min-w-0 flex-1">
             <p className="truncate text-body font-semibold leading-tight sm:text-body-lg">
               {activeTab.title}
             </p>

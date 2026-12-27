@@ -2,10 +2,17 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { AgentsHero } from "@/components/agents/AgentsHero";
-import { TeamSection } from "@/components/agents/TeamSection";
-import { WorkSection } from "@/components/agents/WorkSection";
-import { GridSection } from "@/components/roadmap/sections";
+import { AiHero } from "@/components/agents/AiHero";
+import { AskSection } from "@/components/agents/AskSection";
+import { RoadmapSection } from "@/components/agents/RoadmapSection";
+import { KnowsSection } from "@/components/agents/KnowsSection";
+import { TaskSection } from "@/components/agents/TaskSection";
+import { GridOfFive } from "@/components/agents/GridOfFive";
+import { BuilderSection } from "@/components/agents/BuilderSection";
+import { AbilitySection } from "@/components/agents/AbilitySection";
+import { StartCards } from "@/components/agents/StartCards";
+import { agentFaqs } from "@/components/agents/questions";
+import { Faq } from "@/components/sections/Faq";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { breadcrumbStructuredData, pageMetadata } from "@/lib/seo";
 
@@ -25,24 +32,7 @@ export const metadata: Metadata = pageMetadata({
   social: { description: "Korepetytor, który nie odrabia za Ciebie: prowadzi krok po kroku, aż umiesz to zrobić sam." },
 });
 
-/**
- * The Korepetytor AI route — the destination behind the navbar's
- * "Korepetytor AI" card and the footer's link (both went to the landing's
- * `#agent` band before).
- *
- * Built from his Grok Bot capture (`DesignRules/agents.png`: the team's
- * faces floating over a centred headline, the app window under it), on the
- * dub page frame the rest of the site uses. (A first set of bands —
- * comparison, abilities, mobile, Pro — was cut on 2026-10-02; the two
- * after the builder were added on 2026-10-03; the control band and half of
- * the work grid were removed the same day.)
- *
- *   hero: floating team + live window → AgentsHero
- *   your agents: builder + list       → TeamSection #team
- *   how they work                     → WorkSection #work
- *   the agent at work: Remotion film  → FilmSection, off the page since 23 Dec 2026: it shows routines the app does not have
- *   closing band                      → CtaBand
- */
+/** Korepetytor AI, built from ready dub.co sections (docs/private/brief-2026-12-27-AI-PAGE.md); what it says about the product is proven in the brief's facts list. */
 export default function AgentsPage() {
   return (
     <>
@@ -55,14 +45,19 @@ export default function AgentsPage() {
       </a>
       <Navbar />
       <main id="main" className="flex-1 bg-white">
-        <AgentsHero />
-        <TeamSection />
-        <WorkSection />
-        {/* The reference's empty ruled strip between the last band and the CTA notch */}
-        <GridSection innerClassName="h-12" />
+        <AiHero />
+        <AskSection />
+        <RoadmapSection />
+        <KnowsSection />
+        <TaskSection />
+        <GridOfFive />
+        <BuilderSection />
+        <AbilitySection />
+        <StartCards />
+        <Faq items={agentFaqs} className="border-t-0" />
         <CtaBand
-          title="Ucz się z pomocą AI, nie zamiast siebie"
-          sub="Korepetytor AI tłumaczy, pyta i sprawdza. Rozwiązania i wnioski zostają Twoje — tak jak na egzaminie."
+          title="Ucz się z pomocą AI, nie zamiast siebie"
+          sub="Pierwsze pytanie zadasz za darmo."
         />
       </main>
       <Footer />

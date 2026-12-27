@@ -1,6 +1,6 @@
 import Link from "@/components/ui/Link";
 import { LegalTable, type LegalSection } from "@/components/legal/LegalDocument";
-import { Mail, Owner } from "@/components/legal/owner";
+import { Mail } from "@/components/legal/owner";
 
 /*
  * The privacy policy at /legal/privacy, in the owner's own words (supplied
@@ -49,8 +49,6 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     title: "Administrator danych",
     body: (
       <>
-        <p>Administratorem danych osobowych użytkowników jest:</p>
-        <Owner />
         <p>Kontakt w sprawach dotyczących prywatności oraz danych osobowych:</p>
         <p>
           <Mail />
