@@ -59,7 +59,7 @@ import { useAccount } from "@/lib/dashboard/account";
 import { useAccountEmail } from "@/lib/dashboard/accountEmail";
 import { PasskeyAnnouncement } from "@/components/dashboard/PasskeyAnnouncement";
 import { signOutAndLeave } from "@/lib/dashboard/session";
-import { DRAFT_STEPS, resumeAt, type DraftAnswers, type DraftStep, type OnboardingDraft } from "@/lib/dashboard/onboardingDraft";
+import { DRAFT_STEPS, continueAt, resumeAt, type DraftAnswers, type DraftStep, type OnboardingDraft } from "@/lib/dashboard/onboardingDraft";
 import type { MeOp } from "@/lib/dashboard/data/me";
 import { UNCONFIRMED, confirmPayment } from "@/lib/dashboard/confirmCheckout";
 import { clearCheckoutOpened, markCheckoutOpened, syncAgain } from "@/lib/dashboard/stripeSync";
@@ -239,8 +239,8 @@ export function OnboardingView({
   // A draft saved at the old full-page passkey step (before 6 Dec 2026) opens on the plan, where the passkey popup now sits.
   const [saved] = useState(() => {
     if (!resume?.draft) return null;
-    const at = resumeAt(resume.draft);
-    return { answers: resume.draft.answers, at: (at === "passkey" ? "plan" : at) as Step };
+    const own = (at: DraftStep) => (at === "passkey" ? "plan" : at);
+    return { answers: resume.draft.answers, at: own(resumeAt(resume.draft)), then: own(continueAt(resume.draft)) };
   });
   const a: DraftAnswers = saved?.answers ?? {};
 
@@ -251,6 +251,8 @@ export function OnboardingView({
   /** The step this visit opened on. */
   const [firstStep] = useState(step);
   const reached = useRef(new Set<Step>(finished ? ["plan"] : saved ? pathTo(returning ? "plan" : opening!, { exam: a.exam ?? "matura", level: a.level ?? "basic" }) : ["welcome"]));
+  /** Resumed on the profile step: the step the student had reached, where "Dalej" goes. Null once it went there, or with nothing to go back to. */
+  const [resumeTo, setResumeTo] = useState(opening === "profile" && saved && saved.then !== "profile" ? saved.then : null);
   /** Set when a step was opened from the summary: finishing it goes back there. */
   const [editing, setEditing] = useState(false);
   /** The finish celebrates on arrival from "preparing", not on returns from the summary's "Zmień". */
@@ -332,7 +334,7 @@ export function OnboardingView({
     if (!resume || finished || savedAs.current !== null || !(DRAFT_STEPS as readonly string[]).includes(step)) return;
     const timer = window.setTimeout(() => {
       const answers = toDraftAnswers({ status, exam, level, extendedSubject, dateChoice, otherDate, confidence, known, source, reminders, plan, period });
-      const ops: MeOp[] = [{ op: "onboardingDraft", draft: { step: step as DraftStep, answers } }];
+      const ops: MeOp[] = [{ op: "onboardingDraft", draft: { step: step === "profile" && resumeTo ? resumeTo : (step as DraftStep), answers } }];
       const name = tidyName(firstName).slice(0, 40);
       if (isPersonName(name) && name !== savedName.current) {
         ops.unshift({ op: "profile", firstName: name });
@@ -342,7 +344,7 @@ export function OnboardingView({
       if (!sendOps(ops)) void fetch("/api/dashboard/me", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ops }), keepalive: true }).catch(() => undefined);
     }, 800);
     return () => window.clearTimeout(timer);
-  }, [resume, finished, step, firstName, age, status, exam, level, extendedSubject, dateChoice, otherDate, confidence, known, source, reminders, plan, period]);
+  }, [resume, finished, step, resumeTo, firstName, age, status, exam, level, extendedSubject, dateChoice, otherDate, confidence, known, source, reminders, plan, period]);
 
   /** The step after `from`: the flow's order, or straight back to the summary when editing from it. */
   const advance = (from: Step, next: Step) => {
@@ -354,6 +356,18 @@ export function OnboardingView({
       return;
     }
     go(next);
+  };
+
+  /** From the profile step: on to the exam, or, resumed, to the step reached before, with the ones between put into the history so Back walks through them. */
+  const leaveProfile = () => {
+    if (!resumeTo) return advance("profile", "exam");
+    const path = pathTo(resumeTo, { exam, level });
+    for (const seen of path.slice(path.indexOf("profile") + 1, -1)) {
+      reached.current.add(seen);
+      window.history.pushState(null, "", `?krok=${seen}`);
+    }
+    setResumeTo(null);
+    go(resumeTo);
   };
 
   const edit = (target: Step) => {
@@ -662,7 +676,7 @@ export function OnboardingView({
               onAvatar={setAvatar}
               status={status}
               onStatus={setStatus}
-              onNext={() => advance("profile", "exam")}
+              onNext={leaveProfile}
             />
           ) : null}
 

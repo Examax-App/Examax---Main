@@ -24,6 +24,9 @@ const CHIPS = {
   result: { icon: TrendingUp, gradient: "bg-gradient-to-br from-orange-600 to-amber-500 text-amber-500", tilt: "-rotate-[20deg]" },
 } satisfies Record<string, Chip>;
 
+/** From 768px up a chip stays with the word after it, a dash with the word before it, and "od" with the word after it. */
+const TOGETHER = "md:whitespace-nowrap";
+
 function HeadingChip({ chip }: { chip: Chip }) {
   const Icon = chip.icon;
   return (
@@ -53,20 +56,31 @@ export function AboutHero() {
         <div aria-hidden className="pointer-events-none absolute inset-0 border-x border-ash [mask-image:linear-gradient(transparent,black)]" />
 
         <div className="relative px-2.5 py-16 text-center">
-          <div className="mx-auto max-w-[420px] sm:max-w-[500px] md:max-w-[660px]">
+          <div className="mx-auto max-w-[420px] sm:max-w-[500px] md:max-w-[860px]">
             <h1
               id="about-heading"
-              className="animate-slide-up-fade mt-5 text-pretty text-center font-satoshi text-4xl font-medium !leading-tight text-charcoal sm:text-5xl"
+              className="animate-slide-up-fade mt-5 text-pretty text-center font-satoshi md:text-balance text-4xl font-medium !leading-tight text-charcoal sm:text-5xl"
               style={{ "--offset": "20px" } as React.CSSProperties}
             >
-              Przygotuj się <HeadingChip chip={CHIPS.learner} /> do egzaminów CKE w&nbsp;jednym miejscu — <HeadingChip chip={CHIPS.exam} /> rozwiązuj
-              zadania, <HeadingChip chip={CHIPS.result} /> rozumiej swoje błędy i&nbsp;widzisz, co zrobić dalej.
+              Przygotuj się{" "}
+              <span className={TOGETHER}>
+                <HeadingChip chip={CHIPS.learner} /> do
+              </span>{" "}
+              egzaminów CKE w&nbsp;jednym <span className={TOGETHER}>miejscu —</span>{" "}
+              <span className={TOGETHER}>
+                <HeadingChip chip={CHIPS.exam} /> rozwiązuj
+              </span>{" "}
+              zadania,{" "}
+              <span className={TOGETHER}>
+                <HeadingChip chip={CHIPS.result} /> rozumiej
+              </span>{" "}
+              swoje błędy i&nbsp;sprawdzaj, co zrobić dalej.
             </h1>
             <p
-              className="animate-slide-up-fade mx-auto mt-5 w-full max-w-md text-pretty text-xl text-fog"
+              className="animate-slide-up-fade mx-auto mt-5 w-full max-w-md text-pretty text-xl text-fog md:max-w-[700px] md:text-balance"
               style={{ "--delay": "100ms" } as React.CSSProperties}
             >
-              Budujemy miejsce, w którym każdy uczeń może przygotować się do egzaminu z jasnym planem — od pierwszej diagnozy do ostatniego arkusza.
+              Budujemy miejsce, w którym każdy uczeń może przygotować się do egzaminu z jasnym <span className={TOGETHER}>planem —</span> <span className={TOGETHER}>od pierwszej</span> diagnozy do ostatniego arkusza.
             </p>
             <div
               className="animate-slide-up-fade relative mx-auto mt-10 flex max-w-fit"

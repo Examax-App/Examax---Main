@@ -13,7 +13,7 @@ import { useTrainingBuilder } from "@/components/dashboard/TrainingBuilder";
 import { Button, ButtonLink, Card, EmptyState, FilterMenu, GhostCard, ListFooter, MiniEmpty, PageContent, SelectMenu } from "@/components/dashboard/ui";
 import { getQuestion } from "@/lib/dashboard/bank";
 import { DAY_RANGES, pluralWord } from "@/lib/dashboard/content";
-import { CHAPTERS, SUBJECT_DATA, SUBJECT_SHORT, TOPICS } from "@/lib/dashboard/curriculum";
+import { CHAPTER_BY_ID, SUBJECT_DATA, SUBJECT_SHORT, TOPICS } from "@/lib/dashboard/curriculum";
 import { accuracyBetween, answersInLastDays, activityGrid, activityLevel, chaptersFor, rangeStart, dayKey, daySeries, formatDateTime, mistakesByConcept, practisedCount, readiness, scopeTopics, sessionLog, strengths, type AnswerRecord } from "@/lib/dashboard/engine";
 import { useHeldSessions } from "@/lib/dashboard/history";
 import { PLAN_LIMITS } from "@/lib/dashboard/plans";
@@ -225,8 +225,9 @@ function TopicBreakdown({ log, subjects }: { log: AnswerRecord[]; subjects: Subj
       <div className="flex flex-1 flex-col p-3">
         {rows.length ? (
           <ul className="flex flex-col gap-1">
+            {/* A task can be tagged with a whole chapter: its name, and no topic page to open. */}
             {rows.map(([key, value]) => (
-              <BarRow key={key} label={tab === "topics" ? (TOPICS[key]?.name ?? key) : (CHAPTERS.find((chapter) => chapter.id === key)?.name ?? key)} value={value} top={rows[0][1]} tint="bg-[#dbeafe] [html[data-dashboard-theme=dark]_&]:bg-[#60a5fa]/20" href={tab === "topics" ? `/dashboard/roadmap/topics/${encodeURIComponent(key)}` : undefined} />
+              <BarRow key={key} label={(tab === "topics" ? TOPICS[key]?.name : undefined) ?? CHAPTER_BY_ID[key]?.name ?? key} value={value} top={rows[0][1]} tint="bg-[#dbeafe] [html[data-dashboard-theme=dark]_&]:bg-[#60a5fa]/20" href={tab === "topics" && TOPICS[key] ? `/dashboard/roadmap/topics/${encodeURIComponent(key)}` : undefined} />
             ))}
           </ul>
         ) : (

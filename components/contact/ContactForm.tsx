@@ -19,11 +19,8 @@ import {
 } from "@/lib/contact";
 
 /*
- * dub.co/contact/sales' form, as its live DOM sets it: a 24px-padded grid,
- * 14px medium labels with a red asterisk 8px above each required field,
- * fields with a neutral-300 edge and a 6px radius, and a 40px "Send message"
- * button that stays grey and unpressable until every required field is
- * filled, then turns black.
+ * The contact forms, on white or on the schools page's black band. The send
+ * button stays grey and unpressable until every required field is filled.
  *
  * Sending posts the form to /api/contact, which picks the Examax inbox from
  * the form and category and mails it through Resend with the visitor as
@@ -42,10 +39,17 @@ type Status = "idle" | "sending" | "sent" | "error";
 const FIELD =
   "block w-full rounded-md border bg-white px-3 py-2 text-sm text-charcoal placeholder:text-[#a3a3a3] focus:outline-none focus:ring-1";
 
-const fieldClass = (error?: string) =>
-  cn(FIELD, error ? "border-alert-red/60 focus:border-alert-red focus:ring-alert-red" : "border-[#d4d4d4] focus:border-[#737373] focus:ring-[#737373]");
+/** The fields on the schools page's black band, where all of them are required. Colours are literals: `FIELD` is written for white. */
+const DARK_FIELD =
+  "block w-full rounded-lg border bg-[#262626] px-3 text-sm text-white placeholder:text-[#7d7d7d] focus:outline-none focus:ring-1";
+
+const fieldClass = (error?: string, dark = false) =>
+  dark
+    ? cn(DARK_FIELD, error ? "border-[#f87171] focus:border-[#f87171] focus:ring-[#f87171]" : "border-[#404040] focus:border-[#a3a3a3] focus:ring-[#a3a3a3]")
+    : cn(FIELD, error ? "border-alert-red/60 focus:border-alert-red focus:ring-alert-red" : "border-[#d4d4d4] focus:border-[#737373] focus:ring-[#737373]");
 
 const LABEL = "mb-2 block text-sm font-medium text-charcoal";
+const DARK_LABEL = "mb-2 block text-sm font-medium text-[#a1a1a1]";
 
 function Required() {
   return (
@@ -56,10 +60,10 @@ function Required() {
   );
 }
 
-function FieldError({ id, error }: { id: string; error?: string }) {
+function FieldError({ id, error, dark = false }: { id: string; error?: string; dark?: boolean }) {
   if (!error) return null;
   return (
-    <p id={id} className="mt-2 text-xs leading-4 text-alert-red">
+    <p id={id} className={cn("mt-2 text-xs leading-4", dark ? "text-[#f87171]" : "text-alert-red")}>
       {error}
     </p>
   );
@@ -67,7 +71,16 @@ function FieldError({ id, error }: { id: string; error?: string }) {
 
 const megabytes = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1).replace(".", ",")} MB`;
 
-export function ContactForm({ kind, defaultCategory }: { kind: ContactKind; defaultCategory?: SupportCategory }) {
+export function ContactForm({
+  kind,
+  defaultCategory,
+  dark = false,
+}: {
+  kind: ContactKind;
+  defaultCategory?: SupportCategory;
+  /** On a black band (the schools page) instead of white: only the two fields it needs, without a name. */
+  dark?: boolean;
+}) {
   const id = useId();
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
@@ -136,10 +149,10 @@ export function ContactForm({ kind, defaultCategory }: { kind: ContactKind; defa
     setStatus("idle");
   };
 
-  if (status === "sent") return <SentPanel email={email.trim()} onAgain={reset} />;
+  if (status === "sent") return <SentPanel email={email.trim()} onAgain={reset} dark={dark} />;
 
   return (
-    <form onSubmit={send} noValidate className="grid grid-cols-1 gap-6 p-6">
+    <form onSubmit={send} noValidate className={cn("grid grid-cols-1 p-6", dark ? null : "gap-6")}>
       {kind === "support" ? (
         <fieldset>
           <legend className={LABEL}>Kategoria</legend>
@@ -169,11 +182,11 @@ export function ContactForm({ kind, defaultCategory }: { kind: ContactKind; defa
         </fieldset>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className={cn("grid grid-cols-1 gap-6", dark ? null : "sm:grid-cols-2")}>
         <div>
-          <label htmlFor={`${id}-email`} className={LABEL}>
+          <label htmlFor={`${id}-email`} className={dark ? DARK_LABEL : LABEL}>
             {kind === "sales" ? "E-mail służbowy" : "Adres e-mail"}
-            <Required />
+            {dark ? null : <Required />}
           </label>
           <input
             id={`${id}-email`}
@@ -188,38 +201,40 @@ export function ContactForm({ kind, defaultCategory }: { kind: ContactKind; defa
             placeholder={kind === "sales" ? "dyrekcja@szkola.edu.pl" : "ala.nowak@gmail.com"}
             aria-invalid={fieldErrors.email ? true : undefined}
             aria-describedby={fieldErrors.email ? `${id}-email-error` : undefined}
-            className={fieldClass(fieldErrors.email)}
+            className={cn(fieldClass(fieldErrors.email, dark), dark && "h-10 py-2")}
           />
-          <FieldError id={`${id}-email-error`} error={fieldErrors.email} />
+          <FieldError id={`${id}-email-error`} error={fieldErrors.email} dark={dark} />
         </div>
 
-        <div>
-          <label htmlFor={`${id}-name`} className={LABEL}>
-            Imię
-          </label>
-          <input
-            id={`${id}-name`}
-            type="text"
-            autoComplete="name"
-            maxLength={CONTACT_LIMITS.name}
-            value={name}
-            onChange={(event) => {
-              setName(event.target.value);
-              clearFieldError("name");
-            }}
-            placeholder="Ala Nowak"
-            aria-invalid={fieldErrors.name ? true : undefined}
-            aria-describedby={fieldErrors.name ? `${id}-name-error` : undefined}
-            className={fieldClass(fieldErrors.name)}
-          />
-          <FieldError id={`${id}-name-error`} error={fieldErrors.name} />
-        </div>
+        {dark ? null : (
+          <div>
+            <label htmlFor={`${id}-name`} className={LABEL}>
+              Imię
+            </label>
+            <input
+              id={`${id}-name`}
+              type="text"
+              autoComplete="name"
+              maxLength={CONTACT_LIMITS.name}
+              value={name}
+              onChange={(event) => {
+                setName(event.target.value);
+                clearFieldError("name");
+              }}
+              placeholder="Ala Nowak"
+              aria-invalid={fieldErrors.name ? true : undefined}
+              aria-describedby={fieldErrors.name ? `${id}-name-error` : undefined}
+              className={fieldClass(fieldErrors.name)}
+            />
+            <FieldError id={`${id}-name-error`} error={fieldErrors.name} />
+          </div>
+        )}
       </div>
 
-      <div>
-        <label htmlFor={`${id}-message`} className={LABEL}>
+      <div className={dark ? "mt-[26px]" : undefined}>
+        <label htmlFor={`${id}-message`} className={dark ? DARK_LABEL : LABEL}>
           {kind === "sales" ? "W czym możemy pomóc?" : "Wiadomość"}
-          <Required />
+          {dark ? null : <Required />}
         </label>
         <textarea
           id={`${id}-message`}
@@ -240,9 +255,9 @@ export function ContactForm({ kind, defaultCategory }: { kind: ContactKind; defa
           }
           aria-invalid={fieldErrors.message ? true : undefined}
           aria-describedby={fieldErrors.message ? `${id}-message-error` : undefined}
-          className={cn(fieldClass(fieldErrors.message), "min-h-[118px] resize-y")}
+          className={cn(fieldClass(fieldErrors.message, dark), dark ? "h-[122px] min-h-[122px] resize-y py-2.5" : "min-h-[118px] resize-y")}
         />
-        <FieldError id={`${id}-message-error`} error={fieldErrors.message} />
+        <FieldError id={`${id}-message-error`} error={fieldErrors.message} dark={dark} />
       </div>
 
       {kind === "support" ? (
@@ -265,21 +280,31 @@ export function ContactForm({ kind, defaultCategory }: { kind: ContactKind; defa
         </label>
       </div>
 
-      <div className="flex flex-col gap-3">
-        <button
-          type="submit"
-          disabled={!ready || sending}
-          className={cn(
-            "focus-ring flex h-10 w-fit items-center justify-center gap-2 whitespace-nowrap rounded-lg border px-3 text-sm transition-all",
-            ready && !sending ? "cursor-pointer border-black bg-black font-medium text-white hover:ring-4 hover:ring-ash" : "cursor-not-allowed border-ash bg-paper-mist text-fog",
-          )}
-        >
-          {sending ? <Spinner /> : null}
-          {sending ? "Wysyłanie…" : "Wyślij wiadomość"}
-        </button>
+      <div className={cn("flex flex-col gap-3", dark && "mt-5")}>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button
+            type="submit"
+            disabled={!ready || sending}
+            className={cn(
+              "focus-ring flex w-fit items-center justify-center gap-2 whitespace-nowrap border text-sm transition-all",
+              dark ? "h-11 rounded-[10px] px-[18px]" : "h-10 rounded-lg px-3",
+              dark
+                ? ready && !sending
+                  ? "cursor-pointer border-white bg-white font-medium text-charcoal hover:ring-4 hover:ring-white/20"
+                  : "cursor-not-allowed border-white bg-white font-medium text-charcoal opacity-50"
+                : ready && !sending
+                  ? "cursor-pointer border-black bg-black font-medium text-white hover:ring-4 hover:ring-ash"
+                  : "cursor-not-allowed border-ash bg-paper-mist text-fog",
+            )}
+          >
+            {sending ? <Spinner /> : null}
+            {sending ? "Wysyłanie…" : "Wyślij wiadomość"}
+          </button>
+          {dark ? <p className="text-sm text-[#8c8c8c]">Wszystkie pola są wymagane</p> : null}
+        </div>
         <div aria-live="polite">
           {status === "error" ? (
-            <p className="flex items-start gap-1.5 text-[13px] text-alert-red">
+            <p className={cn("flex items-start gap-1.5 text-[13px]", dark ? "text-[#f87171]" : "text-alert-red")}>
               <CircleAlert className="mt-px size-3.5 shrink-0" strokeWidth={2.25} aria-hidden />
               <span>
                 {error} Spróbuj ponownie albo napisz na{" "}
@@ -303,7 +328,7 @@ export function ContactForm({ kind, defaultCategory }: { kind: ContactKind; defa
  * in a beat later, the address the reply will go to, and a way to write
  * again. Focus moves to its heading so screen readers announce it.
  */
-function SentPanel({ email, onAgain }: { email: string; onAgain: () => void }) {
+function SentPanel({ email, onAgain, dark }: { email: string; onAgain: () => void; dark: boolean }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
 
@@ -311,21 +336,24 @@ function SentPanel({ email, onAgain }: { email: string; onAgain: () => void }) {
     <div className="p-6 sm:p-10">
       <div
         role="status"
-        className="flex flex-col items-center rounded-xl border border-ash bg-white px-6 py-12 text-center motion-safe:animate-rise sm:px-12 sm:py-16"
+        className={cn("flex flex-col items-center rounded-xl px-6 py-12 text-center motion-safe:animate-rise sm:px-12 sm:py-16", dark ? null : "border border-ash bg-white")}
       >
         <span className="grid size-14 place-items-center rounded-full bg-vivid-green/10 motion-safe:animate-pulse-in motion-safe:[animation-delay:150ms]">
-          <Check className="size-7 text-vivid-green" strokeWidth={2.25} aria-hidden />
+          <Check className={cn("size-7", dark ? "text-[#4ade80]" : "text-vivid-green")} strokeWidth={2.25} aria-hidden />
         </span>
-        <h2 ref={heading} tabIndex={-1} className="mt-6 font-satoshi text-2xl font-medium text-charcoal focus:outline-none">
+        <h2 ref={heading} tabIndex={-1} className={cn("mt-6 font-satoshi text-2xl font-medium focus:outline-none", dark ? "text-white" : "text-charcoal")}>
           Wiadomość wysłana
         </h2>
-        <p className="mt-2 max-w-sm text-balance text-base text-fog">
-          Dziękujemy za wiadomość. Odpowiemy na adres <span className="font-medium text-charcoal [overflow-wrap:anywhere]">{email}</span>.
+        <p className={cn("mt-2 max-w-sm text-balance text-base", dark ? "text-[#a3a3a3]" : "text-fog")}>
+          Dziękujemy za wiadomość. Odpowiemy na adres <span className={cn("font-medium [overflow-wrap:anywhere]", dark ? "text-white" : "text-charcoal")}>{email}</span>.
         </p>
         <button
           type="button"
           onClick={onAgain}
-          className="focus-ring mt-8 flex h-10 w-fit cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-ash bg-white px-4 text-sm text-charcoal transition-colors hover:bg-canvas-muted"
+          className={cn(
+            "focus-ring mt-8 flex h-10 w-fit cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border px-4 text-sm transition-colors",
+            dark ? "border-white/25 text-white hover:bg-white/10" : "border-ash bg-white text-charcoal hover:bg-canvas-muted",
+          )}
         >
           Wyślij kolejną wiadomość
         </button>

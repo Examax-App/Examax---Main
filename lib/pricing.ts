@@ -3,20 +3,17 @@ import {
   BadgePercent,
   BarChart3,
   Brain,
-  FileSignature,
   FileSpreadsheet,
   FileText,
   Gauge,
   GraduationCap,
   Headset,
-  LayoutDashboard,
   LifeBuoy,
   Mail,
   PencilLine,
   Receipt,
   Route,
   ScanSearch,
-  ShieldCheck,
   Sparkles,
   Timer,
   Zap,
@@ -130,6 +127,14 @@ const AI_TIP_FREE =
 const AI_TIP_PRO = "Znacznie więcej sesji nauki niż w planie Free i dłuższe rozmowy.";
 const AI_TIP_MAX = "Najwyższy dzienny limit sesji nauki i najdłuższe rozmowy, z zapasem na najbardziej intensywne tygodnie przed egzaminem.";
 
+/** What a school gets today, on its card and in its block. Teacher accounts, class reports and school sign-in don't exist, so they aren't here. */
+const SCHOOL_FEATURES: PlanFeature[] = [
+  { icon: GraduationCap, label: "Dostęp dla uczniów całej szkoły" },
+  { icon: Receipt, label: "Wycena według liczby uczniów i klas" },
+  { icon: LifeBuoy, label: "Pomoc na starcie" },
+  { icon: Headset, label: "Bezpośredni kontakt" },
+];
+
 export const plans: Plan[] = [
   {
     id: "free",
@@ -232,39 +237,10 @@ export const plans: Plan[] = [
     id: "enterprise",
     name: "Enterprise",
     monthly: null,
-    description: "Dla szkół, które prowadzą z Examax całe klasy",
-    cta: { label: "Umów rozmowę", href: "/enterprise#trial" },
-    featuresHeading: "Wszystko z Max, plus:",
-    features: [
-      {
-        icon: GraduationCap,
-        label: "Konta dla klas i roczników",
-        tip: "Uczniów dodajesz całymi klasami, bez osobnej rejestracji każdego z nich.",
-      },
-      {
-        icon: LayoutDashboard,
-        label: "Panel nauczyciela",
-        tip: "Postępy, słabe działy i gotowość każdego ucznia w jednym widoku.",
-      },
-      {
-        icon: Zap,
-        label: "AI dla nauczycieli",
-        tip: "Korepetytor AI układa sprawdziany i zestawy zadań pod to, z czym klasa ma najwięcej trudności.",
-      },
-      {
-        icon: BarChart3,
-        label: "Raporty klasowe",
-        tip: "Wyniki całej klasy i rocznika w podziale na działy wymagań CKE.",
-      },
-      {
-        icon: ShieldCheck,
-        label: "Logowanie SSO",
-        tip: "Jedno logowanie dla całej placówki, przez Google Workspace lub Microsoft 365.",
-      },
-      { icon: FileSignature, label: "Umowa RODO dla szkoły" },
-      { icon: Receipt, label: "Faktura dla placówki" },
-      { icon: Headset, label: "Dedykowany opiekun" },
-    ],
+    description: "Dla szkół, które przygotowują uczniów do egzaminów",
+    cta: { label: "Umów rozmowę", href: "/enterprise#kontakt" },
+    featuresHeading: "Co otrzymuje szkoła",
+    features: SCHOOL_FEATURES,
   },
 ];
 
@@ -392,11 +368,6 @@ export const compareGroups: CompareGroup[] = [
         tip: "Korepetytor AI pamięta wcześniejsze rozmowy i błędy, więc nie zaczynasz od zera.",
         values: [false, false, true, true],
       },
-      {
-        label: "AI dla nauczycieli",
-        tip: "Sprawdziany i zestawy zadań układane pod postępy klasy.",
-        values: [false, false, false, true],
-      },
     ],
   },
   {
@@ -414,7 +385,6 @@ export const compareGroups: CompareGroup[] = [
       },
       { label: "Analiza błędów", values: [false, true, true, true] },
       { label: "Tygodniowe podsumowanie i temat do powtórki", values: [false, false, true, true] },
-      { label: "Raporty klasowe", values: [false, false, false, true] },
     ],
   },
   {
@@ -423,13 +393,8 @@ export const compareGroups: CompareGroup[] = [
     rows: [
       {
         label: "Pomoc",
-        values: ["Pomoc e-mail", "Pomoc e-mail", "Pomoc e-mail", "Dedykowany opiekun"],
+        values: ["Pomoc e-mail", "Pomoc e-mail", "Pomoc e-mail", "Bezpośredni kontakt"],
       },
-      { label: "Konta dla klas i roczników", values: [false, false, false, true] },
-      { label: "Panel nauczyciela", values: [false, false, false, true] },
-      { label: "Logowanie SSO", values: [false, false, false, true] },
-      { label: "Umowa RODO dla szkoły", values: [false, false, false, true] },
-      { label: "Faktura dla placówki", values: [false, false, false, true] },
     ],
   },
 ];
@@ -469,21 +434,9 @@ export const tierCompareGroups: CompareGroup[] = compareGroups
  */
 export const enterpriseOffer = {
   subheading: "Indywidualna wycena dla całej placówki",
-  body: "Dostęp dla uczniów, a w przygotowaniu narzędzia dla nauczycieli i raporty klasowe.",
-  listHeading: "W przygotowaniu dla szkół",
-  items: [
-    { icon: Receipt, label: "Wycena pod liczbę uczniów i klas", tip: "Płacisz za tylu uczniów, ilu faktycznie korzysta — cena rośnie razem ze szkołą." },
-    { icon: GraduationCap, label: "Konta dla klas i roczników", tip: "Uczniów dodajesz całymi klasami, bez osobnej rejestracji każdego z nich." },
-    { icon: LayoutDashboard, label: "Panel nauczyciela i raporty klasowe", tip: "Postępy, słabe działy i gotowość każdego ucznia oraz całej klasy w jednym widoku." },
-    { icon: Zap, label: "Korepetytor AI dla nauczycieli", tip: "Układa sprawdziany i zestawy zadań pod to, z czym klasa ma najwięcej trudności." },
-    { icon: ShieldCheck, label: "Logowanie SSO i umowa RODO", tip: "Jedno logowanie przez Google Workspace lub Microsoft 365 i umowa powierzenia danych dla szkoły." },
-    { icon: Headset, label: "Wdrożenie z dedykowanym opiekunem", tip: "Opiekun pomaga uruchomić Examax w szkole i jest pod ręką przez cały rok szkolny." },
-  ],
-} satisfies {
-  subheading: string;
-  body: string;
-  listHeading: string;
-  items: Array<{ icon: IconComponent; label: string; tip: string }>;
+  body: "Dostęp do Examax dla uczniów i oferta dopasowana do szkoły.",
+  listHeading: "Co otrzymuje szkoła",
+  items: SCHOOL_FEATURES,
 };
 
 /* ── FAQ ───────────────────────────────────────────────────────────────── */

@@ -6,7 +6,7 @@ import { NeedsConnection, OFFLINE_ROW } from "@/components/dashboard/OfflineBann
 import { useReviewMistakes } from "@/lib/dashboard/data/reviewMistakes";
 import { PromptText } from "@/components/dashboard/practice/Question";
 import { useEffect, useMemo, useState } from "react";
-import { tasks, topicsCount } from "@/lib/dashboard/content";
+import { pluralWord, tasks, topicsCount } from "@/lib/dashboard/content";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { ArrowUpDown, Bookmark, EllipsisVertical, ListChecks, ListFilter, PencilLine, Play, Plus, RefreshCcw, Repeat, ScanSearch, Sparkles, Trash2 } from "lucide-react";
@@ -575,7 +575,7 @@ export function ReviewView() {
         {!topics.length ? (
           <EmptyState bordered={false} className="md:min-h-[320px]" title="Nic do powtórki" description={mastered ? `Opanowane tematy: ${mastered}. Gdy w treningu zrobisz błąd, temat wróci tutaj.` : "Gdy w treningu albo symulacji zrobisz błąd, temat wróci tutaj, z zadaniami, które pomogą go utrwalić."} card={() => <GhostCard icon={RefreshCcw} />} actions={<Button onClick={() => openBuilder()}>Zacznij trening</Button>} />
         ) : null}
-        <ListFooter summary={<>Wyświetlasz <span className="font-semibold">{topics.length}</span> tematów</>} />
+        <ListFooter summary={<>Wyświetlasz <span className="font-semibold">{topics.length}</span> {pluralWord(topics.length, "temat", "tematy", "tematów")}</>} />
       </Card>
 
       <Card className="mt-4 p-4" as="section">
@@ -589,7 +589,7 @@ export function ReviewView() {
                 const question = getQuestion(record.questionId);
                 return (
                   <li key={`${record.sourceId}${record.questionId}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-ash/70 py-2.5 last:border-b-0">
-                    <span className="min-w-0 flex-1 truncate text-sm text-charcoal"><PromptText question={question} /></span>
+                    <span className="w-full min-w-0 truncate text-sm text-charcoal md:w-auto md:flex-1"><PromptText question={question} /></span>
                     <span className="text-xs text-fog">{question?.topicName ?? TOPICS[record.topicId]?.name}</span>
                     <span className="text-xs tabular-nums text-fog">{timeAgo(record.at)}</span>
                     <Link href={record.source === "practice" ? `/dashboard/training/${record.sourceId}` : `/dashboard/simulations/attempt/${record.sourceId}/report`} className="text-xs font-medium text-steel underline decoration-ash underline-offset-4 hover:text-charcoal">

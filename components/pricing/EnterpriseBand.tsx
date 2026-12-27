@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/Button";
-import { Tooltip } from "@/components/ui/Tooltip";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
 import { enterpriseOffer, type Plan } from "@/lib/pricing";
@@ -48,9 +47,7 @@ export function EnterpriseBand({ plan }: { plan: Plan }) {
                 {items.map((item) => (
                   <li key={item.label} className="flex items-center gap-3 text-steel">
                     <item.icon className="size-4 shrink-0" strokeWidth={1.5} aria-hidden />
-                    <Tooltip content={item.tip} className="underline decoration-dotted underline-offset-2">
-                      {item.label}
-                    </Tooltip>
+                    {item.label}
                   </li>
                 ))}
               </ul>
