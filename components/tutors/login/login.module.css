@@ -1,0 +1,77 @@
+/* The tutors' login: what moves there. A browser stops these by itself while the tab is hidden. */
+.arrive {
+  animation: arrive 900ms ease-out both;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+/* One round is one set of circles, half of the row's width. */
+.slide {
+  animation: slide 30s linear infinite;
+}
+.right {
+  animation-direction: reverse;
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Blur that grows towards the right edge and the foot, in two steps. */
+.soft,
+.softer {
+  mask-image: linear-gradient(to right, transparent 74%, #000 88%), linear-gradient(to bottom, transparent 62%, #000 84%);
+  mask-composite: add;
+}
+.soft {
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+}
+.softer {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  mask-image: linear-gradient(to right, transparent 86%, #000), linear-gradient(to bottom, transparent 76%, #000);
+}
+/* Two lights along the top edge, one against the other. */
+.drift {
+  transform: translateX(-50%);
+  animation: drift 20s ease-in-out infinite alternate;
+}
+.breathe {
+  animation: breathe 9s ease-in-out infinite alternate;
+}
+.back {
+  animation-duration: 26s;
+  animation-direction: alternate-reverse;
+}
+.back .breathe {
+  animation-duration: 12s;
+  animation-direction: alternate-reverse;
+}
+@keyframes drift {
+  from {
+    transform: translateX(-55%);
+  }
+  to {
+    transform: translateX(-45%);
+  }
+}
+@keyframes breathe {
+  from {
+    transform: scaleY(0.85);
+    opacity: 0.75;
+  }
+  to {
+    transform: scaleY(1.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrive,
+  .slide,
+  .drift,
+  .breathe {
+    animation: none;
+  }
+}

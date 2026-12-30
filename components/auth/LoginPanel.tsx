@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "@/components/ui/Link";
 import { LoginForm } from "@/components/auth/LoginForm";
 import { InboxNotice } from "@/components/auth/InboxNotice";
-import { AuthHeading, InstitutionBanner } from "@/components/auth/pieces";
+import { AuthHeading } from "@/components/auth/pieces";
+import { TeacherCard } from "@/components/tutors/login/DottedCard";
 import { Toast, useToast } from "@/components/ui/Toast";
 import { createClient } from "@/lib/supabase/client";
 import { emailRedirect } from "@/lib/auth/client";
@@ -13,7 +14,7 @@ import type { ProviderStatus } from "@/lib/auth/providers";
 
 /**
  * Dub's login page body (dubinc/dub: (auth-marketing)/login/page.tsx), in
- * Polish: the form, the sign-up link and the institution banner — or, once
+ * Polish: the form, the sign-up link and the teachers' card — or, once
  * an e-mail has gone out (a sign-in link, a password reset, a new
  * confirmation link), the check-your-inbox step, which can send it again
  * and leads back to the form with the address kept.
@@ -95,7 +96,7 @@ export function LoginPanel({
             </Link>
           </p>
           <div className="mt-12 w-full">
-            <InstitutionBanner />
+            <TeacherCard />
           </div>
         </>
       )}

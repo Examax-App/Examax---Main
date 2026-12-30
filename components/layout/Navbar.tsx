@@ -177,7 +177,7 @@ const menus: Record<MenuKey, Menu> = {
     label: "Materiały",
     layout: "columns",
     // The reference's Solutions menu: use case → the exam, stage → who it
-    // is for, SDKs → the subjects. The tutors' page comes back here once it exists.
+    // is for, SDKs → the subjects.
     columns: [
       {
         heading: "Egzamin",
@@ -265,6 +265,7 @@ const menuKeys = Object.keys(menus) as MenuKey[];
 
 const plainLinks = [
   { label: "Cennik", href: "/pricing" },
+  { label: "Dla korepetytorów", href: "/tutors" },
   // Dub's "Enterprise" slot: the plan for schools and institutions (placeholder route).
   { label: "Dla szkół", href: "/enterprise" },
 ];
@@ -909,7 +910,7 @@ function MobileTile({ item }: { item: MobileEntry }) {
 /**
  * dub.co's mobile menu, one to one: a full-height sheet under the bar with
  * an accordion — Produkt, Materiały and O nas open to their entries (a tile,
- * the name, a one-line description), Cennik and Dla szkół are plain
+ * the name, a one-line description), Cennik, Dla korepetytorów and Dla szkół are plain
  * links — each row 16px semibold on a hairline. The account buttons close
  * it. The page underneath stops scrolling while it is open; Escape, a link,
  * or widening past the breakpoint closes it.

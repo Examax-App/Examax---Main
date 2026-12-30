@@ -8,7 +8,6 @@ import {
   AuthField,
   AuthHeading,
   EmailSummary,
-  InstitutionBanner,
   PasswordField,
   Separator,
   canAutoFocus,
@@ -16,6 +15,7 @@ import {
 } from "@/components/auth/pieces";
 import { InboxNotice } from "@/components/auth/InboxNotice";
 import { ProviderButtons } from "@/components/auth/ProviderButtons";
+import { TeacherCard } from "@/components/tutors/login/DottedCard";
 import { Turnstile, preloadTurnstile, turnstileMessage, type TurnstileHandle } from "@/components/auth/Turnstile";
 import { ACCEPTED_PASSWORD_SCORE, PasswordStrength, scorePassword } from "@/components/ui/PasswordStrength";
 import { Toast, useToast, type ToastTone } from "@/components/ui/Toast";
@@ -94,7 +94,7 @@ export function SignUpFlow({ next, providers }: { next: string; providers: Provi
             </Link>
           </p>
           <div className="mt-12 w-full">
-            <InstitutionBanner />
+            <TeacherCard />
           </div>
         </>
       )}
