@@ -4,7 +4,7 @@
  * otherwise every page load would quietly fetch a handful of 404s as their
  * links scroll into view. Remove a path here once its page exists.
  */
-const UNBUILT_ROUTES = new Set(["/docs", "/help", "/reviews", "/tutors", "/careers"]);
+const UNBUILT_ROUTES = new Set(["/docs", "/help", "/reviews", "/careers"]);
 
 /**
  * Route handlers a link may point at (A1, 7 Dec 2026): /dashboard/enter decides where a signed-in visitor goes and counts

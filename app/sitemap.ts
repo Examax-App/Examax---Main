@@ -16,6 +16,7 @@ const PAGES: Array<{ path: string; priority: number }> = [
   { path: "/polish", priority: 0.8 },
   { path: "/english", priority: 0.8 },
   { path: "/enterprise", priority: 0.7 },
+  { path: "/tutors", priority: 0.6 },
   { path: "/about", priority: 0.6 },
   { path: "/updates", priority: 0.6 },
   { path: "/brand", priority: 0.4 },

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Link from "@/components/ui/Link";
 import { ArrowBigUp, Eye, EyeOff, Mail } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { canRegisterEmail, isAllowedEmailDomain } from "@/lib/emailDomains";
@@ -187,27 +186,6 @@ export function Separator() {
       <span className="text-xs font-medium uppercase leading-none text-silver">lub</span>
       <div className="grow basis-0 border-b border-ash" />
     </div>
-  );
-}
-
-/**
- * Dub's partner banner, a dotted card linking elsewhere — ours points teachers
- * and institutions to their own sign-in. One copy of the words, shared by
- * login and sign-up, so the two screens can never disagree. Institutions get
- * their accounts from Examax, so there is no "create" version of this.
- */
-export function InstitutionBanner() {
-  return (
-    <Link
-      href="/enterprise"
-      className="relative block overflow-hidden rounded-lg border border-ash bg-canvas-muted px-2 py-4 transition-colors hover:bg-paper-mist"
-    >
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(var(--color-ash)_1px,transparent_1px)] [background-position:1px_5px] [background-size:12px_12px]" />
-      <div className="relative text-center text-sm text-steel">
-        <p>Jesteś nauczycielem lub prowadzisz placówkę?</p>
-        <span className="block font-semibold text-graphite">Zaloguj się do konta instytucji</span>
-      </div>
-    </Link>
   );
 }
 

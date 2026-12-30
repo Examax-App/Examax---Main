@@ -12,6 +12,7 @@ import {
   Landmark,
   Languages,
   PencilLine,
+  Presentation,
   Route,
   Sigma,
   Timer,
@@ -44,6 +45,8 @@ type FooterLink = {
   external?: boolean;
   /** Not available yet: greyed out and not a link. */
   soon?: boolean;
+  /** A new product: its label in blue. */
+  highlight?: boolean;
 };
 
 /**
@@ -57,6 +60,7 @@ const PRODUCT: FooterLink[] = [
   { label: "Postępy", href: "/progress", chip: { icon: BadgePercent, accent: "tangerine" } },
   { label: "Symulacja", href: "/simulation", chip: { icon: Timer, accent: "lavender" } },
   { label: "Korepetytor AI", href: "/agents", chip: { icon: Zap, accent: "yellow" } },
+  { label: "Dla korepetytorów", href: "/tutors", chip: { icon: Presentation, accent: "blue" }, highlight: true },
 ];
 
 const EXAMS: FooterLink[] = [
@@ -79,7 +83,7 @@ const TOOLS: FooterLink[] = [
   { label: "Symulacja egzaminu", href: "/simulation" },
 ];
 
-/* /docs, /reviews, /tutors and /careers have no page yet: their links come back with them (23 Dec 2026). */
+/* /docs, /reviews and /careers have no page yet: their links come back with them (23 Dec 2026). */
 const COMPANY: FooterLink[] = [
   { label: "O nas", href: "/about" },
   { label: "Kontakt", href: "/contact" },
@@ -107,7 +111,8 @@ const SUBJECTS: FooterLink[] = [
 
 /* Pieces ------------------------------------------------------------------- */
 
-const LINK = "flex items-center gap-2 rounded-[4px] text-body text-fog transition-colors duration-75 hover:text-slate focus-ring";
+const LINK_BASE = "flex items-center gap-2 rounded-[4px] text-body transition-colors duration-75 focus-ring";
+const LINK = `${LINK_BASE} text-fog hover:text-slate`;
 
 function Column({ heading, children }: { heading: string; children: React.ReactNode }) {
   return (
@@ -136,7 +141,7 @@ function Item({ link }: { link: FooterLink }) {
           <span className="sr-only">(otwiera się w nowej karcie)</span>
         </a>
       ) : (
-        <Link href={link.href} prefetch={prefetchFor(link.href)} className={LINK}>
+        <Link href={link.href} prefetch={prefetchFor(link.href)} className={link.highlight ? `${LINK_BASE} font-medium text-electric-blue hover:text-deep-sapphire` : LINK}>
           {body}
         </Link>
       )}

@@ -4,6 +4,7 @@ import { projectId as sanityProjectId } from "./lib/sanity/env";
 import { missingForDashboard } from "./lib/dashboard/enabled";
 import { missingForPayments } from "./lib/stripe/mode";
 import { supabaseEnv, supabaseOrigin } from "./lib/supabase/env";
+import { FORMER_TUTORS_HOST, onLocalhost, TUTORS_HOST } from "./lib/tutorsHost";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -72,8 +73,25 @@ const securityHeaders = [
 /** The app's version for the dashboard's footer line, set at build time: importing package.json in a component would ship the whole file (scripts included) to the browser. */
 const APP_VERSION: string = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version;
 
+/**
+ * The tutors' address (30 Dec 2026, lib/tutorsHost.ts): it shows the teachers' and tutors' login page (app/tutors/login) at
+ * /login, and any other page there leads to the same path on examax.app, so there is no second copy of the site. In
+ * development its name on localhost behaves the same and leads back to localhost, on whichever port it runs. The former address leads to the new one's login from every page.
+ */
+const isHost = (...hosts: string[]) => ({ type: "host" as const, value: hosts.map((host) => host.replaceAll(".", "\\.")).join("|") });
+const tutorsHost = isDev ? isHost(TUTORS_HOST, onLocalhost(TUTORS_HOST)) : isHost(TUTORS_HOST);
+const localhost = (host: string) => `http://${host}:${process.env.PORT ?? 3000}`;
+/** Every page, but no file a page loads: the build's own, fonts, icons and pictures (by their extension), and /.well-known. */
+const PAGES = "/:path((?!_next/|_vercel/|\\.well-known/|.*\\.(?:avif|css|gif|ico|jpg|js|png|svg|webmanifest|webp|woff2)$).*)";
+/** All of them but the login page. */
+const LEAVES_TUTORS = PAGES.replace("(?!", "(?!login$|");
+
 const nextConfig: NextConfig = {
-  env: { NEXT_PUBLIC_APP_VERSION: APP_VERSION },
+  env: {
+    NEXT_PUBLIC_APP_VERSION: APP_VERSION,
+    /* Links between examax.app and the tutors' address are full only on the live site (lib/tutorsUrl.ts). */
+    NEXT_PUBLIC_LIVE_SITE: String(process.env.VERCEL_ENV === "production"),
+  },
   /** No "X-Powered-By: Next.js" on responses. */
   poweredByHeader: false,
   /**
@@ -107,6 +125,15 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/:path*", has: [{ type: "host", value: "www.examax.app" }], destination: "https://examax.app/:path*", permanent: true },
+      ...["/", PAGES].flatMap((source) => [
+        { source, has: [isHost(FORMER_TUTORS_HOST)], destination: `https://${TUTORS_HOST}/login`, permanent: false },
+        ...(isDev ? [{ source, has: [isHost(onLocalhost(FORMER_TUTORS_HOST))], destination: `${localhost(onLocalhost(TUTORS_HOST))}/login`, permanent: false }] : []),
+      ]),
+      { source: "/", has: [tutorsHost], destination: "/login", permanent: false },
+      { source: "/tutors/login", has: [tutorsHost], destination: "/login", permanent: false },
+      ...(isDev ? [{ source: LEAVES_TUTORS, has: [isHost(onLocalhost(TUTORS_HOST))], destination: `${localhost("localhost")}/:path`, permanent: false }] : []),
+      { source: LEAVES_TUTORS, has: [isHost(TUTORS_HOST)], destination: "https://examax.app/:path", permanent: false },
+      { source: "/tutors/login", has: [isHost("examax.app")], destination: `https://${TUTORS_HOST}/login`, permanent: false },
       { source: "/privacy", destination: "/legal/privacy", permanent: true },
       { source: "/terms", destination: "/legal/terms", permanent: true },
       { source: "/cookies", destination: "/legal/cookies", permanent: true },
@@ -119,7 +146,12 @@ const nextConfig: NextConfig = {
    * as well as with it; both answer with the same JSON file in public/.
    */
   async rewrites() {
-    return [{ source: "/.well-known/microsoft-identity-association", destination: "/.well-known/microsoft-identity-association.json" }];
+    return {
+      /* Before the pages are looked up, so the tutors' /login wins over the students' on their address. */
+      beforeFiles: [{ source: "/login", has: [tutorsHost], destination: "/tutors/login" }],
+      afterFiles: [{ source: "/.well-known/microsoft-identity-association", destination: "/.well-known/microsoft-identity-association.json" }],
+      fallback: [],
+    };
   },
   async headers() {
     return [
