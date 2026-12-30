@@ -13,7 +13,7 @@ import { JsonLd } from "@/components/layout/JsonLd";
 import { breadcrumbStructuredData, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Próbna matura i egzamin ósmoklasisty online",
+  title: "Symulacja: próbna matura i egzamin ósmoklasisty",
   description:
     "Pełny arkusz CKE z limitem czasu jak na sali, sprawdzony według zasad oceniania, z raportem, gdzie tracisz punkty. Próbną symulację masz w planie Free.",
   keywords: [

@@ -64,9 +64,9 @@ const PRODUCT: FooterLink[] = [
 ];
 
 const EXAMS: FooterLink[] = [
-  { label: "Egzamin ósmoklasisty", href: "/roadmap" },
-  { label: "Matura podstawowa", href: "/roadmap" },
-  { label: "Matura rozszerzona", href: "/roadmap" },
+  { label: "Egzamin ósmoklasisty", href: "/egzamin-osmoklasisty" },
+  { label: "Matura podstawowa", href: "/matura#matura-podstawowa" },
+  { label: "Matura rozszerzona", href: "/matura#matura-rozszerzona" },
 ];
 
 const RESOURCES: FooterLink[] = [

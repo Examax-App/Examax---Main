@@ -14,7 +14,7 @@ Status: Examax 1.0. Konto założysz na https://examax.app/signup, a nowości op
 
 - [Trening zadań](https://examax.app/training): oryginalne, niezmienione zadania z arkuszy CKE, zawsze ze źródłem, ułożone według działów i trudności, sprawdzane według zasad oceniania. Examax nie pisze własnych zadań egzaminacyjnych.
 - [Roadmapa nauki](https://examax.app/roadmap): cały materiał egzaminu rozpisany na działy i tematy, z podpowiedzią, co robić dalej. Tematy nigdy nie są zablokowane.
-- [Postępy](https://examax.app/progress): opanowanie każdego tematu, skuteczność i najsłabsze działy.
+- [Postępy](https://examax.app/progress): opanowanie każdego tematu, skuteczność i seria nauki; słabe tematy i analiza błędów od planu Pro.
 - [Symulacja egzaminu](https://examax.app/simulation): pełny arkusz CKE z prawdziwym limitem czasu, oceniony według klucza CKE, z raportem, gdzie uczeń traci punkty.
 - [Korepetytor AI](https://examax.app/agents): tłumaczy krok po kroku i pyta o następny krok zamiast podawać wynik; proponuje treningi z zadań CKE, a każda zmiana czeka na zgodę ucznia.
 
@@ -39,10 +39,21 @@ Szczegóły: https://examax.app/pricing. Te same ceny dla matury i egzaminu ósm
 - [Język polski](https://examax.app/polish)
 - [Język angielski](https://examax.app/english)
 
+## Egzaminy i poradniki
+
+- [Matura 2027](https://examax.app/matura): terminy, przedmioty, próg zdania i przybory, według CKE
+- [Egzamin ósmoklasisty 2027](https://examax.app/egzamin-osmoklasisty): terminy, arkusz, wyniki i przybory, według CKE
+- [Poradniki](https://examax.app/poradniki)
+- [Jak przygotować się do matury](https://examax.app/poradniki/jak-przygotowac-sie-do-matury)
+- [Co robić przed maturą](https://examax.app/poradniki/co-robic-przed-matura)
+- [Jak poprawić wynik matury](https://examax.app/poradniki/jak-poprawic-wynik-matury)
+- [Jak przygotować się do egzaminu ósmoklasisty](https://examax.app/poradniki/jak-przygotowac-sie-do-egzaminu-osmoklasisty)
+
 ## Więcej
 
 - [O nas](https://examax.app/about)
 - [Dla szkół i placówek](https://examax.app/enterprise)
+- [Dla korepetytorów](https://examax.app/tutors): Examax Korepetycje, narzędzie do prowadzenia lekcji. W przygotowaniu, jeszcze nie działa; podane ceny są planowane.
 - [Aktualności](https://examax.app/updates)
 - [Marka](https://examax.app/brand): logo, kolory, zrzuty ekranu i zasady pisania nazwy
 - [Kontakt](https://examax.app/contact)

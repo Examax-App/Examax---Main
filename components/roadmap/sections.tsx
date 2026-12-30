@@ -163,11 +163,14 @@ export function MiniFeatures({
   items,
   summary,
   cta,
+  also,
   iconClassName = "text-electric-blue",
 }: {
   items: MiniFeature[];
   summary: string;
   cta: { label: string; href: string };
+  /** A quieter link before the action. */
+  also?: { label: string; href: string };
   /** The glyphs' colour — the page's own accent (Roadmapa blue by default). */
   iconClassName?: string;
 }) {
@@ -189,11 +192,22 @@ export function MiniFeatures({
           </div>
         ))}
       </div>
-      <div className="flex flex-col items-start justify-between gap-4 border-t border-ash bg-white px-8 py-6 sm:flex-row sm:items-center lg:px-9">
+      <div className={cn("flex flex-col items-start justify-between gap-4 border-t border-ash bg-white px-8 py-6", also ? "md:flex-row md:items-center" : "sm:flex-row sm:items-center", "lg:px-9")}>
         <p className="text-pretty text-body text-steel">{summary}</p>
-        <Link href={cta.href} className={CTA_CLASS}>
-          {cta.label}
-        </Link>
+        {also ? (
+          <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-3">
+            <Link href={also.href} className="focus-ring rounded-[4px] text-body text-steel underline underline-offset-4 transition-colors hover:text-charcoal">
+              {also.label}
+            </Link>
+            <Link href={cta.href} className={CTA_CLASS}>
+              {cta.label}
+            </Link>
+          </div>
+        ) : (
+          <Link href={cta.href} className={CTA_CLASS}>
+            {cta.label}
+          </Link>
+        )}
       </div>
     </div>
   );

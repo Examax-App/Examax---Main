@@ -49,7 +49,7 @@ function formatDate(iso: string) {
  * still cannot fit, 15.2px text, a neutral-50 header row in Satoshi semibold, and
  * hairlines between cells but none along the frame.
  */
-export function LegalTable({ head, rows }: { head: [string, string]; rows: Array<[React.ReactNode, React.ReactNode]> }) {
+export function LegalTable({ head, rows, compact = false }: { head: string[]; rows: React.ReactNode[][]; /** Short cells, three to a row: on a phone they sit closer and keep their words whole. */ compact?: boolean }) {
   const CELL = "border-b border-r border-ash px-4 py-3 align-top last:border-r-0";
   /* Polish runs longer than dub's English: on a phone, body cells hyphenate so the table wraps rather than scrolls. Inline code never breaks. */
   const BODY = "text-steel max-sm:hyphens-auto [&_code]:hyphens-none [&_code]:whitespace-nowrap";
@@ -59,22 +59,65 @@ export function LegalTable({ head, rows }: { head: [string, string]; rows: Array
         <thead>
           <tr>
             {head.map((label) => (
-              <th key={label} scope="col" className={cn(CELL, "bg-canvas-muted font-satoshi font-semibold text-charcoal")}>
+              <th key={label} scope="col" className={cn(CELL, compact && "max-sm:px-2", "bg-canvas-muted font-satoshi font-semibold text-charcoal")}>
                 {label}
               </th>
             ))}
           </tr>
         </thead>
         <tbody className="[&>tr:last-child>td]:border-b-0">
-          {rows.map(([term, definition], index) => (
+          {rows.map((cells, index) => (
             <tr key={index}>
-              <td className={cn(CELL, BODY)}>{term}</td>
-              <td className={cn(CELL, BODY)}>{definition}</td>
+              {cells.map((cell, column) => (
+                <td key={column} className={cn(CELL, BODY, compact && "max-sm:px-2 max-sm:text-[0.875rem] max-sm:hyphens-none")}>
+                  {cell}
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>
       </table>
     </div>
+  );
+}
+
+/**
+ * The document band on its own: the text across three of four columns, the contents rail in the fourth. The guides and the
+ * exam pages (components/guides) set their text in it too: `numbered={false}` drops the rings and the rail for a page
+ * whose sections are no steps, and `after` closes the text (sources, the next guide).
+ */
+export function DocumentBand({ intro, sections, numbered = true, after }: { intro?: React.ReactNode; sections: LegalSection[]; numbered?: boolean; after?: React.ReactNode }) {
+  return (
+    <GridSection>
+      <div className="relative grid grid-cols-4 gap-10 bg-white p-8 sm:p-12 lg:gap-20">
+        <article className="col-span-4 min-w-0 md:col-span-3">
+          {intro ? <div className={cn(PROSE, "[&>p:first-child]:mt-0")}>{intro}</div> : null}
+          <div className={cn("relative -mb-4", intro ? "pt-4" : null)}>
+            {sections.map((section, index) => (
+              <div key={section.id} className={cn("relative", !numbered && index > 0 && "pt-6")}>
+                {numbered && index < sections.length - 1 ? <div aria-hidden className="absolute bottom-0 left-4 top-0 w-px bg-gray-300" /> : null}
+                <a href={`#${section.id}`} className="focus-ring group relative flex items-center gap-4 rounded-[4px]">
+                  {numbered ? (
+                    <span className="flex size-8 flex-none items-center justify-center rounded-full border border-gray-200 bg-white">
+                      <span className="font-satoshi font-bold text-gray-700 group-hover:hidden group-focus-visible:hidden">{index + 1}</span>
+                      <Link2 className="hidden size-4 text-gray-600 group-hover:block group-focus-visible:block" aria-hidden />
+                    </span>
+                  ) : null}
+                  <h2 id={section.id} className={cn("scroll-mt-20! font-satoshi font-medium text-graphite", numbered ? "text-xl" : "text-2xl")}>
+                    {section.title}
+                  </h2>
+                </a>
+                <div className={cn(numbered && "ml-12", "pb-4", PROSE)}>{section.body}</div>
+              </div>
+            ))}
+          </div>
+          {after ? <div className={cn("mt-12 border-t border-ash pt-2", PROSE)}>{after}</div> : null}
+        </article>
+        <aside className="hidden md:block">
+          <LegalToc items={sections.map(({ id, title }) => ({ id, title }))} />
+        </aside>
+      </div>
+    </GridSection>
   );
 }
 
@@ -105,33 +148,7 @@ export function LegalDocument({
         </div>
       </section>
 
-      <GridSection>
-        <div className="relative grid grid-cols-4 gap-10 bg-white p-8 sm:p-12 lg:gap-20">
-          <article className="col-span-4 min-w-0 md:col-span-3">
-            {intro ? <div className={cn(PROSE, "[&>p:first-child]:mt-0")}>{intro}</div> : null}
-            <div className={cn("relative -mb-4", intro ? "pt-4" : null)}>
-              {sections.map((section, index) => (
-                <div key={section.id} className="relative">
-                  {index < sections.length - 1 ? <div aria-hidden className="absolute bottom-0 left-4 top-0 w-px bg-gray-300" /> : null}
-                  <a href={`#${section.id}`} className="focus-ring group relative flex items-center gap-4 rounded-[4px]">
-                    <span className="flex size-8 flex-none items-center justify-center rounded-full border border-gray-200 bg-white">
-                      <span className="font-satoshi font-bold text-gray-700 group-hover:hidden group-focus-visible:hidden">{index + 1}</span>
-                      <Link2 className="hidden size-4 text-gray-600 group-hover:block group-focus-visible:block" aria-hidden />
-                    </span>
-                    <h2 id={section.id} className="scroll-mt-20! font-satoshi text-xl font-medium text-graphite">
-                      {section.title}
-                    </h2>
-                  </a>
-                  <div className={cn("ml-12 pb-4", PROSE)}>{section.body}</div>
-                </div>
-              ))}
-            </div>
-          </article>
-          <aside className="hidden md:block">
-            <LegalToc items={sections.map(({ id, title }) => ({ id, title }))} />
-          </aside>
-        </div>
-      </GridSection>
+      <DocumentBand intro={intro} sections={sections} />
 
       <GridSection>
         <p className="py-10 text-center text-sm text-fog">
