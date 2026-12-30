@@ -1,10 +1,10 @@
 /**
- * Likely first days of the May 2027 CKE session. Deliberately approximate —
- * every surface that shows these carries an "orientacyjne" footnote; the
- * exact timetable is announced by CKE.
+ * First days of the May 2027 session, from CKE's timetable of 20 August 2026:
+ * the matura and the eighth-grade exam both open with Polish at 9:00.
+ * https://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/2026_2027/komunikaty/20260820_E8_EM_Komunikat_o_harmonogramie_2027_fin.pdf
  */
 export const MATURA_DATE = new Date(2027, 4, 4);
-export const E8_DATE = new Date(2027, 4, 11);
+export const E8_DATE = new Date(2027, 4, 10);
 
 /**
  * The sessions a student can aim for, nearest first. `day` is set only where
@@ -22,7 +22,7 @@ export const EXAM_SESSIONS: Record<"matura" | "e8", ExamSession[]> = {
     { date: "2028-05-01", name: "termin główny", dated: false },
   ],
   e8: [
-    { date: "2027-05-11", name: "termin główny", dated: true },
+    { date: "2027-05-10", name: "termin główny", dated: true },
     { date: "2027-06-01", name: "termin dodatkowy", dated: false },
     { date: "2028-05-01", name: "termin główny", dated: false },
   ],
