@@ -9,7 +9,7 @@ import { FORMER_TUTORS_HOST, onLocalhost, TUTORS_HOST } from "./lib/tutorsHost";
 const isDev = process.env.NODE_ENV !== "production";
 
 /** Where /docs leads: the documentation lives on Mintlify. */
-const DOCS_ORIGIN = "https://examax.mintlify.site";
+const DOCS_ORIGIN = "https://dokumentacja.examax.app";
 
 /**
  * A production deployment without the Supabase project would ship a sign-in

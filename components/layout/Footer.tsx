@@ -44,6 +44,8 @@ type FooterLink = {
   /** A chip before the label, as Dub's product and compare columns carry. */
   chip?: { icon: IconComponent; accent: Accent };
   external?: boolean;
+  /** Our address that redirects to another site: a full page load, since the client router can't follow it there (CSP). */
+  redirects?: boolean;
   /** Not available yet: greyed out and not a link. */
   soon?: boolean;
   /** A new product: its label in blue. */
@@ -72,7 +74,7 @@ const EXAMS: FooterLink[] = [
 
 const RESOURCES: FooterLink[] = [
   { label: "Centrum pomocy", href: "/contact" },
-  { label: "Dokumentacja", href: "/docs" },
+  { label: "Dokumentacja", href: "/docs", redirects: true },
   { label: "Aktualności", href: "/updates" },
   { label: "Cennik", href: "/pricing" },
   { label: "FAQ", href: "/#faq" },
@@ -152,6 +154,10 @@ function Item({ link }: { link: FooterLink }) {
         <a href={link.href} target="_blank" rel="noopener noreferrer" className={LINK}>
           {body}
           <span className="sr-only">(otwiera się w nowej karcie)</span>
+        </a>
+      ) : link.redirects ? (
+        <a href={link.href} className={LINK}>
+          {body}
         </a>
       ) : (
         <Link href={link.href} prefetch={prefetchFor(link.href)} className={link.highlight ? `${LINK_BASE} font-medium text-electric-blue hover:text-deep-sapphire` : LINK}>
