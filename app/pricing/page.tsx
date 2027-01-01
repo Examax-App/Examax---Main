@@ -49,19 +49,18 @@ export default function PricingPage() {
             id="pricing-heading"
             className="animate-slide-up-fade [--offset:20px] mt-5 text-balance text-left font-satoshi text-4xl font-medium text-charcoal sm:text-5xl sm:leading-[1.15]"
           >
-            Wybierz plan dopasowany do Twojego przygotowania
+            Plan dopasowany do Twojego przygotowania
           </h1>
           <p
             style={{ "--delay": "100ms" } as React.CSSProperties}
-            className="animate-slide-up-fade [--offset:10px] mt-4 text-lg text-steel sm:text-xl"
+            className="animate-slide-up-fade [--offset:10px] mt-6 text-lg text-steel sm:text-xl"
           >
-            Zadania CKE, roadmapa nauki, arkusze egzaminacyjne i Korepetytor AI{" "}
-            {/* Unlike dub.co's, the second half stays on small screens too:
+            Zadania CKE, roadmapa, arkusze i&nbsp;Korepetytor AI.{" "}
+            {/* Unlike dub.co's, the second sentence stays on small screens too:
                 "everything you need before the exam" is the page's key fact.
-                Only the break is dropped. The dash opens the second line, so
-                it never hangs on a line of its own. */}
+                Only the break is dropped there, and the two flow together. */}
             <br className="hidden md:inline" />
-            —&nbsp;wszystko, czego potrzebujesz przed egzaminem.
+            Wszystko, czego potrzebujesz przed egzaminem.
           </p>
         </PricingView>
       </main>

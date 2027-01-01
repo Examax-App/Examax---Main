@@ -25,9 +25,9 @@ export function FeatureSection({
   accent,
   eyebrowIcon,
   eyebrowLabel,
-  eyebrowBadge,
   heading,
   wideHeading = false,
+  airy = false,
   sub,
   ctaLabel,
   ctaHref = "/pricing",
@@ -41,11 +41,11 @@ export function FeatureSection({
   /** Left out, the eyebrow is its label alone, starting where the chip would. */
   eyebrowIcon?: IconComponent;
   eyebrowLabel: string;
-  /** A mark after the label, such as the Pro badge on a paid feature. */
-  eyebrowBadge?: React.ReactNode;
   heading: string;
   /** A long heading gets a wider measure, so it sets in three lines or fewer instead of stacking. */
   wideHeading?: boolean;
+  /** More space between the eyebrow, heading, text and button. */
+  airy?: boolean;
   sub: string;
   ctaLabel: string;
   /** Where the intro's button goes; the product sections default to pricing. */
@@ -80,24 +80,21 @@ export function FeatureSection({
         <Container className="pb-20 pt-20">
           <Reveal>
             {/* leading-5 matches the chip's own height, so the eyebrow's
-                text sits on the chip's centre line rather than above it. A
-                div, not a p: a badge after the label may render block
-                elements (the Pro mark's metal pill does). */}
+                text sits on the chip's centre line rather than above it. */}
             <div className="flex items-center gap-2.5 text-[12px] font-medium leading-5 text-steel">
               {eyebrowIcon && <AccentTile icon={eyebrowIcon} accent={accent} size="sm" />}
               {eyebrowLabel}
-              {eyebrowBadge}
             </div>
             <h2
               id={`${id}-heading`}
-              className={cn("mt-3 text-charcoal", wideHeading ? "max-w-3xl" : "max-w-lg", SECTION_H2)}
+              className={cn(airy ? "mt-5" : "mt-3", "text-charcoal", wideHeading ? "max-w-3xl" : "max-w-lg", SECTION_H2)}
             >
               {heading}
             </h2>
-            <p className="mt-3 max-w-xl text-pretty text-body-xl text-fog">
+            <p className={cn(airy ? "mt-5" : "mt-3", "max-w-xl text-pretty text-body-xl text-fog")}>
               {sub}
             </p>
-            <Button href={ctaHref} variant="outline" size="lg" className="mt-8">
+            <Button href={ctaHref} variant="outline" size="lg" className={airy ? "mt-10" : "mt-8"}>
               {ctaLabel}
             </Button>
           </Reveal>

@@ -66,12 +66,12 @@ export function PricingView({ children }: { children: React.ReactNode }) {
             aria-hidden
             className="pointer-events-none absolute inset-0 border-x border-ash [mask-image:linear-gradient(transparent,black)]"
           />
-          <div className="relative px-4 pb-8 pt-16 sm:px-8">
+          <div className="relative px-4 pb-8 pt-16 sm:px-8 sm:pb-12">
             <div className="relative max-w-2xl">{children}</div>
 
             <div
               style={{ "--delay": "100ms" } as React.CSSProperties}
-              className="animate-slide-up-fade [--offset:10px] mt-10 flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-center"
+              className="animate-slide-up-fade [--offset:10px] mt-12 flex flex-col items-start justify-between gap-4 sm:mt-16 lg:flex-row lg:items-center"
             >
               <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
                 <span aria-hidden className="text-body text-fog">

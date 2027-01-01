@@ -58,15 +58,9 @@ export const landingFaqs: FaqItem[] = [
     ),
   },
   {
-    question: "Kiedy pojawią się symulacje egzaminu?",
-    answer: (
-      <>
-        <p>
-          Pracujemy nad symulacjami pełnych arkuszy w warunkach zbliżonych do prawdziwego egzaminu — z limitem czasu i raportem wyników.
-        </p>
-        <p>Po uruchomieniu będą dostępne zgodnie z wybranym planem. Informacje o premierze pojawią się w Aktualnościach.</p>
-      </>
-    ),
+    question: "Jak działają symulacje egzaminu?",
+    answer:
+      "Rozwiązujesz cały arkusz CKE w oficjalnym czasie, bez podpowiedzi. Po oddaniu widzisz wynik i tematy do powtórki. W planie Free jest jedna próbna symulacja, w Pro cztery w miesiącu, a w Max nie ma limitu.",
   },
   {
     question: "Jak dbacie o moje dane?",
