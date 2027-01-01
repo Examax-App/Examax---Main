@@ -56,10 +56,13 @@ const breakable = (tex: string) => tex.replace(/\\(q?quad)(?![a-zA-Z])/g, "\\$1\
  * (FitMath), and scrolls sideways only below that floor.
  */
 const TEXT_IN_MATH = "[&_.katex_.text]:font-sans [&_.katex_.text]:text-[0.8265em]";
+/** TeX longer than this can be wider than a phone's column. */
+const LONG_FORMULA = 30;
 
 function TeX({ tex, display = false }: { tex: string; display?: boolean }) {
-  if (display) return <FitMath className={cn(TEXT_IN_MATH, "block overflow-x-auto overflow-y-hidden py-1 text-center")} html={math(tex, true)} />;
-  return <span className={TEXT_IN_MATH} dangerouslySetInnerHTML={{ __html: math(tex, false) }} />;
+  if (display) return <FitMath className={cn(TEXT_IN_MATH, "block overflow-x-auto overflow-y-hidden text-center [&_.katex-base]:my-1")} html={math(tex, true)} />;
+  // Fractions on two lines of one text keep a little air between them.
+  return <span className={cn(TEXT_IN_MATH, tex.includes("frac") && "[&_.katex-base]:my-0.5")} dangerouslySetInnerHTML={{ __html: math(tex, false) }} />;
 }
 
 /**
@@ -129,12 +132,15 @@ function Inline({ text, source }: { text: string; source?: FigureSource }) {
       const glued = next && !TOKEN.test(next) ? next.match(TRAILING)?.[0] : undefined;
       if (glued) {
         parts[index + 1] = next.slice(glued.length);
-        node = (
-          <span className="whitespace-nowrap">
-            <TeX tex={part.slice(1, -1)} />
-            {glued}
-          </span>
-        );
+        // A long formula may still wrap after its own "=" or "+", as it does without the comma: the comma is set in its last piece.
+        if (part.length > LONG_FORMULA) node = <TeX tex={`${part.slice(1, -1)}\\mathclose{\\${bold ? "textbf" : "text"}{${glued}}}`} />;
+        else
+          node = (
+            <span className="whitespace-nowrap">
+              <TeX tex={part.slice(1, -1)} />
+              {glued}
+            </span>
+          );
       } else node = <TeX tex={part.slice(1, -1)} />;
     } else if (image) {
       const figure = source?.figures[Number(image[2])];
