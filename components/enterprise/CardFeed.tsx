@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BookMarked, ChartSpline, CircleCheck, Cone, FileCheck2, FileText, Languages, Percent, RefreshCcw, Route, Scale, Sigma, Timer, TrendingUp } from "lucide-react";
+import { BookMarked, CircleCheck, Cone, FileCheck2, FileText, Languages, MessageSquare, PencilLine, Percent, RefreshCcw, Sigma, TrendingUp, User } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useInView, useReducedMotion } from "@/lib/hooks";
 import type { IconComponent } from "@/lib/icon";
@@ -13,14 +13,13 @@ const VIOLET = "text-lavender";
 
 type Card = { icon: IconComponent; title: string; mark: IconComponent; tint: string; detail: string };
 
-/** What the sample student did, the newest last. The same student as in every picture on the page. */
-const STUDENT: Card[] = [
-  { icon: TrendingUp, title: "Temat opanowany", mark: Scale, tint: GREEN, detail: "Równania liniowe" },
-  { icon: Timer, title: "Arkusz rozpoczęty", mark: FileText, tint: VIOLET, detail: "Matura, maj 2025" },
-  { icon: Route, title: "Nowy temat w planie", mark: Cone, tint: BLUE, detail: "Bryły obrotowe" },
-  { icon: RefreshCcw, title: "Temat do powtórki", mark: Percent, tint: AMBER, detail: "Procenty" },
-  { icon: CircleCheck, title: "Zadanie rozwiązane", mark: ChartSpline, tint: GREEN, detail: "Funkcja liniowa" },
-  { icon: FileCheck2, title: "Arkusz oddany", mark: FileText, tint: BLUE, detail: "Matura, maj 2025" },
+/** What happens in the sample class, the newest last. The same class as in the window beside it (SchoolsFilm). */
+const CLASS: Card[] = [
+  { icon: TrendingUp, title: "Temat opanowany", mark: Percent, tint: GREEN, detail: "Procenty" },
+  { icon: MessageSquare, title: "Nowa wiadomość", mark: User, tint: VIOLET, detail: "Kacper, klasa 8a" },
+  { icon: RefreshCcw, title: "Temat do powtórki", mark: Cone, tint: AMBER, detail: "Graniastosłupy" },
+  { icon: CircleCheck, title: "Praca oddana", mark: PencilLine, tint: GREEN, detail: "Zuzanna, Procenty" },
+  { icon: FileCheck2, title: "Arkusz oddany", mark: FileText, tint: BLUE, detail: "Ósmoklasista, 2025" },
 ];
 
 /** Papers the bank has, for "Te same zasady w całej Polsce". */
@@ -33,7 +32,7 @@ const PAPERS: Card[] = [
   { icon: FileText, title: "Matura, maj 2026", mark: BookMarked, tint: GREEN, detail: "Język polski" },
 ];
 
-const CARDS = { student: STUDENT, papers: PAPERS };
+const CARDS = { class: CLASS, papers: PAPERS };
 
 const EVERY_MS = 3200;
 /** A card and the gap under it. */

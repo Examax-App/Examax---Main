@@ -1,11 +1,13 @@
 import { School } from "lucide-react";
 import { glue } from "@/components/enterprise/pieces";
-import { SchoolsWindow } from "@/components/enterprise/SchoolsWindow";
+import { SchoolsStage } from "@/components/enterprise/SchoolsStage";
 import { Button } from "@/components/ui/Button";
 
 /**
- * The top of /enterprise: who it is for, the two ways on, and the student's
- * Roadmapa in the hero film's own window.
+ * The top of /enterprise: who it is for, the two ways on, and what a teacher
+ * would do in Examax, in the hero film's own window. Schools don't have these
+ * screens yet, so the line under the buttons says that theirs is prepared
+ * after a talk; it stays as long as that is true.
  */
 export function SchoolsHero() {
   return (
@@ -30,8 +32,9 @@ export function SchoolsHero() {
               Zobacz cennik
             </Button>
           </div>
+          <p className="mt-4 text-balance text-body text-fog">{glue("Wersję dla szkoły przygotowujemy po\u00a0rozmowie.")}</p>
         </div>
-        <SchoolsWindow />
+        <SchoolsStage />
       </div>
     </section>
   );

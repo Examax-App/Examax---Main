@@ -74,6 +74,8 @@ export function Shell({
   nav = [],
   active,
   rail = "nauka",
+  railMore = [],
+  person,
   sidebar,
   framed = true,
   title,
@@ -85,6 +87,10 @@ export function Shell({
   active?: string;
   /** The rail's open product area: learning (every film but the agents') or the agents. */
   rail?: RailProduct;
+  /** More icons under the rail's own two (the school's window). */
+  railMore?: IconComponent[];
+  /** Who is signed in, at the rail's foot; the sample learner if left out. */
+  person?: React.ReactNode;
   /**
    * Replaces the "Nauka" heading and `nav` with other sidebar content, for a
    * workspace that brings its own navigation (the exam simulation).
@@ -129,20 +135,27 @@ export function Shell({
               <Icon className="size-[16px] text-slate" strokeWidth={1.75} />
             </span>
           ))}
+          {railMore.map((Icon, index) => (
+            <span key={index} className="grid size-[34px] place-items-center rounded-[9px]">
+              <Icon className="size-[16px] text-slate" strokeWidth={1.75} />
+            </span>
+          ))}
         </div>
         <div className="mt-auto flex flex-col items-center gap-[14px] pb-[18px]">
           <Gift className="size-[15px] text-slate" strokeWidth={1.75} />
           <CircleHelp className="size-[15px] text-slate" strokeWidth={1.75} />
           {/* The signed-in learner: Szymon, one of the supplied learner photos. */}
-          <Image
-            src={learnerPhoto}
-            alt=""
-            width={24}
-            height={24}
-            sizes="24px"
-            loading="eager"
-            className="size-[24px] rounded-full object-cover object-[center_35%] ring-1 ring-black/5"
-          />
+          {person ?? (
+            <Image
+              src={learnerPhoto}
+              alt=""
+              width={24}
+              height={24}
+              sizes="24px"
+              loading="eager"
+              className="size-[24px] rounded-full object-cover object-[center_35%] ring-1 ring-black/5"
+            />
+          )}
         </div>
       </div>
 
