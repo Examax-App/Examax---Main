@@ -73,22 +73,22 @@ export function pressAt(frame: number, clicks: number[], fps: number): number {
 }
 
 const SIZE = 19;
-/** The tip's place in the drawing, in pixels. */
-const TIP = (3.75 / 20) * SIZE;
 const SHAPE = "M3.900 4.700Q3.300 3 5 3.600L16 7.700Q17.700 8.400 16 9.200L12 10.800Q11.300 11.100 11 11.800L9.300 15.800Q8.500 17.400 7.900 15.700Z";
 
-/** A black arrowhead with round corners and a white edge, on a small soft shadow. */
-export function Pointer({ x, y, press = 1, opacity }: Point & { press?: number; opacity?: number }) {
+/** A black arrowhead with round corners and a white edge, on a small soft shadow. `size` is for a film shown smaller than the hero's. */
+export function Pointer({ x, y, press = 1, opacity, size = SIZE }: Point & { press?: number; opacity?: number; size?: number }) {
+  /** The tip's place in the drawing, in pixels. */
+  const tip = (3.75 / 20) * size;
   return (
     <svg
       viewBox="0 0 20 20"
-      width={SIZE}
-      height={SIZE}
+      width={size}
+      height={size}
       data-pointer
       className="pointer-events-none absolute left-0 top-0 z-50"
       style={{
-        transform: `translate(${x - TIP}px, ${y - TIP}px) scale(${press})`,
-        transformOrigin: `${TIP}px ${TIP}px`,
+        transform: `translate(${x - tip}px, ${y - tip}px) scale(${press})`,
+        transformOrigin: `${tip}px ${tip}px`,
         opacity,
         filter: "drop-shadow(0 3px 5px rgba(0,0,0,0.16)) drop-shadow(0 1px 1px rgba(0,0,0,0.1))",
       }}

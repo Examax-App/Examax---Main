@@ -28,7 +28,7 @@ export const metadata: Metadata = pageMetadata({
   },
 });
 
-/** Every answer is about what exists today or what we offer by hand. Teacher accounts, class reports and school sign-in don't exist, so nothing here may promise them. */
+/** Every answer is about what exists today or what we offer by hand. Teacher accounts, class reports and school sign-in don't exist, so nothing here may promise them; the header shows them as a sample and says that a school's version is prepared after a talk. */
 const FAQS = [
   {
     question: "Czy możemy zacząć od razu?",

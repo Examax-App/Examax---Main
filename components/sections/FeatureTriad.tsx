@@ -30,6 +30,8 @@ export function FeatureTriad({
   initialIndex,
   active: controlledActive,
   onActiveChange,
+  progress,
+  onHold,
 }: {
   items: TriadItem[];
   initialIndex: number;
@@ -39,6 +41,10 @@ export function FeatureTriad({
    */
   active?: number;
   onActiveChange?: (index: number) => void;
+  /** How far the active column's picture has played, 0 to 1, when the picture keeps the time and not the strip. */
+  progress?: number;
+  /** The pointer came onto the columns, or left them. */
+  onHold?: (held: boolean) => void;
 }) {
   const [ownActive, setOwnActive] = useState(initialIndex);
   const active = controlledActive ?? ownActive;
@@ -52,6 +58,7 @@ export function FeatureTriad({
   const [hovered, setHovered] = useState(false);
   const [inView, setInView] = useState(false);
   const reducedMotion = useReducedMotion();
+  const timed = progress !== undefined;
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -68,16 +75,19 @@ export function FeatureTriad({
   // Auto-advance while the row is on screen and not hovered. The timer
   // restarts whenever the column changes, in step with the progress rule.
   useEffect(() => {
-    if (!inView || hovered || reducedMotion) return;
+    if (timed || !inView || hovered || reducedMotion) return;
     const timer = window.setTimeout(() => setActive((active + 1) % items.length), 4000);
     return () => window.clearTimeout(timer);
-  }, [active, inView, hovered, reducedMotion, items.length, setActive]);
+  }, [active, inView, hovered, reducedMotion, timed, items.length, setActive]);
 
   return (
     <div
       ref={wrapperRef}
       className="mx-auto grid w-full max-w-[1080px] gap-y-8 px-5 py-10 sm:px-10 md:grid-cols-3 md:gap-x-12"
-      onMouseLeave={() => setHovered(false)}
+      onMouseLeave={() => {
+        setHovered(false);
+        onHold?.(false);
+      }}
     >
       {items.map((item, index) => {
         const isActive = index === active;
@@ -86,6 +96,7 @@ export function FeatureTriad({
             key={item.title}
             onMouseEnter={() => {
               setHovered(true);
+              onHold?.(true);
               setActive(index);
             }}
             onFocus={() => setActive(index)}
@@ -106,8 +117,9 @@ export function FeatureTriad({
                   key={`${active}-${hovered}`}
                   className={cn(
                     "block h-full w-px bg-charcoal",
-                    !hovered && !reducedMotion && "animate-triad-progress",
+                    !timed && !hovered && !reducedMotion && "animate-triad-progress",
                   )}
+                  style={timed && !hovered && !reducedMotion ? { transform: `translateY(${(progress - 1) * 100}%)` } : undefined}
                 />
               ) : null}
             </span>
