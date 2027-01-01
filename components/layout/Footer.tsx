@@ -72,6 +72,7 @@ const EXAMS: FooterLink[] = [
 
 const RESOURCES: FooterLink[] = [
   { label: "Centrum pomocy", href: "/contact" },
+  { label: "Dokumentacja", href: "/docs" },
   { label: "Aktualności", href: "/updates" },
   { label: "Cennik", href: "/pricing" },
   { label: "FAQ", href: "/#faq" },

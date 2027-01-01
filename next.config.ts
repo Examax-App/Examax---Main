@@ -8,6 +8,9 @@ import { FORMER_TUTORS_HOST, onLocalhost, TUTORS_HOST } from "./lib/tutorsHost";
 
 const isDev = process.env.NODE_ENV !== "production";
 
+/** Where /docs leads: the documentation lives on Mintlify. */
+const DOCS_ORIGIN = "https://examax.mintlify.site";
+
 /**
  * A production deployment without the Supabase project would ship a sign-in
  * that cannot start (the browser client throws on every click), so Vercel's
@@ -138,6 +141,8 @@ const nextConfig: NextConfig = {
       { source: "/terms", destination: "/legal/terms", permanent: true },
       { source: "/cookies", destination: "/legal/cookies", permanent: true },
       { source: "/gdpr", destination: "/legal/gdpr", permanent: true },
+      { source: "/docs", destination: DOCS_ORIGIN, permanent: false },
+      { source: "/docs/:path*", destination: `${DOCS_ORIGIN}/:path*`, permanent: false },
     ];
   },
   /**
