@@ -97,6 +97,9 @@ const TOKEN = /^(\$[^$]+\$|!\[[^\]]*\]\(asset:\d+\)|⟦g:\d+⟧|\*\*|<\/?[ui]>|\
 /** Punctuation that closes a formula ("$S$;", "$4\sqrt{3}$)") stays on its line: browsers may break after inline maths. */
 const TRAILING = /^[.,;:!?)\]]+/;
 
+/** A whole line set in single stars ("*Wskazówka: …*"): CKE's italics, formulas inside included. Any other lone "*" is a footnote's mark and stays. */
+const ITALIC_LINE = /^\*([^\s*](?:[^*\n]*[^\s*])?)\*$/gm;
+
 /** A run of text with its marks; a newline is a line break. Bold, italics and underline may wrap maths and carry over line breaks. */
 function Inline({ text, source }: { text: string; source?: FigureSource }) {
   // Bold italics as transcribed ("***Mistrza i Małgorzaty***") read as bold around <i>; a lone "*" (a footnote) stays.
@@ -161,6 +164,7 @@ function Inline({ text, source }: { text: string; source?: FigureSource }) {
  */
 export function CkeInline({ text }: { text: string }) {
   const line = text
+    .replace(ITALIC_LINE, "$1")
     .replace(/!\[[^\]]*\]\(asset:\d+\)/g, "")
     .replace(/\$\$([^$]+)\$\$/g, (_, tex: string) => `$${tex}$`)
     .replace(/\\dfrac/g, "\\tfrac")
@@ -176,7 +180,7 @@ const PRINTED_CREDIT = /^(na podstawie:|źródło:|źródła:|fot\.|rys\.|il\.|w
 const isPrintedCredit = (block: string) => block.length <= 300 && !block.startsWith("![") && PRINTED_CREDIT.test(block);
 
 export function CkeMarkdown({ text, source, className }: { text: string; source?: FigureSource; className?: string }) {
-  const blocks = text.split(/\n{2,}/).map((block) => block.trim()).filter(Boolean);
+  const blocks = text.split(/\n{2,}/).map((block) => block.trim().replace(ITALIC_LINE, "<i>$1</i>")).filter(Boolean);
   // With a source line to set (`credit`), a figure takes the credit lines printed right under it into its own block, so
   // the picture's own credit sits directly under the picture and the source line comes last.
   const taken = new Set<number>();
