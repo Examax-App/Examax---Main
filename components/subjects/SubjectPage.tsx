@@ -8,7 +8,9 @@ import { FeaturedSlide } from "@/components/subjects/FeaturedSlide";
 import { ClosingCard, TopicCard } from "@/components/subjects/TopicCard";
 import { TopicRow } from "@/components/subjects/TopicRow";
 import { topicsLabel } from "@/components/subjects/pieces";
+import Link from "@/components/ui/Link";
 import { cn } from "@/lib/cn";
+import { E8, MATURA } from "@/lib/exams2027";
 import type { Accent } from "@/components/ui/FeaturePill";
 import type { Subject } from "@/components/subjects/types";
 
@@ -108,6 +110,16 @@ export function SubjectPage({ subject }: { subject: Subject }) {
                 </li>
               ))}
             </ul>
+            <p className="mt-4 text-body text-fog">
+              Terminy i&nbsp;zasady:{" "}
+              <Link href="/matura" className="focus-ring rounded-[4px] underline underline-offset-4 transition-colors hover:text-charcoal">
+                Matura {MATURA.year}
+              </Link>
+              ,{" "}
+              <Link href="/egzamin-osmoklasisty" className="focus-ring rounded-[4px] underline underline-offset-4 transition-colors hover:text-charcoal">
+                Egzamin ósmoklasisty {E8.year}
+              </Link>
+            </p>
 
             {/* A row per dział */}
             <div className="mt-16 flex flex-col gap-14">

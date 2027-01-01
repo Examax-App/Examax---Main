@@ -99,6 +99,7 @@ export function SubjectWindow() {
 /* ── The two large pictures: the same outer box as each component's own ── */
 
 const AgentShowcaseLazy = dynamic(() => import("@/components/mockups/AgentShowcase").then((m) => m.AgentShowcase), { ssr: false });
+const SimulationStillLazy = dynamic(() => import("@/components/mockups/SimulationShowcase").then((m) => m.SimulationStill), { ssr: false });
 const SimulationShowcaseLazy = dynamic(() => import("@/components/mockups/SimulationShowcase").then((m) => m.SimulationShowcase), { ssr: false });
 
 /** The agent window: 1000px wide at most, 600px tall — AgentShowcase's own frame. */
@@ -115,6 +116,15 @@ export function SimulationShowcase() {
   return (
     <NearScreen className="mx-auto aspect-[1200/640] w-full max-w-[1000px]">
       <SimulationShowcaseLazy />
+    </NearScreen>
+  );
+}
+
+/** One frame of that film as a picture, on /simulation: `className` sizes the box, which keeps the frame's own shape. */
+export function SimulationStill({ className, pictureClassName }: { className?: string; pictureClassName?: string }) {
+  return (
+    <NearScreen className={cn("aspect-[1200/640]", className)}>
+      <SimulationStillLazy className={pictureClassName} />
     </NearScreen>
   );
 }

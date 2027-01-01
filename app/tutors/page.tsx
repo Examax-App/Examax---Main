@@ -16,12 +16,12 @@ import { StudentSection } from "@/components/tutors/StudentSection";
 import { TogetherSection } from "@/components/tutors/TogetherSection";
 import { TutorsHero } from "@/components/tutors/TutorsHero";
 import { WeekSection } from "@/components/tutors/WeekSection";
-import { breadcrumbStructuredData, pageMetadata } from "@/lib/seo";
+import { breadcrumbStructuredData, faqStructuredData, pageMetadata } from "@/lib/seo";
 import { TUTORS_LOGIN } from "@/lib/tutorsUrl";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Dla korepetytorów",
-  description: "Examax Korepetycje: kalendarz lekcji, wspólna tablica, prace domowe i postępy uczniów. Wkrótce.",
+  title: "Dla korepetytorów: platforma do prowadzenia lekcji",
+  description: "Platforma dla korepetytorów w przygotowaniu: kalendarz lekcji, wspólna tablica, prace domowe i postępy uczniów. Wkrótce.",
   path: "/tutors",
 });
 
@@ -46,6 +46,7 @@ export default function TutorsPage() {
   return (
     <>
       <JsonLd data={breadcrumbStructuredData([{ name: "Dla korepetytorów", path: "/tutors" }])} />
+      <JsonLd data={faqStructuredData(FAQS)} />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-buttons focus:bg-midnight-ink focus:px-4 focus:py-2 focus:text-white"

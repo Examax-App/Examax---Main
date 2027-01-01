@@ -16,7 +16,7 @@ import { JsonLd } from "@/components/layout/JsonLd";
 import { breadcrumbStructuredData, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Zadania z arkuszy CKE z wyjaśnieniem krok po kroku",
+  title: "Trening: zadania z arkuszy CKE według tematów",
   description:
     "Oryginalne zadania z arkuszy CKE według działów, sprawdzane według zasad oceniania, z wyjaśnieniem krok po kroku od Korepetytora AI. Trening za darmo.",
   keywords: [

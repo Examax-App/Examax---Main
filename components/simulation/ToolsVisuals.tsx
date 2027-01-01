@@ -22,7 +22,7 @@ import { MaturaIcon } from "@/components/ui/MaturaIcon";
 import { FilterMarquee, type Filter } from "@/components/progress/LiveVisuals";
 import { SubjectMark } from "@/components/progress/SubjectMark";
 import { StageStack, type Stage } from "@/components/roadmap/ScheduleVisuals";
-import { SimulationStill } from "@/components/mockups/SimulationShowcase";
+import { SimulationStill } from "@/components/landing/LazyVisuals";
 import { SITTING } from "@/components/simulation/sitting";
 
 import learnerPhoto from "@/public/mockups/learner.jpg";
@@ -73,7 +73,7 @@ export function AppStill() {
   return (
     <div aria-hidden inert className="pointer-events-none size-full select-none [mask-image:linear-gradient(black_70%,transparent)]">
       <div className="size-full [mask-image:linear-gradient(90deg,black_85%,transparent)]">
-        <SimulationStill className="w-[118%] rounded-lg border border-ash shadow-subtle" />
+        <SimulationStill className="w-[118%]" pictureClassName="w-full rounded-lg border border-ash shadow-subtle" />
       </div>
     </div>
   );
