@@ -60,7 +60,7 @@ export const landingFaqs: FaqItem[] = [
   {
     question: "Jak działają symulacje egzaminu?",
     answer:
-      "Rozwiązujesz cały arkusz CKE w oficjalnym czasie, bez podpowiedzi. Po oddaniu widzisz wynik i tematy do powtórki. W planie Free jest jedna próbna symulacja, w Pro cztery w miesiącu, a w Max nie ma limitu.",
+      "Rozwiązujesz cały arkusz CKE w oficjalnym czasie, bez podpowiedzi. Po oddaniu widzisz punkty i tematy do powtórki, a odpowiedzi otwarte oceniasz według zasad CKE. W planie Free jest jedna próbna symulacja, w Pro cztery w miesiącu, a w Max nie ma limitu.",
   },
   {
     question: "Jak dbacie o moje dane?",
