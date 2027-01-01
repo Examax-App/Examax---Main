@@ -47,8 +47,8 @@ export function sessionFilters(request: QuestionsRequest) {
   // Exactly these tasks (a review, a practice run again): start_session takes them in place of a pick.
   const taskIds = (request.taskIds ?? []).filter(isUuid);
   // A practice can't be a simulation sitting; "exam" outside a paper is a timed test. Review mode is only a
-  // review of verified mistakes, given as task ids (20261120120000_practice_limits); a "Powtórka" by topics
-  // (the builder's mode, without ids) is a practice like any other, so it goes in as learning and counts.
+  // review of verified mistakes, given as task ids (20261120120000_practice_limits). The app always sends them
+  // (source.ts pickMistakes); a request without ids goes in as learning and counts.
   const mode = request.mode === "exam" ? "test" : request.mode === "review" && !taskIds.length ? "learning" : request.mode;
   return { mode, subject: request.subject, filters, ...(taskIds.length ? { taskIds } : {}), ...(request.examProfileId ? { examProfileId: request.examProfileId } : {}) };
 }

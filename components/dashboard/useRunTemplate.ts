@@ -1,7 +1,7 @@
 "use client";
 
 import { useDashboard } from "@/components/dashboard/DashboardShell";
-import { sayShort } from "@/components/dashboard/pieces";
+import { NOT_PICKED, sayShort } from "@/components/dashboard/pieces";
 import { useOpenSession } from "@/components/dashboard/useStarting";
 import { BANK_ON, pickBankTasks } from "@/lib/dashboard/data/source";
 import { practiceLimit } from "@/lib/dashboard/engine";
@@ -24,12 +24,12 @@ export function useRunTemplate() {
       return null;
     };
     const state = getState();
-    const local = practiceRefusal(state, { count: Math.min(template.count, practiceLimit(state)) });
+    const local = practiceRefusal(state, { count: Math.min(template.count, practiceLimit(state)), mistakeReview: template.mode === "review" });
     if (local) return refuse(() => notifyLimit(local));
     const config = BANK_ON ? templateConfig(template.id) : null;
     if (!config) return open(runTemplate(template.id), under);
     const picked = await pickBankTasks(config);
-    if (typeof picked === "string") return refuse(() => notify(picked === "no_tasks" ? "Nie ma jeszcze zadań dla tych ustawień." : "Nie udało się wczytać zadań. Spróbuj ponownie.", "error"));
+    if (typeof picked === "string") return refuse(() => notify(NOT_PICKED[picked], "error"));
     if ("reason" in picked) return refuse(() => notifyLimit(picked));
     sayShort(picked.ids.length, Math.min(template.count, practiceLimit(state)), notify);
     return open(runTemplate(template.id, picked.ids), under);

@@ -1062,7 +1062,7 @@ export const MODE_LABEL: Record<PracticeMode, string> = { learning: "Nauka", tes
 export const MODE_DETAIL: Record<PracticeMode, string> = {
   learning: "Podpowiedzi, wyjaśnienia i pomoc Korepetytora AI po każdej odpowiedzi.",
   test: "Sprawdź swoją wiedzę bez pomocy podczas rozwiązywania.",
-  review: "Ćwicz swoje wcześniejsze błędy i słabsze obszary.",
+  review: "Zadania, w których była błędna odpowiedź.",
 };
 
 /** "12 min", "1 h 5 min". */

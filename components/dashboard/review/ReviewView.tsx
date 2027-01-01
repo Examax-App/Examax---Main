@@ -101,7 +101,7 @@ const decimal = (value: number) => String(value).replace(".", ",");
 
 /** The task as the practice Question component takes it. Hints, steps and AI help are not part of the pilot. */
 function asQuestion(task: ReviewTask, data: ReviewData): Question {
-  const answer = (task.solution?.answer ?? {}) as { choice?: string; values?: number[]; model?: string };
+  const answer = (task.solution?.answer ?? {}) as { choice?: string; choices?: string[]; values?: number[]; model?: string };
   const primary = task.topics.find((topic) => topic.primary) ?? task.topics[0];
   return {
     id: task.id,
@@ -115,9 +115,10 @@ function asQuestion(task: ReviewTask, data: ReviewData): Question {
     exams: [data.paper.exam.code as Question["exams"][number]],
     points: task.maxPoints,
     prompt: task.contentMd,
-    kind: task.type === "closed_single" ? "choice" : task.type === "numeric" ? "numeric" : "open",
-    choices: task.type === "closed_single" ? task.choices?.map((choice) => choice.md) : undefined,
-    answer: answer.choice ?? answer.values?.map(decimal).join("; ") ?? answer.model ?? "",
+    kind: task.type === "closed_single" || task.type === "closed_multi" ? "choice" : task.type === "numeric" ? "numeric" : "open",
+    choices: task.type === "closed_single" || task.type === "closed_multi" ? task.choices?.map((choice) => choice.md) : undefined,
+    multi: task.type === "closed_multi" || undefined,
+    answer: answer.choice ?? answer.choices?.join("") ?? answer.values?.map(decimal).join("; ") ?? answer.model ?? "",
     hints: ["", "", ""],
     solution: [],
     mistakes: [],
@@ -331,12 +332,12 @@ function StudentView({ task, group, data }: { task: ReviewTask; group: ReviewGro
 }
 
 function Answer({ task, source }: { task: ReviewTask; source: FigureSource }) {
-  const answer = (task.solution?.answer ?? {}) as { choice?: string; values?: number[]; statements?: boolean[]; gaps?: string[]; model?: string };
+  const answer = (task.solution?.answer ?? {}) as { choice?: string; choices?: string[]; values?: number[]; statements?: boolean[]; gaps?: string[]; model?: string };
   if (answer.gaps) {
     const gaps = gapsOf(task);
     return <p className="text-sm font-semibold tabular-nums text-charcoal">{answer.gaps.map((letter, index) => `${labelOf(gaps[index]?.label) ?? `${index + 1}.`} ${letter}`).join(" · ")}</p>;
   }
-  if (answer.choice) return <p className="text-sm font-semibold text-charcoal">{answer.choice}</p>;
+  if (answer.choice ?? answer.choices) return <p className="text-sm font-semibold text-charcoal">{answer.choice ?? answer.choices!.join(", ")}</p>;
   if (answer.statements)
     return (
       <p className="text-sm text-charcoal">

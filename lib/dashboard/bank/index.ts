@@ -160,9 +160,13 @@ export function grade(question: Question, value: string): Grade {
     return { correct: false, points: Math.min(partial, max) };
   }
   if (question.multi) {
-    const sorted = (letters: string) => [...new Set(letters.split(""))].sort().join("");
-    const correct = sorted(value) === sorted(question.answer);
-    return { correct, points: correct ? max : 0 };
+    const given = [...new Set(value)];
+    const expected = [...new Set(question.answer)];
+    const right = given.filter((letter) => expected.includes(letter)).length;
+    if (right === expected.length && given.length === expected.length) return { correct: true, points: max };
+    // CKE's partial rule, as the bank grades it: never for more letters than the task asks for.
+    const partial = given.length > expected.length ? 0 : (question.cke?.partial ?? []).filter((rule) => right >= rule.min_correct).reduce((best, rule) => Math.max(best, rule.points), 0);
+    return { correct: false, points: Math.min(partial, max) };
   }
   if (question.kind === "choice") {
     const correct = value === question.answer;

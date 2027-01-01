@@ -1233,7 +1233,8 @@ export function runTemplate(id: string, questionIds?: string[]) {
     if (template.planned && !template.planned.repeat) template.planned = null;
     template.updatedAt = new Date().toISOString();
     const config: PracticeConfig = { title: template.title, subject: template.subject, topicIds: template.topicIds, difficulty: template.difficulty, mode: template.mode, count: questionIds?.length ?? template.count, ...keptOf(template) };
-    practiceId = createPracticeIn(draft, config, "custom", { templateId: id, ...(questionIds ? { questionIds } : {}) });
+    // A saved "Powtórka" holds the student's mistakes: a review, which doesn't count.
+    practiceId = createPracticeIn(draft, config, questionIds && template.mode === "review" ? "review" : "custom", { templateId: id, ...(questionIds ? { questionIds } : {}) });
   });
   return practiceId;
 }

@@ -23,7 +23,7 @@ import { accentStyles } from "@/components/ui/FeaturePill";
 import { allQuestions, coveredTopics } from "@/lib/dashboard/bank";
 import { PAPER_BY_ID, paperName } from "@/lib/dashboard/papers";
 import { CHAPTER_BY_ID, SUBJECT_DATA, TOPICS, addableTopics, examName, removedTopics, subjectLevel } from "@/lib/dashboard/curriculum";
-import { STATUS_LABEL, STATUS_ORDER, chaptersFor, formatDate, formatDateLong, groupProgress, isPractised, practisedCount, recommendations, recordTopics, scopeTopics, sessionLog, statusSeries, strengths, trainingLength } from "@/lib/dashboard/engine";
+import { MASTERED_ACCURACY, MASTERED_ANSWERS, STATUS_LABEL, STATUS_ORDER, chaptersFor, formatDate, formatDateLong, groupProgress, isPractised, practisedCount, recommendations, recordTopics, scopeTopics, sessionLog, statusSeries, strengths, trainingLength } from "@/lib/dashboard/engine";
 import { addTopic, completeLesson, moveTopic, removeTopics, resetRoadmap, restoreTopics, setFamiliar } from "@/lib/dashboard/store";
 import { LESSONS } from "@/lib/dashboard/lessons";
 import type { SubjectId, TopicStatus } from "@/lib/dashboard/types";
@@ -1047,7 +1047,7 @@ export function CompletedTopicsView() {
             </table>
           </div>
         ) : (
-          <EmptyState bordered={false} className="md:min-h-[360px]" title="Jeszcze nic ukończonego" description="Temat trafia tutaj, gdy rozwiązujesz go pewnie: co najmniej 6 odpowiedzi i 80% poprawnych w ostatnich." card={() => <GhostCard icon={Check} />} actions={<ButtonLink href="/dashboard/roadmap">Otwórz roadmapę</ButtonLink>} />
+          <EmptyState bordered={false} className="md:min-h-[360px]" title="Jeszcze nic ukończonego" description={`Temat trafia tutaj, gdy rozwiązujesz go pewnie: co najmniej ${MASTERED_ANSWERS} odpowiedzi, w tym ${Math.round(MASTERED_ACCURACY * 100)}% poprawnych.`} card={() => <GhostCard icon={Check} />} actions={<ButtonLink href="/dashboard/roadmap">Otwórz roadmapę</ButtonLink>} />
         )}
         {done.length ? <ListFooter summary={<>Wyświetlasz <span className="font-semibold">{done.length}</span> {pluralWord(done.length, "temat", "tematy", "tematów")}</>} page={page} pages={pages} onPage={setPage} /> : null}
       </Card>

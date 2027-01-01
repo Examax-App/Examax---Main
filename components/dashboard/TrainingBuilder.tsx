@@ -30,6 +30,8 @@ import { pluralWord, tasks } from "@/lib/dashboard/content";
 import { SUBJECT_DATA, TOPICS, roadmapTopics, subjectLevel } from "@/lib/dashboard/curriculum";
 import { DIFFICULTY_LABEL, MODE_DETAIL, MODE_LABEL, TRAINING_LEVELS, trainingLevel, sessionsLeftText, diagnosticIds, diagnosticTitle, nextDiagnostic, practiceAutoTitle, encodeSharedTraining, practiceLimit, recommendations, sessionsLeft, timeAgo, type Recommendation, trainingLength } from "@/lib/dashboard/engine";
 import { dailyLimitReached, practiceRefusal, todayOf } from "@/lib/dashboard/limits";
+import { NO_MISTAKES, mistakesOf } from "@/lib/dashboard/mistakes";
+import { useReviewMistakes } from "@/lib/dashboard/data/reviewMistakes";
 import { usePracticeUsage } from "@/lib/dashboard/data/practiceUsage";
 import { PlanBadge } from "@/components/dashboard/PlanBadge";
 import { LimitLine, PlanLimitsTip } from "@/components/dashboard/PracticeLimit";
@@ -314,6 +316,16 @@ function writeDraft(draft: Draft | null) {
   }
 }
 
+/** The form as a "Powtórka" uses it: the settings that pick tasks at their defaults. */
+const asReview = (form: Form): Form => ({
+  ...form,
+  examLevel: null,
+  difficulty: "mixed",
+  tasks: TASKS_DEFAULT,
+  split: { ...SPLIT_DEFAULT, shares: equalShares(form.topicIds.length) },
+  advanced: { ...form.advanced, order: ADVANCED_DEFAULT.order, solved: ADVANCED_DEFAULT.solved },
+});
+
 /** Whether two values hold the same settings. */
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const sameForm = (a: Form, b: Form) => same(a, b);
@@ -442,9 +454,9 @@ function OptionRow({ selected, disabled, onClick, children, end }: { selected: b
  * 28px options on one grey tray, the chosen one a white tile with its
  * hairline and a breath of shadow.
  */
-function TabRow<T extends string>({ label, value, onChange, options }: { label: string; value: T; onChange: (value: T) => void; options: Array<{ value: T; label: string; icon?: IconComponent }> }) {
+function TabRow<T extends string>({ label, value, onChange, options, disabled }: { disabled?: boolean; label: string; value: T; onChange: (value: T) => void; options: Array<{ value: T; label: string; icon?: IconComponent }> }) {
   return (
-    <div role="radiogroup" aria-label={label} className="grid gap-0.5 rounded-lg border border-smoke bg-paper-mist p-0.5" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
+    <div role="radiogroup" aria-label={label} aria-disabled={disabled || undefined} className="grid gap-0.5 rounded-lg border border-smoke bg-paper-mist p-0.5" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
       {options.map((option) => {
         const Icon = option.icon;
         const selected = option.value === value;
@@ -454,10 +466,11 @@ function TabRow<T extends string>({ label, value, onChange, options }: { label: 
             type="button"
             role="radio"
             aria-checked={selected}
+            disabled={disabled}
             onClick={() => onChange(option.value)}
             className={cn(
-              "flex h-7 min-w-0 items-center justify-center gap-1 rounded-md border px-1.5 text-xs font-medium outline-none transition-[background-color,border-color,box-shadow,color] duration-150 focus-visible:ring-2 focus-visible:ring-black/50",
-              selected ? "border-ash bg-white text-charcoal shadow-subtle" : "border-transparent text-steel hover:text-charcoal",
+              "flex h-7 min-w-0 items-center justify-center gap-1 rounded-md border px-1.5 text-xs font-medium outline-none transition-[background-color,border-color,box-shadow,color] duration-150 focus-visible:ring-2 focus-visible:ring-black/50 disabled:cursor-not-allowed disabled:text-silver",
+              selected ? "border-ash bg-white text-charcoal shadow-subtle" : "border-transparent text-steel enabled:hover:text-charcoal",
             )}
           >
             {Icon ? <Icon className="size-3.5 shrink-0" strokeWidth={2} aria-hidden /> : null}
@@ -554,8 +567,11 @@ function BuilderForm({ prefill, titleId, onClose, onHold }: { prefill: BuilderPr
     // A saved training's own time stays as it is on any plan: planned on Pro, it can still be started or taken off.
     return { ...withinPlan(form, state.plan, setup?.help ? aiDefaults(state.settings, template?.assist) : ai), schedule: template?.planned ?? null };
   });
-  const [form, setForm] = useState<Form>(initial);
-  const dirty = !sameForm(form, initial);
+  const [chosen, setForm] = useState<Form>(initial);
+  // "Powtórka" holds the student's own mistakes, so what picks tasks stands at its default there, and is back with another mode.
+  const review = chosen.mode === "review";
+  const form = useMemo(() => (review ? asReview(chosen) : chosen), [review, chosen]);
+  const dirty = !sameForm(chosen, initial);
 
   // Drafts: only for a new practice; one per browser, offered back while the form is untouched.
   const drafts = !template;
@@ -573,7 +589,7 @@ function BuilderForm({ prefill, titleId, onClose, onHold }: { prefill: BuilderPr
 
   const update = (patch: Partial<Form>) => {
     if (startingRef.current) return;
-    const next = { ...form, ...patch };
+    const next = { ...chosen, ...patch };
     // A new set of topics starts the split again from equal shares.
     if (patch.topicIds && !patch.split) next.split = { ...next.split, shares: equalShares(patch.topicIds.length) };
     setForm(next);
@@ -649,7 +665,8 @@ function BuilderForm({ prefill, titleId, onClose, onHold }: { prefill: BuilderPr
   // The "Zadania" chips: the same count per kind (topic_task_kinds), read while that dialog is open.
   const kindsWanted = dialog === "tasks";
   const kindCounts = useData(() => (kindsWanted ? dataSource.getTaskKinds({ subject: form.subject, ...bankExam, topicKeys: form.topicIds, difficulty: form.difficulty, ...picks }) : Promise.resolve(null)), [kindsWanted, form.subject, bankExam.exam, bankExam.level, form.topicIds.join(","), form.difficulty, picksKey], "task-kinds");
-  const available = taskTotal.data;
+  const verified = useReviewMistakes(review ? form.subject : null).data;
+  const available = review ? (verified === undefined ? undefined : mistakesOf(state, verified, form)?.length) : taskTotal.data;
   // The slider runs from 1 to what this level holds. One task: it sits at 1. None: it sits at 0 and nothing starts.
   // form.count keeps the student's pick, so a fuller level lets the count move up again.
   const empty = available === 0;
@@ -672,6 +689,8 @@ function BuilderForm({ prefill, titleId, onClose, onHold }: { prefill: BuilderPr
     form.topicIds.length,
   );
   const config: PracticeConfig = { title: form.title.trim() || autoTitle, subject: form.subject, topicIds: form.topicIds, difficulty: form.difficulty, mode: form.mode, count: Math.max(MIN_COUNT, count), assist, ...(matura ? { level: examLevel } : {}), ...(form.tasks.kinds.length ? { kinds: form.tasks.kinds } : {}), setup };
+  // Saved or planned, a "Powtórka" takes that day's mistakes: the count kept is the one chosen, not today's.
+  const kept: PracticeConfig = review ? { ...config, count: Math.min(form.count, limit) } : config;
   // The same time a task as the tutor and the scheduled trainings count: the tasks themselves are the bank's to pick.
   const minutes = Math.round(count * MINUTES_PER_TASK);
   const aiOn = !test && (assist.explain || assist.hints || assist.similar);
@@ -716,7 +735,7 @@ function BuilderForm({ prefill, titleId, onClose, onHold }: { prefill: BuilderPr
   // Today's practice limits (lib/dashboard/limits.ts): used up, the limit line takes the start button's place.
   // Counted by the bank where it is the source (practice_usage, read again when the builder opens).
   const today = todayOf(state, usePracticeUsage({ fresh: true }).data);
-  const dailyRefusal = template ? null : dailyLimitReached(state, undefined, today);
+  const dailyRefusal = template || review ? null : dailyLimitReached(state, undefined, today);
   // "Zaplanuj" is set on a new training: the button plans it instead of starting it.
   const planning = !template && !!form.schedule;
   // A planned training is a saved one, and the server keeps TEMPLATES_MAX of them.
@@ -755,34 +774,34 @@ function BuilderForm({ prefill, titleId, onClose, onHold }: { prefill: BuilderPr
   const submit = (event?: React.FormEvent) => {
     event?.preventDefault();
     // No task at this level: nothing to start or save (the button is disabled; this covers Enter and ⌘↵).
-    if (empty || startingRef.current) return;
+    if ((empty && !(review && template)) || startingRef.current) return;
     // More questions than today has left: said once, and the builder stays open to lower the count.
     // Planned, not started: nothing counts today, so today's limits don't matter.
     if (planning && form.schedule) {
       if (!canPlan(form.schedule.at)) return openDialog("schedule");
       window.clearTimeout(saveTimer.current);
       if (full) return notify(`Masz już ${TEMPLATES_MAX} zapisanych treningów. Usuń jeden, aby zaplanować nowy.`, "error");
-      saveTemplate(config, form.schedule);
+      saveTemplate(kept, form.schedule);
       writeDraft(null);
       notify(`Zaplanowano: ${plannedLabel(form.schedule)}.`);
       onClose();
       return;
     }
-    const refusal = template ? null : practiceRefusal(state, { count: config.count }, undefined, today);
+    const refusal = template ? null : practiceRefusal(state, { count: config.count, mistakeReview: review }, undefined, today);
     if (refusal) {
       if (!dailyRefusal) notifyLimit(refusal);
       return;
     }
     if (template) {
       // What the form no longer holds is cleared, not left as it was.
-      updateTemplate(template.id, { kinds: undefined, level: undefined, ...config });
+      updateTemplate(template.id, { kinds: undefined, level: undefined, ...kept });
       if (!same(form.schedule, initial.schedule)) planTemplate(template.id, form.schedule);
       notify("Zapisano zmiany w treningu.");
       onClose();
       return;
     }
     void begin("form", () => start(config, "custom"), () => {
-      if (form.keep) saveTemplate(config);
+      if (form.keep) saveTemplate(kept);
       writeDraft(null);
     });
   };
@@ -812,6 +831,7 @@ function BuilderForm({ prefill, titleId, onClose, onHold }: { prefill: BuilderPr
       const built = await startProposal({ ...picked, count: Math.max(MIN_COUNT, Math.min(picked.count, limit)), assist, ...(setup?.help ? { setup: { help: setup.help } } : {}) }, "custom");
       if (built.outcome === "started") return built.id;
       if (built.outcome === "no_tasks") tutorNote(chatId, "Nie mam jeszcze zadań dla tych ustawień. Spróbuj innego tematu.");
+      else if (built.outcome === "no_mistakes") tutorNote(chatId, NO_MISTAKES);
       else if (built.outcome === "error") notify("Nie udało się wczytać zadań. Spróbuj ponownie.", "error");
       return null;
     }, () => writeDraft(null));
@@ -886,8 +906,8 @@ function BuilderForm({ prefill, titleId, onClose, onHold }: { prefill: BuilderPr
       </span>
       {/* Header. While a training starts, everything but its button is inert. */}
       <div inert={!!starting} className="flex flex-col items-start gap-2 px-6 py-3 md:flex-row md:items-center md:justify-between">
-        <div className="flex min-w-0 max-w-full items-center gap-1">
-          <Link href="/dashboard/training" onClick={onClose} className="flex min-w-0 items-center gap-2 rounded-md py-1 pl-1 pr-2 text-sm font-semibold text-charcoal outline-none transition-colors hover:bg-paper-mist focus-visible:ring-2 focus-visible:ring-black/50">
+        <div className="flex min-w-0 max-w-full items-center gap-1 max-sm:h-9">
+          <Link href="/dashboard/training" onClick={onClose} className="flex min-w-0 items-center gap-2 rounded-md py-1 pl-1 pr-2 max-sm:hidden text-sm font-semibold text-charcoal outline-none transition-colors hover:bg-paper-mist focus-visible:ring-2 focus-visible:ring-black/50">
             Trening
           </Link>
           <ChevronRight className="hidden size-4 shrink-0 text-fog md:block" aria-hidden />
@@ -898,7 +918,7 @@ function BuilderForm({ prefill, titleId, onClose, onHold }: { prefill: BuilderPr
             </h2>
           </div>
         </div>
-        <div className="flex items-center gap-4 max-md:absolute max-md:right-4 max-md:top-3">
+        <div className="flex items-center gap-4 max-md:absolute max-md:right-4 max-md:top-3 max-sm:gap-1">
           {drafts ? <DraftStatus saving={dirty ? saving : "idle"} draft={!dirty ? stored : null} onRestore={restore} onDiscard={discardDraft} /> : null}
           <button type="button" onClick={onClose} aria-label="Zamknij" className={CLOSE}>
             <X className="size-5" aria-hidden />
@@ -936,7 +956,7 @@ function BuilderForm({ prefill, titleId, onClose, onHold }: { prefill: BuilderPr
 
             <div>
               <Label info="Mieszany jest polecany: na egzaminie zadania mają różny poziom.">Poziom trudności</Label>
-              <TabRow<Difficulty> label="Poziom trudności" value={form.difficulty} onChange={(difficulty) => update({ difficulty })} options={LEVELS.map((level) => ({ value: level, label: DIFFICULTY_LABEL[level] }))} />
+              <TabRow<Difficulty> label="Poziom trudności" disabled={review} value={form.difficulty} onChange={(difficulty) => update({ difficulty })} options={LEVELS.map((level) => ({ value: level, label: DIFFICULTY_LABEL[level] }))} />
             </div>
 
             <div>
@@ -944,10 +964,10 @@ function BuilderForm({ prefill, titleId, onClose, onHold }: { prefill: BuilderPr
               <CountSlider value={count} min={minCount} max={maxCount} onChange={(next) => update({ count: next })} />
               <p className="mt-1 text-xs text-fog">
                 {empty ? (
-                  "Brak zadań na tym poziomie."
+                  review ? NO_MISTAKES : "Brak zadań na tym poziomie."
                 ) : (
                   <>
-                    {available === 1 ? "Na tym poziomie jest tylko 1 zadanie. · " : available !== undefined && available < limit ? `Dostępne: ${available} · ` : ""}
+                    {available === 1 && !review ? "Na tym poziomie jest tylko 1 zadanie. · " : available !== undefined && available < limit ? `Dostępne: ${available} · ` : ""}
                     {aboutMinutes(minutes)}
                   </>
                 )}
@@ -1016,7 +1036,7 @@ function BuilderForm({ prefill, titleId, onClose, onHold }: { prefill: BuilderPr
               {matura ? (
                 <div>
                   <Label>Poziom egzaminu</Label>
-                  <TabRow<Level> label="Poziom egzaminu" value={examLevel} onChange={(level) => update({ examLevel: level, topicIds: [] })} options={EXAM_LEVELS} />
+                  <TabRow<Level> label="Poziom egzaminu" disabled={review} value={examLevel} onChange={(level) => update({ examLevel: level, topicIds: [] })} options={EXAM_LEVELS} />
                 </div>
               ) : null}
 
@@ -1036,8 +1056,8 @@ function BuilderForm({ prefill, titleId, onClose, onHold }: { prefill: BuilderPr
                     <ul className="mt-2 flex flex-col gap-1.5">
                       {[
                         { icon: ListChecks, value: tasks(count) },
-                        ...(matura ? [{ icon: EXAM_LEVELS.find((option) => option.value === examLevel)!.icon, value: examLevel === "extended" ? "Matura rozszerzona" : "Matura podstawowa" }] : []),
-                        { icon: Gauge, value: `${DIFFICULTY_LABEL[form.difficulty]} poziom` },
+                        ...(matura && !review ? [{ icon: EXAM_LEVELS.find((option) => option.value === examLevel)!.icon, value: examLevel === "extended" ? "Matura rozszerzona" : "Matura podstawowa" }] : []),
+                        ...(review ? [] : [{ icon: Gauge, value: `${DIFFICULTY_LABEL[form.difficulty]} poziom` }]),
                         { icon: Clock, value: aboutMinutes(minutes) },
                         { icon: Sparkles, value: aiOn ? "Korepetytor AI aktywny" : "Bez pomocy AI" },
                       ].map(({ icon: Icon, value }) => (
@@ -1143,7 +1163,7 @@ function BuilderForm({ prefill, titleId, onClose, onHold }: { prefill: BuilderPr
             </span>
           </Button>
         ) : dailyRefusal ? null : template ? (
-          <Button type="submit" size="submit" disabled={empty}>
+          <Button type="submit" size="submit" disabled={empty && !review}>
             Zapisz zmiany
             <span className="rounded border border-current/20 p-1">
               <CornerDownLeft className="size-3.5" aria-hidden />
@@ -1165,11 +1185,11 @@ function BuilderForm({ prefill, titleId, onClose, onHold }: { prefill: BuilderPr
       </div>
 
       <AiHelpDialog key={`ai-${dialogKey}`} open={dialog === "ai"} onClose={closeDialog} value={form.ai} defaults={aiDefaults(state.settings)} test={test} plan={state.plan} onSave={(next) => update({ ai: next })} />
-      <TasksDialog key={`tasks-${dialogKey}`} open={dialog === "tasks"} onClose={closeDialog} value={form.tasks} counts={kindCounts.data ?? null} papers={papers} exam={profile.exam === "e8" ? "e8" : "matura"} plan={state.plan} onSave={(next) => update({ tasks: next })} />
-      <SplitDialog key={`split-${dialogKey}`} open={dialog === "split"} onClose={closeDialog} topicIds={form.topicIds} split={form.split} topics={topics} covered={covered} names={names} plan={state.plan} onSave={(topicIds, split) => update({ topicIds, split })} />
+      <TasksDialog key={`tasks-${dialogKey}`} open={dialog === "tasks"} onClose={closeDialog} value={form.tasks} counts={kindCounts.data ?? null} papers={papers} exam={profile.exam === "e8" ? "e8" : "matura"} plan={state.plan} off={review} onSave={(next) => update({ tasks: next })} />
+      <SplitDialog key={`split-${dialogKey}`} open={dialog === "split"} onClose={closeDialog} topicIds={form.topicIds} split={form.split} topics={topics} covered={covered} names={names} plan={state.plan} off={review} onSave={(topicIds, split) => update({ topicIds, split })} />
       <ScheduleDialog key={`schedule-${dialogKey}`} open={dialog === "schedule"} onClose={closeDialog} value={form.schedule} plan={state.plan} full={full} onSave={(next) => update({ schedule: next })} />
       <ShareDialog key={`share-${dialogKey}`} open={dialog === "share"} onClose={closeDialog} share={share} />
-      <AdvancedDialog key={`advanced-${dialogKey}`} open={dialog === "advanced"} onClose={closeDialog} value={form.advanced} onSave={(next) => update({ advanced: next })} />
+      <AdvancedDialog key={`advanced-${dialogKey}`} open={dialog === "advanced"} onClose={closeDialog} value={form.advanced} off={review} onSave={(next) => update({ advanced: review ? { ...chosen.advanced, formulas: next.formulas, points: next.points } : next })} />
       <AiDialog
         key={`tutor-${dialogKey}`}
         open={dialog === "tutor"}
@@ -1206,7 +1226,7 @@ function DraftStatus({ saving, draft, onRestore, onDiscard }: { saving: "idle" |
     return (
       <span role="status" className="animate-fade-in flex h-7 items-center gap-2 pl-3 pr-1 text-sm text-silver">
         {saving === "pending" ? <LoaderCircle className="size-3.5 animate-spin" aria-hidden /> : <CircleCheck className="size-3.5" aria-hidden />}
-        {saving === "pending" ? "Zapisywanie…" : "Szkic zapisany"}
+        <span className="max-[374px]:sr-only">{saving === "pending" ? "Zapisywanie…" : "Szkic zapisany"}</span>
       </span>
     );
   }
@@ -1921,7 +1941,7 @@ const KINDS: Array<{ value: QuestionKind; label: string }> = [
 ];
 
 /** Zadania — dub's Targeting (addPopup2.png): sections with their plan pills, a full-width "Add location", plain fields. */
-function TasksDialog({ open, onClose, value, counts, papers, exam, plan, onSave }: { open: boolean; onClose: () => void; value: TaskOptions; /** Tasks per kind for the current subject, exam, topics and level; null until read. */ counts: Record<QuestionKind, number> | null; papers: Paper[]; /** The profile's exam, for its syllabus years. */ exam: "e8" | "matura"; plan: PlanTier; onSave: (value: TaskOptions) => void }) {
+function TasksDialog({ open, onClose, value, counts, papers, exam, plan, off, onSave }: { /** "Powtórka": nothing here picks its tasks. */ off: boolean; open: boolean; onClose: () => void; value: TaskOptions; /** Tasks per kind for the current subject, exam, topics and level; null until read. */ counts: Record<QuestionKind, number> | null; papers: Paper[]; /** The profile's exam, for its syllabus years. */ exam: "e8" | "matura"; plan: PlanTier; onSave: (value: TaskOptions) => void }) {
   const [draft, setDraft] = useState(value);
   const [picking, setPicking] = useState(false);
   const toggleKind = (kind: QuestionKind) => setDraft({ ...draft, kinds: draft.kinds.includes(kind) ? draft.kinds.filter((candidate) => candidate !== kind) : [...draft.kinds, kind] });
@@ -1932,7 +1952,7 @@ function TasksDialog({ open, onClose, value, counts, papers, exam, plan, onSave 
   const years = [...new Set([...Array.from({ length: span[1] - span[0] + 1 }, (_, index) => span[0] + index), ...papers.map((paper) => Number(paper.session.split(" ").at(-1))).filter((year) => Number.isInteger(year))])].sort((a, b) => b - a);
   const togglePaper = (paperId: string) => setDraft({ ...draft, papers: draft.papers.includes(paperId) ? draft.papers.filter((candidate) => candidate !== paperId) : [...draft.papers, paperId].slice(0, MAX_PAPERS) });
   // Arkusze CKE and Lata egzaminów are Pro; Typy zadań are on every plan.
-  const locked = lacks(plan, "pro");
+  const locked = off || lacks(plan, "pro");
   return (
     <SmallDialog
       open={open}
@@ -1953,7 +1973,7 @@ function TasksDialog({ open, onClose, value, counts, papers, exam, plan, onSave 
             const selected = draft.kinds.includes(kind.value);
             const count = counts?.[kind.value];
             // A kind the bank has none of here is greyed; one already picked can still be taken off.
-            const none = count === 0 && !selected;
+            const none = off || (count === 0 && !selected);
             return (
               <button
                 key={kind.value}
@@ -2115,7 +2135,7 @@ function SplitSlider({ shares, onChange, disabled = false }: { shares: number[];
 const MAX_SPLIT_TOPICS = 5;
 
 /** Proporcje — dub's A/B Testing (addPopup3.png): numbered rows, the black "Add URL", the split, a select with its hint. */
-function SplitDialog({ open, onClose, topicIds, split, topics, covered, names, plan, onSave }: { open: boolean; onClose: () => void; topicIds: string[]; split: SplitOptions; topics: TopicOption[]; covered: Set<string>; names: Map<string, string>; plan: PlanTier; onSave: (topicIds: string[], split: SplitOptions) => void }) {
+function SplitDialog({ open, onClose, topicIds, split, topics, covered, names, plan, off, onSave }: { /** "Powtórka": nothing here picks its tasks. */ off: boolean; open: boolean; onClose: () => void; topicIds: string[]; split: SplitOptions; topics: TopicOption[]; covered: Set<string>; names: Map<string, string>; plan: PlanTier; onSave: (topicIds: string[], split: SplitOptions) => void }) {
   const id = useId();
   const [picked, setPicked] = useState(topicIds);
   const [draft, setDraft] = useState(split.shares.length === topicIds.length ? split : { ...split, shares: equalShares(topicIds.length) });
@@ -2126,7 +2146,7 @@ function SplitDialog({ open, onClose, topicIds, split, topics, covered, names, p
   };
   const available = topics.filter((topic) => covered.has(topic.id) && !picked.includes(topic.id));
   // The whole dialog is Pro.
-  const locked = lacks(plan, "pro");
+  const locked = off || lacks(plan, "pro");
   return (
     <SmallDialog
       open={open}
@@ -2376,7 +2396,7 @@ function ShareDialog({ open, onClose, share }: { open: boolean; onClose: () => v
 }
 
 /** Ustawienia zaawansowane — dub's Advanced Options (addPracticeMore.png, "V"): labelled fields stacked 24px apart. */
-function AdvancedDialog({ open, onClose, value, onSave }: { open: boolean; onClose: () => void; value: Advanced; onSave: (value: Advanced) => void }) {
+function AdvancedDialog({ open, onClose, value, off, onSave }: { /** "Powtórka": the order and the solved tasks pick nothing. */ off: boolean; open: boolean; onClose: () => void; value: Advanced; onSave: (value: Advanced) => void }) {
   const id = useId();
   const [draft, setDraft] = useState(value);
   const fields: Array<{ key: keyof Advanced; label: string; options: Array<{ value: string; label: string }> }> = [
@@ -2406,7 +2426,7 @@ function AdvancedDialog({ open, onClose, value, onSave }: { open: boolean; onClo
             <label htmlFor={`${id}-${field.key}`} className="text-sm font-medium text-slate">
               {field.label}
             </label>
-            <SelectField id={`${id}-${field.key}`} className="mt-2" value={draft[field.key]} onChange={(next) => setDraft({ ...draft, [field.key]: next })} options={field.options} />
+            <SelectField id={`${id}-${field.key}`} className="mt-2" disabled={off && (field.key === "order" || field.key === "solved")} value={draft[field.key]} onChange={(next) => setDraft({ ...draft, [field.key]: next })} options={field.options} />
           </div>
         ))}
       </div>

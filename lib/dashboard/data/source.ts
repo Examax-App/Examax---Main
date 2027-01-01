@@ -6,6 +6,7 @@ import { quietFetch } from "@/lib/dashboard/data/quietFetch";
 import { getQuestion, questionOf, type Question } from "@/lib/dashboard/bank";
 import { findTrainingByCode as findLocalTraining, pickQuestions, practiceLimit, topicStatsMap } from "@/lib/dashboard/engine";
 import { refusalFromError, type PracticeRefusal } from "@/lib/dashboard/limits";
+import { mistakesOf } from "@/lib/dashboard/mistakes";
 import { PAPERS, PAPER_BY_ID, registerBankPapers } from "@/lib/dashboard/papers";
 import { subjectLevel } from "@/lib/dashboard/curriculum";
 import { activeProfile, dropEmptySittings, finishSimulation, getState, regradeBankAnswers, regradeSimulation, restoreSimulation, setBankPicker } from "@/lib/dashboard/store";
@@ -427,13 +428,43 @@ function pickParams({ types, papers, years, onlyNew }: TaskPicks): Record<string
   return { ...(types?.length ? { types: types.join(",") } : {}), ...(papers?.length ? { papers: papers.join(",") } : {}), ...(years?.length ? { years: years.join(",") } : {}), ...(onlyNew ? { new: "1" } : {}) };
 }
 
+type Picked = { ids: string[]; config: PracticeConfig } | "no_tasks" | "no_mistakes" | "error" | PracticeRefusal;
+
+/** A "Powtórka": the student's mistakes as they are now, at most the count asked for, never filled up with other tasks. */
+async function pickMistakes(config: PracticeConfig): Promise<Picked> {
+  const state = getState();
+  try {
+    const verified = await dataSource.getReviewMistakes(config.subject);
+    const mistakes = mistakesOf(state, verified, config);
+    if (!mistakes) return "error";
+    const taskIds = mistakes.slice(0, Math.min(practiceLimit(state), Math.max(1, config.count)));
+    if (!taskIds.length) return "no_mistakes";
+    const session = await dataSource.getQuestions({
+      subject: config.subject,
+      ...bankExamOf(activeProfile(state), config.subject),
+      topicKeys: config.topicIds,
+      difficulty: "mixed",
+      count: taskIds.length,
+      mode: "review",
+      taskIds,
+      ...setupRequest(config, state.plan, true),
+    });
+    // Without the bank (the sample tasks in development) the route can't be asked for set tasks.
+    const ids = verified ? (session.order ?? session.tasks).map((task) => task.id) : taskIds;
+    return { ids, config: { ...config, count: ids.length } };
+  } catch (error) {
+    return refusalFromError(error, state.plan) ?? (error instanceof DataError && error.code === "EX404" && error.message === "no_tasks" ? "no_tasks" : "error");
+  }
+}
+
 /**
  * A training's tasks from the bank (start_session), with the one fallback chain every start shares: the settings
  * as asked; with no task for them (EX404 no_tasks), the mixed level; then the whole subject. The tasks are
  * registered as questions; the settings that returned them come back with their ids. "no_tasks" when nothing
- * did, "error" on any other failure.
+ * did, "error" on any other failure. The mode "Powtórka" takes the student's own mistakes instead (pickMistakes).
  */
-export async function pickBankTasks(config: PracticeConfig, ai = false): Promise<{ ids: string[]; config: PracticeConfig } | "no_tasks" | "error" | PracticeRefusal> {
+export async function pickBankTasks(config: PracticeConfig, ai = false): Promise<Picked> {
+  if (config.mode === "review") return pickMistakes(config);
   const state = getState();
   const profile = activeProfile(state);
   // What the student chose task by task (kinds, papers, years, shares, "Tylko nowe") is asked as it is: a wider set would be another training.

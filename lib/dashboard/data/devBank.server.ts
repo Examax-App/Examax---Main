@@ -280,7 +280,7 @@ export async function practiceUsage(): Promise<PracticeUsageDTO> {
   return { quizzes: row.quizzes, questions: row.questions, perQuiz: row.per_quiz, quizzesDaily: row.quizzes_daily, questionsDaily: row.questions_daily, resetsAt: row.resets_at, plan: row.plan, aiTrainings: row.ai_trainings, aiTrainingsMonthly: row.ai_trainings_monthly };
 }
 
-/** The dev test student's verified mistakes (`review_mistakes`), newest first, at most 60: what "Powtórz błędy" reviews. */
+/** The dev test student's verified mistakes (`review_mistakes`), newest first: what "Powtórz błędy" reviews. */
 export async function reviewMistakes(subject?: string): Promise<ReviewMistakeDTO[]> {
   const rows = await rpc<Array<{ task_id: string; subject: ReviewMistakeDTO["subject"] }>>("review_mistakes", { p_subject: subject ?? null });
   return rows.map((row) => ({ taskId: row.task_id, subject: row.subject }));

@@ -17,6 +17,8 @@ import { Button, InfoTip, ToggleGroup } from "@/components/dashboard/ui";
 import { Modal } from "@/components/ui/Modal";
 import { LimitLine, PlanLimitsTip } from "@/components/dashboard/PracticeLimit";
 import { isMistakeReview, practiceRefusal } from "@/lib/dashboard/limits";
+import { NO_MISTAKES, mistakesOf } from "@/lib/dashboard/mistakes";
+import { useReviewMistakes } from "@/lib/dashboard/data/reviewMistakes";
 import { accentStyles, type Accent } from "@/components/ui/FeaturePill";
 import type { CatalogMark } from "@/lib/dashboard/catalog";
 import { SUBJECT_DATA, TOPICS, inScope, topicIdFor } from "@/lib/dashboard/curriculum";
@@ -180,7 +182,7 @@ const MODES: PracticeMode[] = ["learning", "review", "test"];
 /** What Korepetytor AI says about each mode before it starts — one line, in its own voice. */
 const MODE_LINE: Record<PracticeMode, string> = {
   learning: "Podpowiem, gdy utkniesz — krok po kroku.",
-  review: "Zaczniemy od Twoich błędów i słabszych tematów.",
+  review: "Wrócimy do zadań, w których był błąd.",
   test: "Bez pomocy, jak na egzaminie. Omówimy wynik na końcu.",
 };
 
@@ -210,9 +212,15 @@ export function TrainingPreview({ picked, onClose, note }: { picked: Preview | n
   const [choice, setChoice] = useState<{ key: string; mode: PracticeMode; count: number } | null>(null);
   const key = picked ? `${picked.title}:${picked.spec.mode}:${picked.spec.count}` : "";
   const mode = choice?.key === key ? choice.mode : (preview?.config.mode ?? "learning");
-  const lengths = preview ? lengthsFor(preview.config.count, practiceLimit(state)) : [];
-  const count = choice?.key === key ? choice.count : (preview?.config.count ?? 10);
   const fixed = picked?.spec.kind === "diagnostic";
+  // "Powtórka": the student's own mistakes, so never more than there are.
+  const reviewing = mode === "review" && !fixed && !picked?.choices;
+  const verified = useReviewMistakes(reviewing && preview ? preview.config.subject : null).data;
+  const mistakes = reviewing && preview && verified !== undefined ? mistakesOf(state, verified, preview.config)?.length : undefined;
+  const most = Math.min(practiceLimit(state), mistakes || Infinity);
+  const wanted = choice?.key === key ? choice.count : (preview?.config.count ?? 10);
+  const count = Math.min(wanted, most);
+  const lengths = preview ? lengthsFor(mistakes ? count : preview.config.count, most) : [];
   const accent = picked ? iconFor(picked.spec).accent : "blue";
   const hue = ACCENT_HUE[accent] ?? "#60a5fa";
   const router = useDashboardRouter();
@@ -236,9 +244,10 @@ export function TrainingPreview({ picked, onClose, note }: { picked: Preview | n
   // The plan's practice limits (lib/dashboard/limits.ts), said here in place of the start rather than as a toast under the dialog.
   // Going back to a practice under way, or a choice that runs its own start, isn't a new quiz.
   const startOrigin = fixed ? preview?.origin : mode === "review" ? "review" : "library";
-  const refusal = picked && preview && !option && !resume && !waiting ? practiceRefusal(state, { count: fixed ? preview.config.count : count, mistakeReview: !!startOrigin && isMistakeReview({ mode: fixed ? preview.config.mode : mode, origin: startOrigin }) && !!preview.questionIds?.length }) : null;
+  const refusal = picked && preview && !option && !resume && !waiting ? practiceRefusal(state, { count: fixed ? preview.config.count : count, mistakeReview: !!startOrigin && isMistakeReview({ mode: fixed ? preview.config.mode : mode, origin: startOrigin }) }) : null;
+  const nothing = mistakes === 0 && !resume && !waiting;
   const go = () => {
-    if (!picked || !preview || refusal) return;
+    if (!picked || !preview || refusal || nothing) return;
     if (option) {
       const begin = option.start;
       if (begin) return void press("go", begin);
@@ -331,7 +340,7 @@ export function TrainingPreview({ picked, onClose, note }: { picked: Preview | n
                 <div inert={starting} className="divide-y divide-ash rounded-lg border border-smoke">
                   <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2.5 pl-3.5 pr-2.5">
                     <span className="whitespace-nowrap text-sm font-medium text-charcoal">Tryb</span>
-                    <ToggleGroup label="Tryb" value={mode} onChange={(value) => setChoice({ key, mode: value, count })} options={MODES.map((value) => ({ value, label: MODE_LABEL[value] }))} />
+                    <ToggleGroup label="Tryb" value={mode} onChange={(value) => setChoice({ key, mode: value, count: wanted })} options={MODES.map((value) => ({ value, label: MODE_LABEL[value] }))} />
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2.5 pl-3.5 pr-2.5">
                     <span className="flex flex-col whitespace-nowrap">
@@ -354,11 +363,12 @@ export function TrainingPreview({ picked, onClose, note }: { picked: Preview | n
                   <p className="text-pretty">{note}</p>
                 </Callout>
               ) : null}
+              {nothing ? <p className="text-center text-sm text-steel">{NO_MISTAKES}</p> : null}
               {refusal ? (
                 <LimitLine refusal={refusal} className="py-2 text-center" />
               ) : (
                 <NeedsConnection className="flex w-full rounded-lg" needed={!resume}>
-                  <Button size="lg" className="w-full" shortcut={keys ? "↵" : undefined} busy={starting} onClick={go} disabled={offline && !resume}>
+                  <Button size="lg" className="w-full" shortcut={keys ? "↵" : undefined} busy={starting} onClick={go} disabled={nothing || (offline && !resume)}>
                     {resume ? `Kontynuuj · ${done}/${resume.questionIds.length}` : choices ? "Rozpocznij" : "Rozpocznij trening"}
                   </Button>
                 </NeedsConnection>
