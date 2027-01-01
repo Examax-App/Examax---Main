@@ -8,7 +8,7 @@ import type { RenderText } from "@/components/dashboard/practice/Question";
 import type { Question } from "@/lib/dashboard/bank";
 import type { InkKind } from "@/components/dashboard/simulation/ink";
 import type { Answer } from "@/lib/dashboard/types";
-import { markScheme, sumOfPicks, type MarkRow } from "@/lib/dashboard/selfMark";
+import { markScheme, sumOfPicks, type MarkNote, type MarkRow } from "@/lib/dashboard/selfMark";
 import { cn } from "@/lib/cn";
 import { MathAnswer, MathField } from "@/components/dashboard/practice/MathField";
 
@@ -193,7 +193,7 @@ function PointsPill({ points, on, wide }: { points: number; on: boolean; wide?: 
  * Self-marking against CKE's zasady (lib/dashboard/selfMark.ts). One scale ("2 pkt", "1 pkt", "0 pkt"): each level
  * as a pill with its description, the student picks the one they reached. Several criteria or stages: one quiet row
  * each, a pick from 0 to its maximum, and the task's points are the sum once every row has one. Nothing is scored
- * until then. `onMark` gets the points (null while a row is still open) and the picks per row.
+ * until then. CKE's remarks stand under the picks, folded (MarkNotes). `onMark` gets the points (null while a row is still open) and the picks per row.
  */
 export function SelfMark({ question, answer, onMark, renderText }: { question: Question; answer: Answer; onMark: (points: number | null, parts?: Array<number | null>) => void; renderText?: RenderText }) {
   const scheme = markScheme(question);
@@ -225,6 +225,7 @@ export function SelfMark({ question, answer, onMark, renderText }: { question: Q
             );
           })}
         </div>
+        <MarkNotes notes={scheme.notes} render={render} />
       </section>
     );
   }
@@ -248,7 +249,45 @@ export function SelfMark({ question, answer, onMark, renderText }: { question: Q
           <CriterionRow key={row.name + index} row={row} picked={picks[index]} onPick={(points) => pick(index, points)} render={render} />
         ))}
       </div>
+      <MarkNotes notes={scheme.notes} render={render} />
     </section>
+  );
+}
+
+/** What the zasady add to the points: Examax's own line (a misprint in them) always open, CKE's "Uwagi" behind one button. */
+function MarkNotes({ notes, render }: { notes: MarkNote[]; render: (text: string) => React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const textId = useId();
+  const own = notes.filter((note) => /^uwaga examax$/i.test(note.name));
+  const cke = notes.filter((note) => !own.includes(note));
+  if (!notes.length) return null;
+  return (
+    <div className="mt-3 flex flex-col items-start gap-2 border-t border-ash pt-3 text-pretty text-sm leading-6 text-slate">
+      {own.map((note, index) => (
+        <div key={index} className="w-full whitespace-pre-line">
+          {render(note.text)}
+        </div>
+      ))}
+      {cke.length ? (
+        <>
+          <button type="button" onClick={() => setOpen((current) => !current)} aria-expanded={open} aria-controls={textId} className="rounded-md text-xs font-medium text-steel outline-none transition-colors hover:text-charcoal focus-visible:ring-2 focus-visible:ring-black/50">
+            {open ? "Ukryj uwagi" : "Uwagi CKE"}
+          </button>
+          <div id={textId} hidden={!open} className="w-full">
+            {open ? (
+              <div className="flex flex-col gap-3">
+                {cke.map((note, index) => (
+                  <div key={index} className="whitespace-pre-line">
+                    {cke.length > 1 ? <p className="font-medium text-charcoal">{note.name}</p> : null}
+                    {render(note.text)}
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </>
+      ) : null}
+    </div>
   );
 }
 
