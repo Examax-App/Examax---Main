@@ -78,7 +78,7 @@ export default function PrepareE8Page() {
           <>
             <p><strong>Dla rodziców:</strong> tego egzaminu nie można nie zdać. Pomaga stała pora nauki i&nbsp;pytanie „co dziś było trudne?”, a&nbsp;nie „ile punktów?”.</p>
             <p>
-              W&nbsp;Examax <Link href="/training">Trening</Link> to zadania z&nbsp;arkuszy CKE według tematów. Terminy i&nbsp;zasady są na stronie <Link href="/egzamin-osmoklasisty">Egzamin ósmoklasisty {E8.year}</Link>.
+              W&nbsp;Examax <Link href="/training">Trening</Link> to zadania z&nbsp;arkuszy CKE według tematów. Terminy i&nbsp;zasady są na stronie <Link href="/egzamin-osmoklasisty">Egzamin ósmoklasisty {E8.year}</Link>. Dalej: <Link href={GUIDES.learnWithExamax.path}>{GUIDES.learnWithExamax.heading}</Link>.
             </p>
             <Sources of={["timetable", "e8About", "aids", "e8Papers"]} />
           </>

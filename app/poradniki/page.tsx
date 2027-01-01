@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, CalendarDays, ClipboardList, Target } from "lucide-react";
+import { ArrowRight, CalendarDays, ClipboardList, GraduationCap, PencilLine, Target } from "lucide-react";
 import { GuideFrame } from "@/components/guides/GuidePage";
 import { GUIDES, GUIDES_PATH } from "@/components/guides/guides";
 import { JsonLd } from "@/components/layout/JsonLd";
@@ -19,6 +19,8 @@ export const metadata: Metadata = pageMetadata({
 
 const ICON = "size-4 text-electric-blue";
 const LIST = [
+  { ...GUIDES.learnWithExamax, mark: <GraduationCap className={ICON} strokeWidth={2} aria-hidden /> },
+  { ...GUIDES.buildTraining, mark: <PencilLine className={ICON} strokeWidth={2} aria-hidden /> },
   { ...GUIDES.prepareMatura, mark: <CalendarDays className={ICON} strokeWidth={2} aria-hidden /> },
   { ...GUIDES.beforeMatura, mark: <ClipboardList className={ICON} strokeWidth={2} aria-hidden /> },
   { ...GUIDES.improveMatura, mark: <Target className={ICON} strokeWidth={2} aria-hidden /> },

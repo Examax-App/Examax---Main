@@ -18,6 +18,7 @@ import {
   Timer,
   Zap,
 } from "lucide-react";
+import { GUIDE_PATHS, GUIDES_PATH } from "@/components/guides/paths";
 import { Logo } from "@/components/ui/Logo";
 import { AccentTile, type Accent } from "@/components/ui/FeaturePill";
 import { EXAMAX_SOCIALS } from "@/components/ui/SocialIcons";
@@ -81,6 +82,17 @@ const TOOLS: FooterLink[] = [
   { label: "Plan nauki", href: "/roadmap" },
   { label: "Trening z arkuszy", href: "/training" },
   { label: "Symulacja egzaminu", href: "/simulation" },
+];
+
+/** The guides, under the tools in the same menu. */
+const GUIDE_LINKS: FooterLink[] = [
+  { label: "Nauka z Examax", href: GUIDE_PATHS.learnWithExamax },
+  { label: "Jak ułożyć trening", href: GUIDE_PATHS.buildTraining },
+  { label: "Plan do matury", href: GUIDE_PATHS.prepareMatura },
+  { label: "Przed maturą", href: GUIDE_PATHS.beforeMatura },
+  { label: "Lepszy wynik matury", href: GUIDE_PATHS.improveMatura },
+  { label: "Plan do egzaminu ósmoklasisty", href: GUIDE_PATHS.prepareE8 },
+  { label: "Wszystkie poradniki", href: GUIDES_PATH },
 ];
 
 /* /docs, /reviews and /careers have no page yet: their links come back with them (23 Dec 2026). */
@@ -175,9 +187,9 @@ function Soon({ link }: { link: FooterLink }) {
 /**
  * Dub's "Tools" and "Legal": the last row of a column opens a small menu of
  * links. It opens upward, since the footer ends the page, and closes on a
- * click outside it or on Escape.
+ * click outside it or on Escape. `more` is a second group, under a thin line.
  */
-function Menu({ label, links }: { label: string; links: FooterLink[] }) {
+function Menu({ label, links, more }: { label: string; links: FooterLink[]; more?: FooterLink[] }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLLIElement>(null);
 
@@ -196,6 +208,19 @@ function Menu({ label, links }: { label: string; links: FooterLink[] }) {
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
+
+  const row = (link: FooterLink) => (
+    <Link
+      key={link.label}
+      href={link.href}
+      prefetch={prefetchFor(link.href)}
+      role="menuitem"
+      onClick={() => setOpen(false)}
+      className="flex h-8 items-center whitespace-nowrap rounded-lg px-2.5 text-body-sm text-steel transition-colors duration-75 hover:bg-paper-mist hover:text-charcoal"
+    >
+      {link.label}
+    </Link>
+  );
 
   return (
     <li ref={ref} className="relative -mt-1">
@@ -219,18 +244,9 @@ function Menu({ label, links }: { label: string; links: FooterLink[] }) {
           aria-label={label}
           className="animate-view-swap absolute bottom-full left-0 z-20 mb-2 min-w-[200px] rounded-xl border border-ash bg-white p-1 shadow-md"
         >
-          {links.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              prefetch={prefetchFor(link.href)}
-              role="menuitem"
-              onClick={() => setOpen(false)}
-              className="flex h-8 items-center rounded-lg px-2.5 text-body-sm text-steel transition-colors duration-75 hover:bg-paper-mist hover:text-charcoal"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {links.map(row)}
+          {more ? <div role="separator" className="mx-2.5 my-1 h-px bg-ash" /> : null}
+          {more?.map(row)}
         </div>
       )}
     </li>
@@ -290,7 +306,7 @@ export function Footer() {
                   {RESOURCES.map((link) => (
                     <Item key={link.label} link={link} />
                   ))}
-                  <Menu label="Narzędzia" links={TOOLS} />
+                  <Menu label="Narzędzia" links={TOOLS} more={GUIDE_LINKS} />
                 </Column>
               </div>
             </div>
@@ -321,7 +337,7 @@ export function Footer() {
             <span className="text-[12px] font-medium leading-none text-steel">Napisz do nas</span>
           </Link>
 
-          <p className="text-[12px] text-fog sm:text-right">© 2026 Examax</p>
+          <p className="text-[12px] text-fog sm:text-right">© 2027 Examax</p>
         </div>
       </div>
     </footer>

@@ -44,6 +44,8 @@ Szczegóły: https://examax.app/pricing. Te same ceny dla matury i egzaminu ósm
 - [Matura 2027](https://examax.app/matura): terminy, przedmioty, próg zdania i przybory, według CKE
 - [Egzamin ósmoklasisty 2027](https://examax.app/egzamin-osmoklasisty): terminy, arkusz, wyniki i przybory, według CKE
 - [Poradniki](https://examax.app/poradniki)
+- [Jak uczyć się z Examax](https://examax.app/poradniki/jak-uczyc-sie-z-examax): symulacja, wynik i treningi z tego, co poszło źle
+- [Jak ułożyć dobry trening](https://examax.app/poradniki/jak-ulozyc-trening): tematy, poziom, liczba zadań i tryb
 - [Jak przygotować się do matury](https://examax.app/poradniki/jak-przygotowac-sie-do-matury)
 - [Co robić przed maturą](https://examax.app/poradniki/co-robic-przed-matura)
 - [Jak poprawić wynik matury](https://examax.app/poradniki/jak-poprawic-wynik-matury)

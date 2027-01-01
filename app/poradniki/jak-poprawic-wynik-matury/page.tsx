@@ -97,7 +97,7 @@ export default function ImproveMaturaPage() {
         after={
           <>
             <p>
-              W&nbsp;Examax tematy, w&nbsp;których zdarzają się błędy, wracają w&nbsp;„Do powtórki”. <Link href="/training">Zobacz trening</Link>. Dalej: <Link href={GUIDES.beforeMatura.path}>{GUIDES.beforeMatura.heading}</Link>, <Link href="/matura">Matura {MATURA.year}</Link>.
+              W&nbsp;Examax tematy, w&nbsp;których zdarzają się błędy, wracają w&nbsp;„Do powtórki”. <Link href="/training">Zobacz trening</Link>. Dalej: <Link href={GUIDES.buildTraining.path}>{GUIDES.buildTraining.heading}</Link>, <Link href={GUIDES.beforeMatura.path}>{GUIDES.beforeMatura.heading}</Link>, <Link href="/matura">Matura {MATURA.year}</Link>.
             </p>
             <Sources of={["marking2026", "maturaInfo", "timetable"]} />
           </>

@@ -90,7 +90,7 @@ export default function PrepareMaturaPage() {
         after={
           <>
             <p>
-              W&nbsp;Examax <Link href="/roadmap">Roadmapa</Link> układa tematy po kolei i&nbsp;podpowiada następny. Terminy i&nbsp;zasady egzaminu są na stronie <Link href="/matura">Matura {MATURA.year}</Link>. Dalej: <Link href={GUIDES.beforeMatura.path}>Co robić przed maturą</Link>.
+              W&nbsp;Examax <Link href="/roadmap">Roadmapa</Link> układa tematy po kolei i&nbsp;podpowiada następny. Terminy i&nbsp;zasady egzaminu są na stronie <Link href="/matura">Matura {MATURA.year}</Link>. Dalej: <Link href={GUIDES.learnWithExamax.path}>{GUIDES.learnWithExamax.heading}</Link>, <Link href={GUIDES.beforeMatura.path}>Co robić przed maturą</Link>.
             </p>
             <Sources of={["timetable", "maturaInfo", "maturaPapers"]} />
           </>

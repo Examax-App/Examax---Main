@@ -91,7 +91,7 @@ export default function BeforeMaturaPage() {
         after={
           <>
             <p>
-              W&nbsp;Examax <Link href="/simulation">Symulacja</Link> to pełny arkusz CKE z&nbsp;limitem czasu. W&nbsp;planie Free masz jedną próbną. Dalej: <Link href={GUIDES.improveMatura.path}>{GUIDES.improveMatura.heading}</Link>, <Link href="/matura">Matura {MATURA.year}</Link>.
+              W&nbsp;Examax <Link href="/simulation">Symulacja</Link> to pełny arkusz CKE z&nbsp;limitem czasu. W&nbsp;planie Free masz jedną próbną. Dalej: <Link href={GUIDES.learnWithExamax.path}>{GUIDES.learnWithExamax.heading}</Link>, <Link href={GUIDES.improveMatura.path}>{GUIDES.improveMatura.heading}</Link>, <Link href="/matura">Matura {MATURA.year}</Link>.
             </p>
             <Sources of={["timetable", "maturaInfo", "aids"]} />
           </>

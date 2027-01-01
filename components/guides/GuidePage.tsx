@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ChevronLeft } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -5,6 +6,7 @@ import { DocumentBand, type LegalSection } from "@/components/legal/LegalDocumen
 import { GUIDES_PATH } from "@/components/guides/guides";
 import { GridSection, MiniFeatures, type MiniFeature } from "@/components/roadmap/sections";
 import Link from "@/components/ui/Link";
+import { BRAND_SCREENS } from "@/lib/brand";
 import { cn } from "@/lib/cn";
 import { CKE, CHECKED, dayYear } from "@/lib/exams2027";
 
@@ -41,6 +43,13 @@ export function Sources({ of }: { of: Array<keyof typeof CKE> }) {
       . Stan na {dayYear(CHECKED)}.
     </p>
   );
+}
+
+/** One of the app's screens from /brand under a step's text: sample data, 2400 × 1260. */
+export function Screen({ name }: { name: "nowy-trening" | "symulacje" | "korepetytor-ai" | "postepy" }) {
+  const screen = BRAND_SCREENS.find(({ file }) => file.endsWith(`-ekran-${name}.jpg`));
+  if (!screen) return null;
+  return <Image src={screen.file} alt={screen.alt} width={2400} height={1260} quality={90} sizes="(min-width: 1112px) 670px, (min-width: 768px) 65vw, calc(100vw - 144px)" className="my-6 h-auto w-full rounded-xl border border-ash" />;
 }
 
 /** The three subjects and their topics on the exam, under an exam page's text; its first column starts where the text does. */
