@@ -29,7 +29,6 @@ import { TutoringCompare } from "@/components/sections/TutoringCompare";
 import { Faq } from "@/components/sections/Faq";
 import { landingFaqs } from "@/components/sections/faqs";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { ProMark } from "@/components/ui/ProMark";
 import { EXAMAX_SOCIALS } from "@/components/ui/SocialIcons";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { GENERAL_EMAIL } from "@/lib/contact";
@@ -189,9 +188,9 @@ export default function Home() {
           accent="yellow"
           eyebrowIcon={Zap}
           eyebrowLabel="Korepetytor AI"
-          eyebrowBadge={<ProMark />}
+          airy
           heading="Zrozum, dlaczego popełniasz błędy"
-          sub="Korepetytor AI korzysta z Twojej roadmapy i odpowiedzi. Tłumaczy zadania krok po kroku, pokazuje, skąd wziął się błąd, i podpowiada, co przećwiczyć."
+          sub="Tłumaczy zadania krok po kroku, pokazuje, skąd wziął się błąd, i&nbsp;podpowiada, co przećwiczyć."
           ctaLabel="Zobacz więcej"
           ctaHref="/agents"
           showcase={<AgentShowcase />}

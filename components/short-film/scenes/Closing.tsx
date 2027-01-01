@@ -16,8 +16,8 @@ import { cn } from "@/lib/cn";
 
 /*
  * 66–90 s. Why it's worth it, who it's for, and when. Examax against
- * tutoring (the landing's #value section: an hour on someone's timetable
- * against every day, and "nawet 4× taniej", the user's figure), the exams
+ * tutoring (an hour on someone's timetable against every day, and "nawet
+ * 4× taniej", the user's figure; the landing no longer says it), the exams
  * and subjects round their official marks, then the launch: registration
  * is open before the premiere (the "Rejestracja otwarta" post), and dub's
  * closing collage round the lockup with the address typed out.
@@ -25,10 +25,10 @@ import { cn } from "@/lib/cn";
 
 /* ── Value ───────────────────────────────────────────────────────────────── */
 
-/** How many times cheaper than tutoring — the landing's TIMES_CHEAPER (components/sections/TutoringCompare.tsx). */
+/** How many times cheaper than tutoring: the user's figure, now only in this film. */
 const TIMES_CHEAPER = 4;
 
-/** The slot reel of the landing's SpinNumber, on the film's clock: 0–9 running past, then the figure. */
+/** A slot reel on the film's clock: 0–9 running past, then the figure. */
 function Spin({ frame, at, value }: { frame: number; at: number; value: number }) {
   const steps = 10 + value;
   const t = interpolate(frame, [at, at + 22], [0, 1], { easing: EASE, extrapolateLeft: "clamp", extrapolateRight: "clamp" });

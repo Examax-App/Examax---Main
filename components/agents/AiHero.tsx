@@ -3,12 +3,6 @@ import { Face } from "@/components/agents/Face";
 import { glue } from "@/components/agents/parts";
 import { Button } from "@/components/ui/Button";
 
-/** The specks over the panel's lower half: x and y in percent, side in px. */
-const SPECKS = [
-  [6, 47, 3], [11, 58, 5], [15, 30, 4], [18, 24, 4], [2, 88, 5], [15, 74, 4], [32, 95, 5], [34, 86, 3], [41, 59, 4], [5, 95, 4], [24, 67, 3],
-  [62, 61, 5], [78, 51, 4], [83, 53, 4], [93, 52, 5], [96, 51, 6], [89, 69, 5], [97, 72, 3], [91, 80, 5], [95, 92, 4], [81, 95, 5], [82, 22, 4], [98, 41, 3], [85, 42, 4],
-];
-
 /**
  * Laid out as Dub's SDK pages open: a tinted panel with round lower corners, the copy centred in it and one large app tile
  * standing on its lower edge. The tile is Korepetytor AI itself, looking where the pointer goes.
@@ -19,9 +13,6 @@ export function AiHero() {
       <div className="relative mx-auto max-w-[1216px]">
         <div aria-hidden className="absolute inset-x-0 bottom-[120px] top-0 overflow-hidden rounded-b-[48px] border border-t-0 border-smoke [mask-image:linear-gradient(transparent,#000_60%)]">
           <div className="absolute inset-0 bg-[radial-gradient(55%_60%_at_18%_104%,rgb(250_204_21/0.2),transparent),radial-gradient(45%_62%_at_82%_104%,rgb(167_139_250/0.2),transparent),radial-gradient(60%_70%_at_50%_110%,rgb(253_230_138/0.16),transparent)]" />
-          {SPECKS.map(([left, top, side], index) => (
-            <span key={index} className="absolute rounded-[1px] bg-[#eab308]/45" style={{ left: `${left}%`, top: `${top}%`, width: side, height: side }} />
-          ))}
         </div>
 
         <div className="relative flex flex-col items-center px-4 pt-20 text-center">
