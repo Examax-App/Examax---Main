@@ -14,6 +14,7 @@ import { ContextMeter } from "@/components/dashboard/ai/ContextMeter";
 import { NavIcon, type NavIconName } from "@/components/dashboard/NavIcon";
 import { practiceAttachment, sittingAttachment } from "@/components/dashboard/ai/ask";
 import { MenuItem, SubjectMark, buildProposal, useStudy } from "@/components/dashboard/pieces";
+import { NO_MISTAKES } from "@/lib/dashboard/mistakes";
 import { Button, buttonClass } from "@/components/dashboard/ui";
 import { AgentFace } from "@/components/dashboard/ai/faces";
 import { E8Icon } from "@/components/ui/E8Icon";
@@ -433,6 +434,7 @@ function ActionCard({ chat, message, request }: { chat: Chat; message: ChatMessa
     }
     settleProposal(chatId, message.id, null);
     if (built.outcome === "no_tasks") tutorNote(chatId, "Nie mam jeszcze zadań dla tych ustawień. Spróbuj innego tematu.");
+    else if (built.outcome === "no_mistakes") tutorNote(chatId, NO_MISTAKES);
     else if (built.outcome === "limit") notifyLimit(built.refusal);
     else notify("Nie udało się wczytać zadań. Spróbuj ponownie.", "error");
   };

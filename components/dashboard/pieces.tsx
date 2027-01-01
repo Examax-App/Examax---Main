@@ -22,6 +22,7 @@ import { summaryOf, isCkeTask } from "@/lib/dashboard/bank/cke";
 import { DataError } from "@/lib/dashboard/data/contract";
 import { typesOfKinds } from "@/lib/dashboard/data/map";
 import { aiTrainingsMade, isMistakeReview, practiceRefusal, refusalFromError, type PracticeRefusal } from "@/lib/dashboard/limits";
+import { NO_MISTAKES } from "@/lib/dashboard/mistakes";
 import { getQuestion } from "@/lib/dashboard/bank";
 import type { ActivityEvent, Practice, PracticeConfig, PracticeOrigin, SubjectId, TopicStatus } from "@/lib/dashboard/types";
 import type { IconComponent } from "@/lib/icon";
@@ -72,6 +73,9 @@ export function sayShort(got: number, asked: number, notify: (message: string) =
   if (got < asked) notify(`Dla tych ustawień dostępne: ${tasks(got)}.`);
 }
 
+/** What is said when `pickBankTasks` brings nothing back. */
+export const NOT_PICKED = { no_tasks: "Nie ma jeszcze zadań dla tych ustawień.", no_mistakes: NO_MISTAKES, error: "Nie udało się wczytać zadań. Spróbuj ponownie." };
+
 /** Starts a practice and opens it: its id, or null when nothing started (already said on screen). */
 export function useStartPractice() {
   const { notify, notifyLimit } = useDashboard();
@@ -87,10 +91,13 @@ export function useStartPractice() {
     }
     const state = getState();
     const limit = practiceLimit(state);
+    // The mode "Powtórka" without its tasks, wherever it starts: the student's mistakes, picked below (pickBankTasks).
+    const ownMistakes = config.mode === "review" && !questionIds?.length && !paperSlug;
+    if (ownMistakes) origin = "review";
     const ai = origin === "ai";
     // A review of the student's own wrong answers never counts; it holds at most a quiz's worth of them.
-    const mistakeReview = isMistakeReview({ mode: config.mode, origin }) && !!questionIds?.length;
-    let ids = mistakeReview ? questionIds!.slice(0, limit) : questionIds;
+    const mistakeReview = ownMistakes || (isMistakeReview({ mode: config.mode, origin }) && !!questionIds?.length);
+    let ids = mistakeReview ? questionIds?.slice(0, limit) : questionIds;
     // The plan's limits, as the server counts them (lib/dashboard/limits.ts): one calm line, nothing started.
     const local = practiceRefusal(state, { count: ids?.length || config.count, mistakeReview, wholePaper: !!paperSlug, ...(ai ? { aiMade: aiTrainingsMade(state, practiceUsageNow()) } : {}) });
     if (local) {
@@ -122,13 +129,14 @@ export function useStartPractice() {
       const picked = await pickBankTasks(config, ai);
       if (ai) void refreshPracticeUsage();
       if (typeof picked === "string") {
-        notify(picked === "no_tasks" ? "Nie ma jeszcze zadań dla tych ustawień." : "Nie udało się wczytać zadań. Spróbuj ponownie.", "error");
+        notify(NOT_PICKED[picked], "error");
         return null;
       }
       if ("reason" in picked) {
         notifyLimit(picked);
         return null;
       }
+      if (ownMistakes) sayShort(picked.ids.length, Math.min(limit, config.count), notify);
       return open(createPractice({ ...picked.config, title: config.title }, origin, reason, picked.ids));
     }
     let pickOrder: string[] | undefined;
@@ -177,12 +185,15 @@ export function useStartPractice() {
  * (2026-11-16). With the bank on it goes through start_session like every
  * start: a set the bank has no task for (EX404 no_tasks) is asked again at
  * the mixed level, then for the whole subject; the first that returns tasks
- * is built, under the proposal's own title. Nothing is opened.
+ * is built, under the proposal's own title. Nothing is opened. A proposed
+ * "Powtórka" holds the student's mistakes, as everywhere, and doesn't count.
  */
-export async function buildProposal(config: PracticeConfig, origin: PracticeOrigin = "custom", reason?: string): Promise<{ outcome: "started"; id: string } | { outcome: "no_tasks" | "error" } | { outcome: "limit"; refusal: PracticeRefusal }> {
+export async function buildProposal(config: PracticeConfig, origin: PracticeOrigin = "custom", reason?: string): Promise<{ outcome: "started"; id: string } | { outcome: "no_tasks" | "no_mistakes" | "error" } | { outcome: "limit"; refusal: PracticeRefusal }> {
   // The plan's limits first, as the server counts them (lib/dashboard/limits.ts).
+  const mistakeReview = config.mode === "review";
+  if (mistakeReview) origin = "review";
   const ai = origin === "ai";
-  const local = practiceRefusal(getState(), { count: config.count, ...(ai ? { aiMade: aiTrainingsMade(getState(), practiceUsageNow()) } : {}) });
+  const local = practiceRefusal(getState(), { count: config.count, mistakeReview, ...(ai ? { aiMade: aiTrainingsMade(getState(), practiceUsageNow()) } : {}) });
   if (local) return { outcome: "limit", refusal: local };
   if (!BANK_ON) return { outcome: "started", id: createPractice(config, origin, reason) };
   const picked = await pickBankTasks(config, ai);

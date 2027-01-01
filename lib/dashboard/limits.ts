@@ -15,8 +15,8 @@ import type { DashboardState, PlanTier, Practice, SimulationAttempt } from "@/li
  *                 of mistakes (mode "review" started from the student's own
  *                 wrong answers, origin "review"); its questions, repeats
  *                 included. A task added to a review ("Daj inny przykład")
- *                 still counts. A "Powtórka" by topics counts like any
- *                 practice. Simulation sittings are not practices.
+ *                 still counts. The mode "Powtórka" is such a review wherever
+ *                 it starts. Simulation sittings are not practices.
  *   Per quiz      a whole paper as a training is exempt.
  */
 

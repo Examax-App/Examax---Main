@@ -54,7 +54,7 @@ const SECTIONS: LegalSection[] = [
     title: "Omów wynik z Korepetytorem AI",
     body: (
       <>
-        <p>Kliknij „Omów z&nbsp;Korepetytorem AI”. Wyjaśni błędy, a&nbsp;w&nbsp;planie Pro i&nbsp;Max ułoży też trening. Zacznie się dopiero, gdy go zaakceptujesz.</p>
+        <p>Kliknij „Omów z&nbsp;Korepetytorem AI”: wyjaśni błędy, a&nbsp;w&nbsp;planie Pro i&nbsp;Max ułoży też trening. Później zapytaj go: „Zobacz moje wyniki i&nbsp;powiedz, co idzie mi najgorzej”. Odpowie w&nbsp;każdym planie, gdy zgodzisz się pokazać mu historię nauki.</p>
         <Screen name="korepetytor-ai" />
       </>
     ),
