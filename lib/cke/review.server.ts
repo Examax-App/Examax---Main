@@ -222,7 +222,7 @@ export async function figure(id: string): Promise<{ bytes: Uint8Array<ArrayBuffe
 
 /** A rendered arkusz page from the local .cke-cache (never in Storage: CKE PDFs are only linked). `doc` picks the part. */
 export async function pageImage(slug: string, page: number, doc: string | null = null) {
-  if (!isPaperSlug(slug) || !Number.isInteger(page) || page < 1 || page > 99) return null;
+  if (!isPaperSlug(slug) || !Number.isInteger(page) || page < 1 || page > 999) return null;
   if (doc !== null && !/^arkusz(-[1-9])?$/.test(doc)) return null;
   const { data, error } = await db().from("papers").select("id").eq("slug", slug).maybeSingle();
   fail("paper", error);
