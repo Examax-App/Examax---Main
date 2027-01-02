@@ -35,7 +35,7 @@ import type { IconComponent } from "@/lib/icon";
  *
  * Dub's values, mapped onto our tokens: headings 14px medium charcoal, 10px
  * above their list; links 14px fog, 14px apart, darkening to slate in 75ms;
- * "Narzędzia" and "Prawne" open small menus, as Dub's "Tools" and "Legal" do.
+ * "Poradniki" and "Prawne" open small menus, as Dub's "Tools" and "Legal" do.
  */
 
 type FooterLink = {
@@ -81,13 +81,6 @@ const RESOURCES: FooterLink[] = [
   { label: "Arkusze CKE", href: "https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2023/arkusze/", external: true },
 ];
 
-const TOOLS: FooterLink[] = [
-  { label: "Plan nauki", href: "/roadmap" },
-  { label: "Trening z arkuszy", href: "/training" },
-  { label: "Symulacja egzaminu", href: "/simulation" },
-];
-
-/** The guides, under the tools in the same menu. */
 const GUIDE_LINKS: FooterLink[] = [
   { label: "Nauka z Examax", href: GUIDE_PATHS.learnWithExamax },
   { label: "Jak ułożyć trening", href: GUIDE_PATHS.buildTraining },
@@ -194,9 +187,9 @@ function Soon({ link }: { link: FooterLink }) {
 /**
  * Dub's "Tools" and "Legal": the last row of a column opens a small menu of
  * links. It opens upward, since the footer ends the page, and closes on a
- * click outside it or on Escape. `more` is a second group, under a thin line.
+ * click outside it or on Escape.
  */
-function Menu({ label, links, more }: { label: string; links: FooterLink[]; more?: FooterLink[] }) {
+function Menu({ label, links }: { label: string; links: FooterLink[] }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLLIElement>(null);
 
@@ -252,8 +245,6 @@ function Menu({ label, links, more }: { label: string; links: FooterLink[]; more
           className="animate-view-swap absolute bottom-full left-0 z-20 mb-2 min-w-[200px] rounded-xl border border-ash bg-white p-1 shadow-md"
         >
           {links.map(row)}
-          {more ? <div role="separator" className="mx-2.5 my-1 h-px bg-ash" /> : null}
-          {more?.map(row)}
         </div>
       )}
     </li>
@@ -313,7 +304,7 @@ export function Footer() {
                   {RESOURCES.map((link) => (
                     <Item key={link.label} link={link} />
                   ))}
-                  <Menu label="Narzędzia" links={TOOLS} more={GUIDE_LINKS} />
+                  <Menu label="Poradniki" links={GUIDE_LINKS} />
                 </Column>
               </div>
             </div>
