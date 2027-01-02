@@ -25,7 +25,7 @@ import { DIFFICULTY_LABEL, MODE_LABEL, diagnosticRecommendation, formatDate, pra
 import { useHeldSessions } from "@/lib/dashboard/history";
 import { OlderSessions } from "@/components/dashboard/views/RecentView";
 import { deleteTemplate } from "@/lib/dashboard/store";
-import type { PracticeTemplate, SubjectId } from "@/lib/dashboard/types";
+import type { Practice, PracticeOrigin, PracticeTemplate, SubjectId } from "@/lib/dashboard/types";
 
 /*
  * Trening's lists (fullPlatform.md §12, §27):
@@ -106,6 +106,20 @@ const SORT = [
 
 const PAGE = 20;
 
+/** Made for the student, so it waits for them even before the first answer. */
+const PREPARED: PracticeOrigin[] = ["ai", "routine", "diagnostic"];
+
+/**
+ * Opened and left without one answer, over a day ago: looking around, not work. Historia leaves it out (2 Jan 2027: rows
+ * of the same untouched training hid the real ones); nothing is deleted.
+ */
+const leftUntouched = (practice: Practice, now: number) =>
+  practice.status === "in_progress" &&
+  !PREPARED.includes(practice.origin) &&
+  !Object.keys(practice.answers).length &&
+  !Object.values(practice.drafts ?? {}).some((draft) => draft.trim()) &&
+  now - Date.parse(practice.updatedAt) > 24 * 60 * 60 * 1000;
+
 /* ── Historia ────────────────────────────────────────────────────────────── */
 
 export function TrainingHistoryView() {
@@ -117,7 +131,8 @@ export function TrainingHistoryView() {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
 
-  const all = state.practices.filter((practice) => practice.profileId === profile.id);
+  const [openedAt] = useState(() => Date.now());
+  const all = state.practices.filter((practice) => practice.profileId === profile.id && !leftUntouched(practice, openedAt));
   const list = useMemo(() => {
     const pick = (group: string) => filters.filter((key) => key.startsWith(`${group}:`)).map((key) => key.split(":")[1]);
     const subjects = pick("Przedmiot");

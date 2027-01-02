@@ -1,6 +1,7 @@
 import { logStripeError } from "@/lib/stripe/client";
 import { invoicePdf } from "@/lib/stripe/invoices";
 import { billingOpen, clientIp, currentUser } from "@/lib/stripe/request";
+import { takeLasting } from "@/lib/lastingLimit.server";
 import { take } from "@/lib/rateLimit";
 
 /*
@@ -19,7 +20,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   try {
     const user = await currentUser();
     if (!user) return new Response("Zaloguj się.", { status: 401, headers: { "Cache-Control": "no-store" } });
-    const perUser = take([{ key: `stripe:invoice-pdf:user:${user.id}`, max: 30, windowMs: TEN_MINUTES }]);
+    const perUser = await takeLasting([{ key: `stripe:invoice-pdf:user:${user.id}`, max: 30, windowMs: TEN_MINUTES }]);
     if (!perUser.ok) return new Response("Zbyt wiele prób.", { status: 429, headers: { "Retry-After": String(perUser.retryAfter) } });
     const pdf = await invoicePdf({ id: user.id, email: user.email }, (await params).id);
     if (!pdf) return notFound();

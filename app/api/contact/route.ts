@@ -6,7 +6,7 @@ import {
   type ContactKind,
   type SupportCategory,
 } from "@/lib/contact";
-import { take } from "@/lib/rateLimit";
+import { takeLasting } from "@/lib/lastingLimit.server";
 
 /*
  * POST /api/contact — the contact forms' backend. Takes the form as
@@ -27,7 +27,7 @@ import { take } from "@/lib/rateLimit";
  *   1. Same-origin only: a POST from any other site is refused.
  *   2. Bodies over 5 MB, or of no stated size, are refused before they are read.
  *   3. Per-IP limits (every request) and per-address and overall send
- *      limits (see lib/rateLimit.ts for what they do and do not cover).
+ *      limits, counted for every server together (lib/lastingLimit.server.ts).
  *   4. A hidden honeypot field and a minimum fill time: bots are told
  *      "sent" and nothing is sent.
  *   5. Every field is validated; control characters are stripped; the HTML
@@ -136,7 +136,7 @@ export async function POST(request: Request) {
   if (length > MAX_BODY_BYTES) return json({ error: "Zgłoszenie jest za duże." }, 413);
 
   const ip = clientIp(request);
-  const perIp = take([
+  const perIp = await takeLasting([
     { key: `contact:ip:10m:${ip}`, max: 5, windowMs: 10 * MINUTE },
     { key: `contact:ip:1d:${ip}`, max: 20, windowMs: DAY },
   ]);
@@ -188,7 +188,7 @@ export async function POST(request: Request) {
     return json({ error: "Formularz jest chwilowo niedostępny." }, 503);
   }
 
-  const perSend = take([
+  const perSend = await takeLasting([
     { key: `contact:email:1h:${email.toLowerCase()}`, max: 3, windowMs: HOUR },
     { key: "contact:all:1h", max: 60, windowMs: HOUR },
   ]);

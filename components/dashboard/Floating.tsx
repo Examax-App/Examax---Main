@@ -239,7 +239,7 @@ export function RailTooltip({
   useEffect(() => clear, []);
 
   return (
-    <span ref={anchorRef} className="block" onPointerEnter={show} onPointerLeave={hide} onFocus={show} onBlur={hide} onPointerDown={hide}>
+    <span ref={anchorRef} className="block" onPointerEnter={show} onPointerLeave={hide} onFocus={(event) => event.target.matches(":focus-visible") && show()} onBlur={hide} onPointerDown={hide}>
       {children}
       {shown
         ? createPortal(

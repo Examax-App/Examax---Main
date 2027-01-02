@@ -1503,6 +1503,7 @@ export type Database = {
           id: string
           max_points: number
           number: string
+          outside_requirements: string | null
           paper_id: string
           published_at: string | null
           review_note: string | null
@@ -1530,6 +1531,7 @@ export type Database = {
           id?: string
           max_points: number
           number: string
+          outside_requirements?: string | null
           paper_id: string
           published_at?: string | null
           review_note?: string | null
@@ -1556,6 +1558,7 @@ export type Database = {
           id?: string
           max_points?: number
           number?: string
+          outside_requirements?: string | null
           paper_id?: string
           published_at?: string | null
           review_note?: string | null

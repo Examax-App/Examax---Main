@@ -1,6 +1,7 @@
 import { logStripeError } from "@/lib/stripe/client";
 import { listInvoices } from "@/lib/stripe/invoices";
 import { billingOpen, clientIp, currentUser, isSameOrigin } from "@/lib/stripe/request";
+import { takeLasting } from "@/lib/lastingLimit.server";
 import { take } from "@/lib/rateLimit";
 
 /*
@@ -28,7 +29,7 @@ export async function POST(request: Request) {
       return json({ error: "Zaloguj się." }, 401);
     }
 
-    const perUser = take([{ key: `stripe:invoices:user:${user.id}`, max: 30, windowMs: TEN_MINUTES }]);
+    const perUser = await takeLasting([{ key: `stripe:invoices:user:${user.id}`, max: 30, windowMs: TEN_MINUTES }]);
     if (!perUser.ok) return json({ error: "Zbyt wiele prób." }, 429, { "Retry-After": String(perUser.retryAfter) });
     return json({ invoices: await listInvoices({ id: user.id, email: user.email }) });
   } catch (error) {

@@ -33,7 +33,7 @@ import { Popover } from "@/components/dashboard/Floating";
 import { TimeChart } from "@/components/dashboard/charts";
 import { Badge, type BadgeTone, ChoiceCards, ConfirmDialog, Dialog, FIELD, FIELD_BORDER, Field, Select, ProgressBar, SettingsRow, SettingsSplit, SettingsStack, SettingsTray, SettingsTrayRow, UpgradeLink, field, SELECTED, SELECTABLE } from "@/components/dashboard/kit";
 import { BRAND_WASH, MenuItem, WashPanel, useStudy } from "@/components/dashboard/pieces";
-import { Button, ButtonLink, Card, PageContent, ToggleGroup } from "@/components/dashboard/ui";
+import { Button, ButtonLink, Card, PageContent, Spinner, ToggleGroup } from "@/components/dashboard/ui";
 import { GoogleGlyph, MicrosoftGlyph } from "@/components/auth/pieces";
 import { Toggle } from "@/components/ui/Toggle";
 import { accentStyles } from "@/components/ui/FeaturePill";
@@ -1614,19 +1614,66 @@ async function fetchInvoices(): Promise<InvoiceRow[]> {
   return body.invoices ?? [];
 }
 
-/** Faktury: a table of the student's Stripe invoices with a "Pobierz" link each; three skeleton rows while loading. Read once per visit. */
+/** "Pobieranie…" stays at least this long, so a quick answer doesn't flicker. */
+const DOWNLOAD_MIN_MS = 500;
+const DOWNLOAD_LIMITED = "Zbyt wiele prób. Spróbuj ponownie za kilka minut.";
+const DOWNLOAD_FAILED = "Nie udało się pobrać faktury. Spróbuj ponownie.";
+
+/** The invoice's PDF and its file name, or the line that says why there is none. Anything but a PDF is a failure, never a file. */
+async function fetchInvoicePdf(url: string, invoice: InvoiceRow): Promise<{ file: Blob; name: string } | { failure: string }> {
+  try {
+    const response = await fetch(url);
+    if (response.status === 429) return { failure: DOWNLOAD_LIMITED };
+    if (!response.ok || !response.headers.get("content-type")?.startsWith("application/pdf")) return { failure: DOWNLOAD_FAILED };
+    const name = /filename="([^"]+)"/.exec(response.headers.get("content-disposition") ?? "")?.[1];
+    return { file: await response.blob(), name: name ?? `Faktura-Examax-${invoice.number ?? invoice.id}.pdf` };
+  } catch {
+    return { failure: DOWNLOAD_FAILED };
+  }
+}
+
+function saveFile(file: Blob, name: string) {
+  const url = URL.createObjectURL(file);
+  Object.assign(document.createElement("a"), { href: url, download: name }).click();
+  // Revoked once the click has been handed to the browser's download.
+  window.setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+/**
+ * Faktury: a table of the student's Stripe invoices with a "Pobierz" link each; three skeleton rows while loading. Read
+ * once per visit. The PDF takes a few seconds (our route asks Stripe for it first), so a plain click fetches it here and
+ * the row says "Pobieranie…" until the file is saved; a click with a modifier key stays the browser's.
+ */
 function Invoices({ invoices }: { invoices: DataState<InvoiceRow[]> }) {
+  // The ref blocks a second click before the state has rendered.
+  const started = useRef(new Set<string>());
+  const [downloading, setDownloading] = useState<string[]>([]);
+  const [failure, setFailure] = useState<string | null>(null);
+  const download = async (event: React.MouseEvent, url: string, invoice: InvoiceRow) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (started.current.has(invoice.id)) return;
+    started.current.add(invoice.id);
+    setDownloading([...started.current]);
+    setFailure(null);
+    const [result] = await Promise.all([fetchInvoicePdf(url, invoice), new Promise((resolve) => window.setTimeout(resolve, DOWNLOAD_MIN_MS))]);
+    if ("failure" in result) setFailure(result.failure);
+    else saveFile(result.file, result.name);
+    started.current.delete(invoice.id);
+    setDownloading([...started.current]);
+  };
   const loading = invoices.status === "loading";
   const rows = invoices.status === "ready" ? invoices.data : null;
-  const cell = "px-5 py-3 first:pl-6 last:pr-6";
+  // On a phone the whole row fits at 360 px, "Pobierz" included: tighter cells and slightly smaller type.
+  const cell = "px-5 py-3 first:pl-6 last:pr-6 max-sm:px-1 max-sm:first:pl-4 max-sm:last:pr-4";
   return (
     <Card className="mt-4 overflow-hidden" as="section">
-      <h2 className="px-6 pt-5 text-base font-semibold text-charcoal">Faktury</h2>
+      <h2 className="px-6 pt-5 max-sm:px-4 text-base font-semibold text-charcoal">Faktury</h2>
       {!loading && !rows ? (
-        <DataErrorLine onRetry={invoices.retry} className="px-6 pb-5 pt-2" />
+        <DataErrorLine onRetry={invoices.retry} className="px-6 pb-5 pt-2 max-sm:px-4" />
       ) : (
         <div className="mt-3 overflow-x-auto">
-          <table className="w-full text-left text-sm sm:min-w-[560px]">
+          <table className="w-full text-left text-sm max-sm:text-[13px] sm:min-w-[560px]">
             <thead>
               <tr className="border-b border-ash text-charcoal">
                 <th scope="col" className={cn(cell, "font-medium")}>Data</th>
@@ -1658,9 +1705,29 @@ function Invoices({ invoices }: { invoices: DataState<InvoiceRow[]> }) {
                     </td>
                     <td className={cn(cell, "text-right")}>
                       {invoice.invoicePdf ? (
-                        <a href={invoice.invoicePdf} download className="rounded-sm font-medium text-charcoal underline decoration-ash underline-offset-4 outline-none hover:decoration-charcoal focus-visible:ring-2 focus-visible:ring-black/50">
-                          Pobierz
-                        </a>
+                        // The unseen copy of the wider label keeps the column's width; on a phone only the spinner shows, in the width of "Pobierz".
+                        <span className="inline-grid justify-items-end whitespace-nowrap font-medium *:col-start-1 *:row-start-1">
+                          <span aria-hidden className="invisible sm:pl-5">
+                            <span className="sm:hidden">Pobierz</span>
+                            <span className="max-sm:hidden">Pobieranie…</span>
+                          </span>
+                          <a
+                            href={invoice.invoicePdf}
+                            download
+                            aria-busy={downloading.includes(invoice.id) || undefined}
+                            onClick={(event) => void download(event, invoice.invoicePdf!, invoice)}
+                            className={cn("rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-black/50", downloading.includes(invoice.id) ? "relative inline-flex cursor-default items-center gap-1.5 text-steel" : "text-charcoal underline decoration-ash underline-offset-4 hover:decoration-charcoal")}
+                          >
+                            {downloading.includes(invoice.id) ? (
+                              <>
+                                <Spinner className="size-3.5" />
+                                <span className="max-sm:sr-only">Pobieranie…</span>
+                              </>
+                            ) : (
+                              "Pobierz"
+                            )}
+                          </a>
+                        </span>
                       ) : null}
                     </td>
                   </tr>
@@ -1676,6 +1743,14 @@ function Invoices({ invoices }: { invoices: DataState<InvoiceRow[]> }) {
           </table>
         </div>
       )}
+      <p role="status" className="sr-only">
+        {downloading.length ? "Pobieranie faktury…" : ""}
+      </p>
+      {failure ? (
+        <p role="alert" className="border-t border-ash/70 px-6 py-3 max-sm:px-4 text-sm text-alert-red">
+          {failure}
+        </p>
+      ) : null}
     </Card>
   );
 }

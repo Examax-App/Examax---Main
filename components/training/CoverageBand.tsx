@@ -207,8 +207,8 @@ function CoverageMap() {
 
 /** The published bank, counted on 1 Jan 2027 (tasks, papers, exam years). Count again when papers are added. */
 const FIGURES = [
-  { value: 1215, label: "zadań z arkuszy w bazie" },
-  { value: 56, label: "arkuszy CKE w treningu" },
+  { value: 1235, label: "zadań z arkuszy w bazie" },
+  { value: 57, label: "arkuszy CKE w treningu" },
   { value: 8, label: "roczników egzaminów, od 2019" },
 ];
 

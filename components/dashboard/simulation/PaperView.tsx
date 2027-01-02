@@ -44,21 +44,19 @@ import { tasks } from "@/lib/dashboard/content";
  */
 
 const EXM_SUBJECT = { math: "MAT", polish: "POL", english: "ANG" } as const;
-const SUBJECT_CODE = { math: "MA", polish: "PO", english: "JA" } as const;
 const SUBJECT_NAME = { math: "Matematyka", polish: "Język polski", english: "Język angielski" } as const;
 const SUBJECT_TITLE = { math: "MATEMATYKI", polish: "JĘZYKA POLSKIEGO", english: "JĘZYKA ANGIELSKIEGO" } as const;
 const LETTERS = ["A", "B", "C", "D"];
 
 /**
- * The paper's code. An original CKE paper keeps CKE's own scheme
- * ("MMAP-P0-100-2505", "OMAP-100-2505"); a sample paper gets Examax's
- * ("EXM-MAT-PP-02"), so it can never pass for a real session.
+ * The paper's code. An original CKE paper has the one CKE printed on it, as
+ * the bank holds it ("MMAP-P0-100-2505", "OMAP-100-2602"), and none when the
+ * bank has none; a sample paper gets Examax's ("EXM-MAT-PP-02"), so it can
+ * never pass for a real session.
  */
 export function paperCode(paper: Paper) {
   if (paper.source === "sample") return `EXM-${EXM_SUBJECT[paper.subject]}-${paper.exam === "e8" ? "E8" : paper.level === "extended" ? "PR" : "PP"}-${String(sampleNumber(paper)).padStart(2, "0")}`;
-  const year = paper.session.split(" ").pop()?.slice(2) ?? "25";
-  if (paper.exam === "e8") return `O${SUBJECT_CODE[paper.subject]}P-100-${year}05`;
-  return `M${SUBJECT_CODE[paper.subject]}${paper.level === "extended" ? "R" : "P"}-P0-100-${year}05`;
+  return paper.code ?? null;
 }
 
 /** How much of a page a task takes, in thirds: a short closed task one, an open task or a graph more. */
@@ -152,7 +150,7 @@ const GRAIN = {
  * over a rule in the subject's ink (`rule`). At least A4 high: a page whose tasks run longer grows with them, so
  * no text ever leaves the paper.
  */
-function Sheet({ number, total, code, children, id, decor, rule, running }: { number: number; total: number; code: string; children: React.ReactNode; id: string; decor?: React.ReactNode; rule?: string; running?: string }) {
+function Sheet({ number, total, code, children, id, decor, rule, running }: { number: number; total: number; code: string | null; children: React.ReactNode; id: string; decor?: React.ReactNode; rule?: string; running?: string }) {
   return (
     <section id={id} data-page={number} aria-label={`Strona ${number} z ${total}`} className={cn("paper-light relative mx-auto flex w-[794px] min-h-[1123px] flex-col bg-[#ffffff] shadow-[0_1px_3px_rgb(0_0_0/0.12),0_8px_24px_-8px_rgb(0_0_0/0.18),inset_0_0_0_1px_rgb(0_0_0/0.04)]", decor ? "px-[92px] pb-[58px] pt-[84px]" : "px-[72px] pb-12 pt-[72px]", INK)}>
       {/* The lifted corner: a shadow tucked under the bottom-right edge. */}
@@ -209,7 +207,7 @@ function stampLines(paper: Paper, stamp: CoverStamp) {
   return [`${stamp.given} / ${stamp.max} pkt · ${share}%`, ...(mark !== null ? [`${share >= mark ? "Powyżej" : "Poniżej"} progu ${mark}%`] : [])];
 }
 
-function Cover({ paper, code, points, stamp, startedAt }: { paper: Paper; code: string; points: number; stamp?: CoverStamp; startedAt: string }) {
+function Cover({ paper, code, points, stamp, startedAt }: { paper: Paper; code: string | null; points: number; stamp?: CoverStamp; startedAt: string }) {
   const sample = paper.source === "sample";
   const start = new Date(startedAt);
   const level = levelLabel(paper);
@@ -260,7 +258,7 @@ function Cover({ paper, code, points, stamp, startedAt }: { paper: Paper; code: 
         <dd>{points}</dd>
       </dl>
 
-      <div className="mx-auto mt-5 border-2 border-[#111111] px-5 py-2 text-[18px] font-bold tracking-[0.15em]">{code}</div>
+      {code ? <div className="mx-auto mt-5 border-2 border-[#111111] px-5 py-2 text-[18px] font-bold tracking-[0.15em]">{code}</div> : null}
 
       <div className="mt-7">
         <p className="text-[14px] font-bold uppercase">Instrukcja dla zdającego</p>
