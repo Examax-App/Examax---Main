@@ -37,6 +37,8 @@ export type Paper = {
   source: "sample" | "cke";
   /** A paper from the bank (`list_papers`): its published tasks and points. Its tasks come from the session it starts. */
   bank?: { taskCount: number; points: number; simulation: boolean };
+  /** CKE's own code of a bank paper (`papers.cke_code`, "OMAP-100-2605"), printed as stored and never made up. */
+  code?: string | null;
 };
 
 export const PAPERS: Paper[] = [
@@ -63,7 +65,7 @@ let bankLoaded = false;
 /** A bank paper as the views' Paper: CKE's session ("Maj 2023"), its time and tools, its counts. */
 export function paperFromDTO(dto: PaperDTO): Paper {
   const month = dto.heldOn ? MONTHS[Number(dto.heldOn.slice(5, 7)) - 1] : "Maj";
-  return { id: dto.slug, source: "cke", exam: dto.exam, subject: dto.subject, level: dto.level, session: `${month ?? "Maj"} ${dto.year}`, minutes: dto.minutes, formulaSheet: dto.formulaSheet, calculator: dto.calculator, seed: 0, bank: { taskCount: dto.taskCount, points: dto.pointsTotal, simulation: dto.simulation } };
+  return { id: dto.slug, source: "cke", exam: dto.exam, subject: dto.subject, level: dto.level, session: `${month ?? "Maj"} ${dto.year}`, minutes: dto.minutes, formulaSheet: dto.formulaSheet, calculator: dto.calculator, seed: 0, bank: { taskCount: dto.taskCount, points: dto.pointsTotal, simulation: dto.simulation }, code: dto.ckeCode };
 }
 
 /** The bank papers this browser has seen, back in PAPER_BY_ID (a sitting or its report can open before the list loads). */
@@ -108,6 +110,9 @@ export function registerBankPapers(dtos: PaperDTO[]): Paper[] {
   for (const listener of registered) listener();
   return papers;
 }
+
+/** Whether the paper is only ever a training: a bank paper that isn't one of the exam's simulations (a trial, an older session). */
+export const trainingOnly = (paper: Paper) => paper.bank?.simulation === false;
 
 /** How many tasks the paper holds: the bank's published tasks, or the sample set's. */
 export function paperTaskCount(paper: Paper) {

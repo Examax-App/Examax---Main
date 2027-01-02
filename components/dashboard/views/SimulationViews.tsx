@@ -20,7 +20,7 @@ import { Button, ButtonLink, Card, EmptyState, GhostCard, ListFooter, PageConten
 import { Sheet } from "@/components/ui/Sheet";
 import { SUBJECT_IDS } from "@/lib/dashboard/curriculum";
 import { formatClock, formatDate, formatDateLong, formatMinutes, handedInSittings, satPapers, simulationsLeft } from "@/lib/dashboard/engine";
-import { PAPER_BY_ID, paperName, paperQuestionIds, paperTaskCount, passMark, type Paper } from "@/lib/dashboard/papers";
+import { PAPER_BY_ID, paperName, paperQuestionIds, paperTaskCount, passMark, trainingOnly, type Paper } from "@/lib/dashboard/papers";
 import { PLAN_LIMITS } from "@/lib/dashboard/plans";
 import { OPEN_SIMULATION, startSimulation } from "@/lib/dashboard/store";
 import { handInExpiredSittings } from "@/lib/dashboard/data/source";
@@ -201,7 +201,8 @@ export function SimulationsView({ paperId }: { paperId?: string }) {
       <ExamPapers exam={below.exam} rows={below.rows} attempts={attempts} running={running} left={allowed.left} tab={tab} onTab={setTab} onOpen={openPaper} />
 
       <PaperSheet
-        paper={picked}
+        // As the list has it now: what this browser kept can be from before the paper stopped being a simulation.
+        paper={picked && (PAPER_BY_ID[picked.id] ?? picked)}
         open={open}
         attempts={attempts}
         running={running}
@@ -549,6 +550,9 @@ function PaperSheet({ paper, open, attempts, running, allowed, onClose, onStart 
   const starting = busy("training");
   const offline = useOffline();
   if (!paper) return null;
+  // Not one of the exam's simulations (a trial paper, an older session, reached by a link): a training is its one way in.
+  // A sitting of it already under way is still gone back to.
+  const onlyTraining = trainingOnly(paper) && running?.paperId !== paper.id;
   const standing = standingOf(paper, attempts, handedInSittings(state, profile.id, paper.exam));
   const left = allowed.left;
   const mark = passMark(paper);
@@ -562,7 +566,7 @@ function PaperSheet({ paper, open, attempts, running, allowed, onClose, onStart 
     [Ticket, allowance(allowed)],
   ];
 
-  const action = running ? (
+  const action = onlyTraining ? null : running ? (
     <ButtonLink href={`/dashboard/simulations/attempt/${running.id}`} icon={Play} size="lg">
       {running.paperId === paper.id ? "Wróć do arkusza" : "Najpierw dokończ trwającą"}
     </ButtonLink>
@@ -584,10 +588,12 @@ function PaperSheet({ paper, open, attempts, running, allowed, onClose, onStart 
         footer={
           // On a phone the two don't fit side by side: one under the other, the exam's first.
           <div className="max-sm:flex max-sm:w-full max-sm:flex-col-reverse max-sm:gap-2 max-sm:[&>*]:w-full sm:contents">
-            <NeedsConnection>
+            <NeedsConnection className={cn("inline-flex rounded-lg", onlyTraining && "sm:ml-auto")}>
               <Button
-                variant="secondary"
+                variant={onlyTraining ? "primary" : "secondary"}
                 size="lg"
+                // Alone, it takes the main action's place on the right.
+                className={onlyTraining ? "sm:ml-auto" : undefined}
                 busy={starting}
                 disabled={offline}
                 onClick={() => void press("training", () =>
@@ -622,19 +628,21 @@ function PaperSheet({ paper, open, attempts, running, allowed, onClose, onStart 
             </section>
           ) : null}
 
-          <section aria-labelledby="sheet-rules">
-            <h3 id="sheet-rules" className="text-sm font-semibold text-charcoal">
-              Zasady
-            </h3>
-            <ul className="mt-2 flex flex-col gap-2">
-              {rules.map(([Icon, text]) => (
-                <li key={text} className="flex items-start gap-2.5 text-sm text-steel">
-                  <Icon className="mt-0.5 size-3.5 shrink-0 text-graphite" strokeWidth={2} aria-hidden />
-                  {text}
-                </li>
-              ))}
-            </ul>
-          </section>
+          {onlyTraining ? null : (
+            <section aria-labelledby="sheet-rules">
+              <h3 id="sheet-rules" className="text-sm font-semibold text-charcoal">
+                Zasady
+              </h3>
+              <ul className="mt-2 flex flex-col gap-2">
+                {rules.map(([Icon, text]) => (
+                  <li key={text} className="flex items-start gap-2.5 text-sm text-steel">
+                    <Icon className="mt-0.5 size-3.5 shrink-0 text-graphite" strokeWidth={2} aria-hidden />
+                    {text}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {sittings.length ? (
             <section aria-labelledby="sheet-sittings">
