@@ -536,10 +536,10 @@ function fetchBankTask(bank: { sessionId: string; sessionTaskId: string }, subje
  * The next task, fetched once the student has answered the one before it (the director's rule, 12 Dec 2026): never
  * on show, so a task opened and left pulls nothing in. A refusal here waits for the student to reach that task.
  */
-export function fetchAfterAnswer(practice: Practice, questionId: string | undefined) {
+export async function fetchAfterAnswer(practice: Practice, questionId: string | undefined) {
   const row = BANK_ON && questionId ? rowOf(practice, questionId) : null;
   if (!row || !awaitingFetch(questionId!, row.sessionId)) return;
-  void fetchBankTask(row, practice.subject).catch(() => undefined);
+  await fetchBankTask(row, practice.subject).catch(() => undefined);
 }
 
 /* ── Papers from the bank: a training from the paper, and a simulation ──── */

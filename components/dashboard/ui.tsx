@@ -35,9 +35,10 @@ function NavButton() {
       type="button"
       onClick={() => setSidebarOpen((open) => !open)}
       aria-label="Otwórz menu"
-      className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-ash bg-white text-graphite outline-none transition-colors hover:bg-canvas-muted focus-visible:ring-2 focus-visible:ring-black/50 lg:hidden"
+      // Only the icon (the user, 2 Jan 2027), its edge on the page's edge; the press area stays around it.
+      className="-ml-2 flex size-9 shrink-0 items-center justify-center rounded-lg text-graphite outline-none transition-colors hover:text-charcoal focus-visible:ring-2 focus-visible:ring-black/50 lg:hidden"
     >
-      <PanelLeft className="size-4" strokeWidth={1.75} aria-hidden />
+      <PanelLeft className="size-5" strokeWidth={1.75} aria-hidden />
     </button>
   );
 }

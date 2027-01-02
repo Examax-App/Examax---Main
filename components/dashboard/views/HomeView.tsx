@@ -14,6 +14,7 @@ import { PaperThumb, nextPaper } from "@/components/dashboard/simulation/shared"
 import { PAPER_BY_ID, paperName, paperTaskCount, type Paper } from "@/lib/dashboard/papers";
 import { dataSource, paperForProfile, papersLevel } from "@/lib/dashboard/data/source";
 import { useData } from "@/lib/dashboard/data/useData";
+import { DataErrorLine, PIECE } from "@/components/dashboard/DashboardSkeleton";
 import { simulationReview } from "@/lib/dashboard/tutor";
 import { GLASS, ScoreBadge, SubjectMark, practiceName, WashPanel, useStartPractice, useStudy, BRAND_WASH } from "@/components/dashboard/pieces";
 import { PageContent, buttonClass, Button, Spinner } from "@/components/dashboard/ui";
@@ -239,7 +240,18 @@ export function HomeView() {
             {paper.minutes} min · {tasks(paperTaskCount(paper))}
           </span>
         </Link>
-      ) : null}
+      ) : paperRows.status === "loading" ? (
+        // The paper's own shape while it is read, so the card never stands empty.
+        <div aria-hidden className="flex flex-1 flex-col">
+          <span className={cn("h-[124px] w-full", PIECE)} />
+          <span className={cn("mt-4 h-4 w-3/5", PIECE)} />
+          <span className={cn("mt-2 h-3 w-2/5", PIECE)} />
+        </div>
+      ) : paperRows.status === "error" ? (
+        <DataErrorLine onRetry={paperRows.retry} />
+      ) : (
+        <p className="text-sm text-fog">Brak arkuszy dla Twojego egzaminu.</p>
+      )}
     </TrayCard>
   );
 

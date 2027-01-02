@@ -26,12 +26,15 @@ export function emailConfig(): EmailConfig | null {
 
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!);
 
-/** The logo the auth e-mails use (supabase/templates): the same file, so every Examax mail opens the same way. */
-const EMAIL_LOGO = "https://eijggddzbwjtmpifoalj.supabase.co/storage/v1/object/public/email/examax-logo.png";
+/**
+ * The mark the auth e-mails open with too (supabase/templates), beside "Examax" as text. Mail apps in dark mode recolour
+ * text and backgrounds but never an image, so a logo drawn on white would stand there as a white box.
+ */
+const EMAIL_MARK = "https://examax.app/apple-touch-icon.png";
 const FONT = "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
 /**
- * The mail itself (brief N3): the auth e-mails' layout (supabase/templates/confirmation.html), light only, a 600px card
+ * The mail itself (brief N3): the auth e-mails' layout (supabase/templates/confirmation.html), written light (a mail app's dark mode recolours it), a 600px card
  * that narrows to the phone. A heading, one line, at most a few rows, one black button, then why it came and how to stop
  * it. Text and HTML; the app link and the unsubscribe link absolute against `origin`.
  */
@@ -78,7 +81,7 @@ export function noticeMail(notice: Notice, category: NotifyCategory, userId: str
       <table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%; max-width:600px; background:#ffffff; border:1px solid #E5E7EB; border-radius:12px; border-collapse:separate;">
         <tr>
           <td align="left" style="padding:20px 40px; font-family:${FONT}; text-align:left;">
-            <p style="margin:32px 0 0; font-size:0; line-height:0;"><img src="${EMAIL_LOGO}" width="126" height="32" alt="Examax" style="display:block; width:126px; height:32px; border:0; outline:none; text-decoration:none; font-family:Arial, sans-serif; font-size:22px; line-height:32px; font-weight:700; color:#0A0A0A;"></p>
+            <p style="margin:32px 0 0; font-size:0; line-height:0;"><img src="${EMAIL_MARK}" width="32" height="32" alt="" style="display:inline-block; vertical-align:middle; width:32px; height:32px; border:0; border-radius:7px; outline:none; text-decoration:none;"><span style="display:inline-block; vertical-align:middle; padding-left:4px; font-family:${FONT}; font-size:24px; line-height:32px; font-weight:600; letter-spacing:-0.3px; color:#0A0A0A;">&nbsp;Examax</span></p>
             <h1 style="margin:28px 0 0; padding:0; font-size:20px; line-height:28px; font-weight:500; color:#111827;">${escapeHtml(heading)}</h1>
             <p style="margin:16px 0; font-size:14px; line-height:24px; color:#111827;">${escapeHtml(line)}</p>
             ${table}

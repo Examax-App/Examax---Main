@@ -35,7 +35,8 @@ import { BANK_ON, addBankSimilar, dataSource, fetchAfterAnswer } from "@/lib/das
 import { DataError } from "@/lib/dashboard/data/contract";
 import { awaitingFetch } from "@/lib/dashboard/bank/cke";
 import { LimitLine } from "@/components/dashboard/PracticeLimit";
-import { ckeRenderText } from "@/components/dashboard/practice/ckeText";
+import { ckeRenderText, figureUrls } from "@/components/dashboard/practice/ckeText";
+import { warmFigures } from "@/lib/cke/InlineFigure";
 import { useData } from "@/lib/dashboard/data/useData";
 import { useOffline } from "@/lib/dashboard/connection";
 import { NeedsConnection } from "@/components/dashboard/OfflineBanner";
@@ -284,7 +285,9 @@ function Runner({ practice }: { practice: Practice }) {
         await dataSource.submitAttempt({ sessionTaskId: sessionTaskIdOf(practice.id, target.id), answer: normalizeAnswer(target, value), answerRaw: value, timeMs: ms });
         answerPractice(practice.id, target.id, value, { hints, ai: false, ms });
         // Answered: the next task is fetched now (the director's rule, 12 Dec 2026); after the last one, nothing.
-        fetchAfterAnswer(practice, practice.questionIds[practice.questionIds.indexOf(target.id) + 1]);
+        const nextId = practice.questionIds[practice.questionIds.indexOf(target.id) + 1];
+        // And its figures with it, so they are there when the student goes on.
+        void fetchAfterAnswer(practice, nextId).then(() => warmFigures(figureUrls(nextId ? questionOf(practice, nextId) : null)));
         return true;
       } catch {
         failed("Nie udało się zapisać odpowiedzi. Spróbuj ponownie.");

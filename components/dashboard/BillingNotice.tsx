@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDashboard } from "@/components/dashboard/DashboardShell";
+import { Spinner } from "@/components/dashboard/ui";
 import { openPortal, useBilling, type Billing } from "@/lib/dashboard/billing";
 import { LIMITED_LINE, NO_PLAN_LINE, UNKNOWN_LINE, confirmChange, refreshPlan } from "@/lib/dashboard/planChange";
 import { useSettledChange } from "@/lib/dashboard/stripeSync";
@@ -49,6 +50,12 @@ export function BillingNotice({ billing, size = "md", className }: { billing?: B
   const { notify } = useDashboard();
   const [opening, setOpening] = useState(false);
   const processing = useSettledChange() === "processing";
+  // Back from Stripe, the browser can restore this page as it was left: mid-redirect.
+  useEffect(() => {
+    const reset = () => setOpening(false);
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
   const known = billing === undefined ? read : billing;
   const notice = billingNoticeOf(state.plan, known, processing);
   if (!notice) return null;
@@ -92,6 +99,7 @@ export function BillingNotice({ billing, size = "md", className }: { billing?: B
       {/* Payments off: a cancelled plan can't be taken up again, so nothing offers it. */}
       {notice.kind === "ending" && known?.limited ? null : (
         <button type="button" disabled={opening} aria-busy={opening} onClick={notice.kind === "past_due" ? changeCard : resume} className={action}>
+          {opening ? <Spinner className="mr-1 inline size-3 align-[-1px]" /> : null}
           {notice.kind === "past_due" ? "Zaktualizuj kartę." : "Wznów"}
         </button>
       )}

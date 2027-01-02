@@ -3,6 +3,7 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { serviceDb, studentDb } from "@/lib/dashboard/data/account.server";
+import { sharedRead } from "@/lib/dashboard/data/shared.server";
 import { API_ERROR_STATUS, type ApiError, type AssetDTO, type AttemptResult, type DifficultyCode, type PaperDTO, type PracticeUsageDTO, type RevealDTO, type ReviewMistakeDTO, type SessionSlotDTO, type SimulationUsageDTO, type TaskDTO, type TaskType, type TopicCountDTO } from "@/lib/dashboard/data/contract";
 import type { Database } from "@/lib/supabase/database.types";
 
@@ -239,7 +240,8 @@ type PaperRow = {
   complete: boolean;
 };
 
-const paperRows = (exam?: string, subject?: string) => rpc<PaperRow[]>("list_papers", { p_exam: exam ?? null, p_subject: subject ?? null });
+/** The same for every student: shared (shared.server.ts). Starting a paper still asks the database, which decides. */
+const paperRows = (exam?: string, subject?: string) => sharedRead(`papers:${exam ?? ""}:${subject ?? ""}`, () => rpc<PaperRow[]>("list_papers", { p_exam: exam ?? null, p_subject: subject ?? null }));
 
 /** list_papers as the contract's PaperDTOs. A simulation is the whole paper: an exam paper with every task published. */
 export async function listPapers(exam?: string, subject?: string): Promise<PaperDTO[]> {
@@ -352,7 +354,7 @@ export async function sessionSolutions(sessionId: string) {
 /** topic_task_counts over the exam codes (a topic's count across PP and PR is the sum: a task sits on one paper). */
 export async function topicCounts(exams: string[], subject: string, difficulty?: string): Promise<TopicCountDTO[]> {
   const counts = new Map<string, number>();
-  for (const rows of await Promise.all(exams.map((exam) => rpc<Array<{ topic_key: string; published: number }>>("topic_task_counts", { p_exam: exam, p_subject: subject, p_difficulty: difficulty ?? null })))) {
+  for (const rows of await Promise.all(exams.map((exam) => sharedRead(`topics:${exam}:${subject}:${difficulty ?? ""}`, () => rpc<Array<{ topic_key: string; published: number }>>("topic_task_counts", { p_exam: exam, p_subject: subject, p_difficulty: difficulty ?? null }))))) {
     for (const row of rows) counts.set(row.topic_key, (counts.get(row.topic_key) ?? 0) + row.published);
   }
   return [...counts].map(([key, published]) => ({ key, published }));

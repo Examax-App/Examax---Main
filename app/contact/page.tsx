@@ -17,9 +17,17 @@ export const metadata: Metadata = pageMetadata({
   social: { description: "W czym możemy pomóc?" },
 });
 
-type Option = { icon: IconComponent; title: string; description: string; cta: string; href: string };
+type Option = {
+  icon: IconComponent;
+  title: string;
+  description: string;
+  cta: string;
+  href: string;
+  /** Our address that redirects to another site: a full page load, as in the footer, since the client router can't follow it there (CSP). */
+  redirects?: boolean;
+};
 
-/** dub's four, in its order: Sales, Support, Questions (to the landing page's FAQ until there is documentation), and — in Developer Docs' place — reporting a problem. */
+/** dub's four, in its order: Sales, Support, the documentation in Questions' place, and — in Developer Docs' place — reporting a problem. */
 const OPTIONS: Option[] = [
   {
     icon: ShieldUser,
@@ -37,10 +45,11 @@ const OPTIONS: Option[] = [
   },
   {
     icon: FileText,
-    title: "Centrum pomocy",
-    description: "Znajdź odpowiedzi na najczęstsze pytania o Examax.",
-    cta: "Zobacz odpowiedzi",
-    href: "/#faq",
+    title: "Dokumentacja",
+    description: "Sprawdź krok po kroku, jak działa Examax.",
+    cta: "Otwórz dokumentację",
+    href: "/docs",
+    redirects: true,
   },
   {
     icon: WarningIcon,
@@ -60,9 +69,8 @@ const CTA =
  * — the question, a line, the status pill — then a two-by-two of cells on
  * 1px rules, each with a 40px stroke-1 icon, a 20px title, a muted line and
  * a black button. Sales and Support open their forms, which send through
- * /api/contact; Questions points to the landing page's FAQ until there is
- * documentation; the problem report opens the support form with
- * "Problem techniczny" picked.
+ * /api/contact; the third opens the documentation (/docs); the problem
+ * report opens the support form with "Problem techniczny" picked.
  */
 export default function ContactPage() {
   return (
@@ -88,9 +96,15 @@ export default function ContactPage() {
                     <h2 className="text-xl font-semibold text-charcoal">{option.title}</h2>
                     <p className="mt-2 max-w-sm text-pretty text-base text-fog">{option.description}</p>
                   </div>
-                  <Link href={option.href} prefetch={prefetchFor(option.href)} className={CTA}>
-                    {option.cta}
-                  </Link>
+                  {option.redirects ? (
+                    <a href={option.href} className={CTA}>
+                      {option.cta}
+                    </a>
+                  ) : (
+                    <Link href={option.href} prefetch={prefetchFor(option.href)} className={CTA}>
+                      {option.cta}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

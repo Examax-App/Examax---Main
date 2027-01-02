@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ImageOff, LoaderCircle } from "lucide-react";
 import { checkFigureSvg } from "@/lib/cke/svg";
 import { cn } from "@/lib/cn";
 
@@ -51,42 +52,129 @@ export function stopDrag(event: React.DragEvent) {
   event.preventDefault();
 }
 
-const LOADED = new Map<string, Promise<string | null>>();
+/** A figure's drawing, ready to insert; null when the file is shown as an image (a photo, or an SVG that isn't clean). */
+type Drawing = string | null;
 
-/** The SVG at `url`, checked and with its palette mapped; null for anything that isn't a clean SVG. */
-function themed(url: string) {
-  let pending = LOADED.get(url);
+/** Drawings already here, so a figure seen before is drawn at once; and the reads under way, so two views share one. */
+const READY = new Map<string, Drawing>();
+const PENDING = new Map<string, Promise<Drawing>>();
+
+/** Waits before asking again for a figure that didn't come. */
+const RETRY_MS = [1_000, 3_000];
+
+async function read(url: string): Promise<Drawing> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`figure not read (${response.status})`);
+  if (!response.headers.get("content-type")?.includes("image/svg+xml")) {
+    // Read to the end, so the browser keeps the photo and the image below takes it from there.
+    await response.blob();
+    return null;
+  }
+  const source = await response.text();
+  try {
+    checkFigureSvg(source);
+  } catch {
+    return null;
+  }
+  return source
+    .replace(/(fill|stroke)="(#[0-9a-fA-F]{6})"/g, (match, attribute: string, hex: string) => (PALETTE[hex.toLowerCase()] ? `${attribute}="${PALETTE[hex.toLowerCase()]}"` : match))
+    // The root's own size goes: the viewBox keeps the shape and the frame sets the printed width.
+    .replace(/<svg\b[^>]*>/, (tag) => tag.replace(/\s(width|height)="[^"]*"/g, ""));
+}
+
+/** The figure at `url`, asked for again when it doesn't come. Only an answer is kept: a lost connection is never the figure's last word. */
+function load(url: string): Promise<Drawing> {
+  const ready = READY.get(url);
+  if (ready !== undefined) return Promise.resolve(ready);
+  let pending = PENDING.get(url);
   if (!pending) {
-    pending = fetch(url)
-      .then(async (response) => {
-        if (!response.ok || !response.headers.get("content-type")?.includes("image/svg+xml")) return null;
-        const source = await response.text();
-        checkFigureSvg(source);
-        return source
-          .replace(/(fill|stroke)="(#[0-9a-fA-F]{6})"/g, (match, attribute: string, hex: string) => (PALETTE[hex.toLowerCase()] ? `${attribute}="${PALETTE[hex.toLowerCase()]}"` : match))
-          // The root's own size goes: the viewBox keeps the shape and the frame sets the printed width.
-          .replace(/<svg\b[^>]*>/, (tag) => tag.replace(/\s(width|height)="[^"]*"/g, ""));
+    const attempt = (tries: number): Promise<Drawing> =>
+      read(url).catch(async (error) => {
+        if (tries >= RETRY_MS.length) throw error;
+        await new Promise((resolve) => setTimeout(resolve, RETRY_MS[tries]));
+        return attempt(tries + 1);
+      });
+    pending = attempt(0)
+      .then((drawing) => {
+        READY.set(url, drawing);
+        return drawing;
       })
-      .catch(() => null);
-    LOADED.set(url, pending);
+      .finally(() => PENDING.delete(url));
+    PENDING.set(url, pending);
   }
   return pending;
 }
 
-/** A figure at its printed width: inline and themed when it is a redrawn SVG, an image otherwise. */
+/** Reads figures before they are shown (the next task's), so they are there when the student arrives. */
+export function warmFigures(urls: string[]) {
+  for (const url of urls) void load(url).catch(() => {});
+}
+
+type Shown = { url: string; drawing?: Drawing; painted?: boolean; failed?: boolean };
+
+/**
+ * A figure at its printed width: inline and themed when it is a redrawn SVG, an image otherwise. Its space and a
+ * turning circle are there from the first paint (the user, 2 Jan 2027) and stay until the drawing itself is.
+ */
 export function InlineFigure({ url, alt, width, height, className }: { url: string; alt: string; width: number; height: number; className?: string }) {
-  const [svg, setSvg] = useState<string | null | undefined>(undefined);
+  const [state, setState] = useState<Shown>({ url });
+  // Another figure in the same place starts from its own beginning, never from the last one's picture.
+  const shown: Shown = state.url === url ? state : { url };
+  const drawing = shown.drawing !== undefined ? shown.drawing : READY.get(url);
   useEffect(() => {
     let live = true;
-    void themed(url).then((value) => live && setSvg(value));
+    const ask = () =>
+      load(url).then(
+        (value) => live && setState((now) => (now.url === url && now.painted ? now : { url, drawing: value })),
+        () => live && setState({ url, failed: true }),
+      );
+    void ask();
+    // Back online: a figure that gave up asks again by itself.
+    window.addEventListener("online", ask);
     return () => {
       live = false;
+      window.removeEventListener("online", ask);
     };
   }, [url]);
-  if (svg)
-    return <span role="img" aria-label={alt} className={cn("block h-auto max-w-full text-charcoal [&_svg]:block [&_svg]:h-auto [&_svg]:w-full", STILL_FIGURE, className)} style={{ width, aspectRatio: `${width} / ${height}` }} onDragStart={stopDrag} dangerouslySetInnerHTML={{ __html: svg }} />;
-  // Still loading: the space it will take. A photo or a failed check: the file as an image.
-  if (svg === undefined) return <span aria-hidden className={cn("block max-w-full", STILL_FIGURE, className)} style={{ width, aspectRatio: `${width} / ${height}` }} />;
-  // eslint-disable-next-line @next/next/no-img-element -- a same-origin dev route with its own size; next/image adds nothing here
-  return <img src={url} alt={alt} width={width} height={height} draggable={false} className={cn("block h-auto max-w-full", STILL_FIGURE, className)} style={{ width }} onDragStart={stopDrag} />;
+
+  const box = cn("block max-w-full", STILL_FIGURE, className);
+  const size = { width, aspectRatio: `${width} / ${height}` };
+  if (drawing) return <span role="img" aria-label={alt} className={cn(box, "h-auto text-charcoal [&_svg]:block [&_svg]:h-auto [&_svg]:w-full")} style={size} onDragStart={stopDrag} dangerouslySetInnerHTML={{ __html: drawing }} />;
+
+  const mark = Math.round(Math.max(10, Math.min(20, Math.min(width, height) * 0.5)));
+  if (shown.failed)
+    return (
+      <span role="img" aria-label={`Nie udało się wczytać rysunku. ${alt}`} className={cn(box, "text-fog")} style={size} onDragStart={stopDrag}>
+        <span aria-hidden className="flex h-full flex-col items-center justify-center gap-2 text-center text-xs">
+          <ImageOff strokeWidth={1.75} style={{ width: mark, height: mark }} />
+          {width >= 160 && height >= 72 ? "Nie udało się wczytać rysunku." : null}
+        </span>
+      </span>
+    );
+  return (
+    <span role="img" aria-label={alt} aria-busy={!shown.painted} className={cn(box, "relative")} style={size} onDragStart={stopDrag}>
+      {drawing === null ? (
+        // eslint-disable-next-line @next/next/no-img-element -- a same-origin route with its own size; next/image adds nothing here
+        <img
+          // Already in the browser's cache, it can be complete before React listens for its load.
+          ref={(image) => {
+            if (image?.complete && image.naturalWidth && !shown.painted) setState({ url, drawing: null, painted: true });
+          }}
+          src={url}
+          alt=""
+          width={width}
+          height={height}
+          draggable={false}
+          onLoad={() => setState({ url, drawing: null, painted: true })}
+          onError={() => setState({ url, failed: true })}
+          className={cn("block size-full object-contain", !shown.painted && "opacity-0")}
+        />
+      ) : null}
+      {shown.painted ? null : (
+        <span aria-hidden data-figure-loading className="absolute inset-0 grid place-items-center text-fog">
+          <LoaderCircle className="animate-spin motion-reduce:animate-none" style={{ width: mark, height: mark }} />
+        </span>
+      )}
+    </span>
+  );
 }
