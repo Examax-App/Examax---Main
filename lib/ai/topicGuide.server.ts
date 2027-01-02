@@ -42,6 +42,7 @@ export async function topicGuide(service: Db, subject: GuideSubject, asked: stri
       .in("topic_id", topicIds)
       .eq("tasks.status", "published")
       .is("tasks.duplicate_of", null)
+      .is("tasks.outside_requirements", null)
       .eq("tasks.papers.status", "published")
       .in("tasks.papers.exams.code", codes),
     service.from("papers").select("year, subjects!inner(code), exams!inner(code)").eq("status", "published").eq("source_kind", "exam").eq("subjects.code", subject).in("exams.code", codes),
